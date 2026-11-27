@@ -1,0 +1,30 @@
+[
+  {
+    "caller": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.preTLSDial",
+    "callerOffset": 37697984,
+    "instructionOffset": 37698068,
+    "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.dialThroughProxy",
+    "targetOffset": 37698336
+  },
+  {
+    "caller": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.isProxyStrictSSLDisabled",
+    "callerOffset": 37719664,
+    "instructionOffset": 37719688,
+    "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.hasConfiguredProxyEnv",
+    "targetOffset": 37719424
+  },
+  {
+    "caller": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.sharedCloudCodeTransport",
+    "callerOffset": 37723872,
+    "instructionOffset": 37723988,
+    "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.resolveProxyEnvState",
+    "targetOffset": 37722016
+  },
+  {
+    "caller": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.cloudCodeProxyFunc.func1",
+    "callerOffset": 37905408,
+    "instructionOffset": 37905472,
+    "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.dynamicEnvProxy",
+    "targetOffset": 37722464
+  }
+]

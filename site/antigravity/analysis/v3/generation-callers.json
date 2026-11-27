@@ -1,0 +1,51 @@
+[
+  {
+    "caller": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildRequest",
+    "callerOffset": 30857360,
+    "instructionOffset": 30861748,
+    "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.HashSessionID",
+    "targetOffset": 30856128
+  },
+  {
+    "caller": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildImageGenerationRequest",
+    "callerOffset": 30863072,
+    "instructionOffset": 30864148,
+    "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ComputeRequestID",
+    "targetOffset": 30856304
+  },
+  {
+    "caller": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).GenerateStream",
+    "callerOffset": 37704016,
+    "instructionOffset": 37704244,
+    "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildRequest",
+    "targetOffset": 30857360
+  },
+  {
+    "caller": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).GenerateStream",
+    "callerOffset": 37704016,
+    "instructionOffset": 37704400,
+    "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openStreamGenerateContent",
+    "targetOffset": 37707840
+  },
+  {
+    "caller": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).newCCPAHTTPTransport",
+    "callerOffset": 37705328,
+    "instructionOffset": 37705696,
+    "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.New",
+    "targetOffset": 30917664
+  },
+  {
+    "caller": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openStreamGenerateContent",
+    "callerOffset": 37707840,
+    "instructionOffset": 37708360,
+    "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ComputeRequestID",
+    "targetOffset": 30856304
+  },
+  {
+    "caller": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openStreamGenerateContent.func1",
+    "callerOffset": 37904928,
+    "instructionOffset": 37905132,
+    "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ComputeRequestID",
+    "targetOffset": 30856304
+  }
+]

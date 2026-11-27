@@ -1,0 +1,241 @@
+{
+  "date": "2026-11-27",
+  "task": "Continue C3 static analysis through codec, continuation, thought-signature and usage boundaries",
+  "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+  "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+  "previous_verification_sha256": "06d2ebc3a82c39ac7e97d5e6515a3959df7466de5de52b9149cae201f498140f",
+  "commands": [
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\trace-cli-codec-continuation.mjs"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\n  \"output\": \"H:\\\\orca\\\\rea\\\\site\\\\antigravity\\\\analysis\\\\v3\\\\cli-codec-continuation-evidence.json\",\n  \"functions\": 79,\n  \"verified_calls\": 935,\n  \"indirect_sites\": 68,\n  \"types\": [\n    {\n      \"name\": \"*content_go_proto.Part_FunctionCall\",\n      \"offset\": 195112936,\n      \"fields\": [\n        \"FunctionCall@0\"\n      ]\n    },\n    {\n      \"name\": \"*content_go_proto.Part_FunctionCall\",\n      \"offset\": 195410776,\n      \"fields\": [\n        \"FunctionCall@0\"\n      ]\n    },\n    {\n      \"name\": \"*continuation.CandidateOutcome\",\n      \"offset\": 198848336,\n      \"fields\": [\n        \"HasUsage@0\",\n        \"Usage@8\",\n        \"SuppressFinishReason@64\"\n      ]\n    },\n    {\n      \"name\": \"*continuation.Config\",\n      \"offset\": 200066544,\n      \"fields\": [\n        \"InitialMaxOutputTokens@0\",\n        \"MaxContinuationAttempts@8\",\n        \"MaxMidStreamRetries@16\",\n        \"MidStreamRetryBaseBackoff@24\"\n      ]\n    },\n    {\n      \"name\": \"*content_go_proto.Content\",\n      \"offset\": 200136816,\n      \"fields\": [\n        \"state@0\",\n        \"Content@8\",\n        \"unknownFields@24\",\n        \"sizeCache@32\"\n      ]\n    },\n    {\n      \"name\": \"*content_go_proto.Content\",\n      \"offset\": 200214192,\n      \"fields\": [\n        \"state@0\",\n        \"unknownFields@8\",\n        \"xxx_hidden_Type@16\",\n        \"sizeCache@32\"\n      ]\n    },\n    {\n      \"name\": \"*content_go_proto.Content\",\n      \"offset\": 200967952,\n      \"fields\": [\n        \"state@0\",\n        \"Role@8\",\n        \"Parts@24\",\n        \"unknownFields@48\",\n        \"sizeCache@56\"\n      ]\n    },\n    {\n      \"name\": \"*content_go_proto.Content\",\n      \"offset\": 201214840,\n      \"fields\": [\n        \"state@0\",\n        \"Role@8\",\n        \"Parts@24\",\n        \"unknownFields@48\",\n        \"sizeCache@56\"\n      ]\n    },\n    {\n      \"name\": \"*ccpa.ccpaWireAdapter\",\n      \"offset\": 201869088,\n      \"fields\": [\n        \"lastModelVersion@0\",\n        \"lastTraceID@16\",\n        \"lastPromptTokensDetails@32\",\n        \"lastCacheTokensDetails@56\",\n        \"lastToolUsePromptTokensDetails@80\",\n        \"lastCandidatesTokensDetails@104\"\n      ]\n    },\n    {\n      \"name\": \"*continuation.legState\",\n      \"offset\": 202480368,\n      \"fields\": [\n        \"thinkingTokens@0\",\n        \"responseTokens@8\",\n        \"checkpointThinkingTokens@16\",\n        \"checkpointResponseTokens@24\",\n        \"lastFinishReason@32\",\n        \"hasCheckpoint@33\",\n        \"sawCandidate@34\"\n      ]\n    },\n    {\n      \"name\": \"*v1internal_prediction_service_go_proto.GenerateContentResponse\",\n      \"offset\": 202988392,\n      \"fields\": [\n        \"state@0\",\n        \"Response@8\",\n        \"TraceId@16\",\n        \"ConsumedCredits@32\",\n        \"RemainingCredits@56\",\n        \"Metadata@80\",\n        \"unknownFields@88\",\n        \"sizeCache@96\"\n      ]\n    },\n    {\n      \"name\": \"*continuation.CandidateInput\",\n      \"offset\": 203015176,\n      \"fields\": [\n        \"ContinuationToken@0\",\n        \"HasContent@24\",\n        \"FinishReason@25\",\n        \"HasUsage@26\",\n        \"PromptTokens@28\",\n        \"CachedTokens@32\",\n        \"ThoughtsTokens@36\",\n        \"CandidatesTokens@40\"\n      ]\n    },\n    {\n      \"name\": \"*tool_go_proto.FunctionCall\",\n      \"offset\": 203029576,\n      \"fields\": [\n        \"state@0\",\n        \"Id@8\",\n        \"Name@24\",\n        \"Args@40\",\n        \"PartialArgs@48\",\n        \"WillContinue@72\",\n        \"unknownFields@80\",\n        \"sizeCache@88\"\n      ]\n    },\n    {\n      \"name\": \"*tool_go_proto.FunctionResponse\",\n      \"offset\": 203029864,\n      \"fields\": [\n        \"state@0\",\n        \"Id@8\",\n        \"Name@24\",\n        \"Response@40\",\n        \"Parts@48\",\n        \"Scheduling@72\",\n        \"unknownFields@80\",\n        \"sizeCache@88\"\n      ]\n    },\n    {\n      \"name\": \"*tool_go_proto.FunctionCall\",\n      \"offset\": 203136424,\n      \"fields\": [\n        \"state@0\",\n        \"Id@8\",\n        \"Name@24\",\n        \"Args@40\",\n        \"PartialArgs@48\",\n        \"WillContinue@72\",\n        \"unknownFields@80\",\n        \"sizeCache@88\"\n      ]\n    },\n    {\n      \"name\": \"*tool_go_proto.FunctionResponse\",\n      \"offset\": 203136712,\n      \"fields\": [\n        \"state@0\",\n        \"Id@8\",\n        \"Name@24\",\n        \"Response@40\",\n        \"Parts@48\",\n        \"Scheduling@72\",\n        \"unknownFields@80\",\n        \"sizeCache@88\"\n      ]\n    },\n    {\n      \"name\": \"*continuation.UsageSnapshot\",\n      \"offset\": 203556320,\n      \"fields\": [\n        \"InputTokens@0\",\n        \"CacheReadTokens@8\",\n        \"PinnedPromptTokenCount@16\",\n        \"PinnedCachedContentTokenCount@20\",\n        \"ThinkingOutputTokens@24\",\n        \"ResponseOutputTokens@32\",\n        \"OutputTokens@40\",\n        \"TotalTokenCount@48\",\n        \"CapturedInitialDetails@52\",\n        \"ReuseInitialDetails@53\"\n      ]\n    },\n    {\n      \"name\": \"*v1internal_prediction_service_go_proto.GenerateContentRequest\",\n      \"offset\": 203704424,\n      \"fields\": [\n        \"state@0\",\n        \"Project@8\",\n        \"RequestId@24\",\n        \"Request@40\",\n        \"Model@48\",\n        \"UserPromptId@64\",\n        \"UserAgent@80\",\n        \"RequestType@96\",\n        \"EnabledCreditTypes@112\",\n        \"unknownFields@136\",\n        \"sizeCache@144\"\n      ]\n    },\n    {\n      \"name\": \"*protojson.MarshalOptions\",\n      \"offset\": 203817152,\n      \"fields\": [\n        \"NoUnkeyedLiterals@0\",\n        \"Multiline@0\",\n        \"Indent@8\",\n        \"AllowPartial@24\",\n        \"UseProtoNames@25\",\n        \"UseEnumNumbers@26\",\n        \"EmitUnpopulated@27\",\n        \"EmitDefaultValues@28\",\n        \"Resolver@32\"\n      ]\n    },\n    {\n      \"name\": \"*content_go_proto.Part\",\n      \"offset\": 203909232,\n      \"fields\": [\n        \"state@0\",\n        \"Data@8\",\n        \"Metadata@24\",\n        \"SpeechMetadata@40\",\n        \"ImageMetadata@48\",\n        \"Thought@56\",\n        \"ThoughtSignature@64\",\n        \"MediaResolution@88\",\n        \"MediaProcessing@96\",\n        \"AudioTranscription@104\",\n        \"unknownFields@112\",\n        \"sizeCache@120\"\n      ]\n    },\n    {\n      \"name\": \"*codeium_common_go_proto.ChatToolCall\",\n      \"offset\": 203973760,\n      \"fields\": [\n        \"state@0\",\n        \"Id@8\",\n        \"Name@24\",\n        \"ArgumentsJson@40\",\n        \"InvalidJsonStr@56\",\n        \"InvalidJsonErr@72\",\n        \"ThoughtSignature@88\",\n        \"ThinkingSignature@104\",\n        \"OriginalArgumentsJson@128\",\n        \"OriginalName@144\",\n        \"FunctionCallParts@160\",\n        \"unknownFields@184\",\n        \"sizeCache@192\"\n      ]\n    },\n    {\n      \"name\": \"*prediction_service_go_proto.GenerateContentResponse\",\n      \"offset\": 203977024,\n      \"fields\": [\n        \"state@0\",\n        \"Candidates@8\",\n        \"ModelVersion@32\",\n        \"CreateTime@48\",\n        \"ResponseId@56\",\n        \"PromptFeedback@72\",\n        \"UsageMetadata@80\",\n        \"SendTime@88\",\n        \"InternalDebugInfo@96\",\n        \"ModelLifecycleStatus@104\",\n        \"LogprobsResult@112\",\n        \"unknownFields@120\",\n        \"sizeCache@128\"\n      ]\n    },\n    {\n      \"name\": \"*ccpa.ResponseStream\",\n      \"offset\": 203981512,\n      \"fields\": [\n        \"recvMu@0\",\n        \"stream@8\",\n        \"toolNames@24\",\n        \"annotateUsage@32\",\n        \"onDone@40\",\n        \"doneOnce@48\",\n        \"wrapErr@64\",\n        \"sentSherlogLink@72\",\n        \"sentInitialUsage@73\",\n        \"lastResponseID@80\",\n        \"msg@96\",\n        \"err@104\",\n        \"done@120\"\n      ]\n    },\n    {\n      \"name\": \"*prediction_service_go_proto.GenerateContentResponse\",\n      \"offset\": 204016600,\n      \"fields\": [\n        \"state@0\",\n        \"Candidates@8\",\n        \"ModelVersion@32\",\n        \"CreateTime@48\",\n        \"ResponseId@56\",\n        \"PromptFeedback@72\",\n        \"UsageMetadata@80\",\n        \"SendTime@88\",\n        \"InternalDebugInfo@96\",\n        \"ModelLifecycleStatus@104\",\n        \"LogprobsResult@112\",\n        \"unknownFields@120\",\n        \"sizeCache@128\"\n      ]\n    },\n    {\n      \"name\": \"*content_go_proto.Candidate\",\n      \"offset\": 204169440,\n      \"fields\": [\n        \"state@0\",\n        \"Index@8\",\n        \"Content@16\",\n        \"Score@24\",\n        \"AvgLogprobs@32\",\n        \"LogprobsResult@40\",\n        \"FinishReason@48\",\n        \"SafetyRatings@56\",\n        \"FinishMessage@80\",\n        \"CitationMetadata@88\",\n        \"GroundingMetadata@96\",\n        \"UrlContextMetadata@104\",\n        \"ContinuationToken@112\",\n        \"unknownFields@136\",\n        \"sizeCache@144\"\n      ]\n    },\n    {\n      \"name\": \"*content_go_proto.Part\",\n      \"offset\": 204169896,\n      \"fields\": [\n        \"state@0\",\n        \"Data@8\",\n        \"SpeechMetadata@24\",\n        \"ImageMetadata@32\",\n        \"Thought@40\",\n        \"ThoughtSignature@48\",\n        \"MediaResolution@72\",\n        \"MediaProcessing@80\",\n        \"Metadata@88\",\n        \"InternalSettings@104\",\n        \"SourceAnnotations@112\",\n        \"AudioTranscription@136\",\n        \"RawThought@144\",\n        \"unknownFields@152\",\n        \"sizeCache@160\"\n      ]\n    },\n    {\n      \"name\": \"*content_go_proto.Candidate\",\n      \"offset\": 204196344,\n      \"fields\": [\n        \"state@0\",\n        \"Index@8\",\n        \"Content@16\",\n        \"Score@24\",\n        \"AvgLogprobs@32\",\n        \"LogprobsResult@40\",\n        \"FinishReason@48\",\n        \"SafetyRatings@56\",\n        \"FinishMessage@80\",\n        \"CitationMetadata@88\",\n        \"GroundingMetadata@96\",\n        \"UrlContextMetadata@104\",\n        \"ContinuationToken@112\",\n        \"unknownFields@136\",\n        \"sizeCache@144\"\n      ]\n    },\n    {\n      \"name\": \"*prediction_service_go_proto.GenerateContentResponse_UsageMetadata\",\n      \"offset\": 204248024,\n      \"fields\": [\n        \"state@0\",\n        \"PromptTokenCount@8\",\n        \"CandidatesTokenCount@12\",\n        \"TotalTokenCount@16\",\n        \"ToolUsePromptTokenCount@20\",\n        \"ThoughtsTokenCount@24\",\n        \"CachedContentTokenCount@28\",\n        \"PromptTokensDetails@32\",\n        \"CacheTokensDetails@56\",\n        \"CandidatesTokensDetails@80\",\n        \"ToolUsePromptTokensDetails@104\",\n        \"TrafficType@128\",\n        \"BillablePromptUsage@136\",\n        \"BillableCachedContentUsage@144\",\n        \"unknownFields@152\",\n        \"sizeCache@160\"\n      ]\n    },\n    {\n      \"name\": \"*prediction_service_go_proto.GenerateContentResponse_UsageMetadata\",\n      \"offset\": 204273464,\n      \"fields\": [\n        \"state@0\",\n        \"PromptTokenCount@8\",\n        \"CandidatesTokenCount@12\",\n        \"TotalTokenCount@16\",\n        \"ToolUsePromptTokenCount@20\",\n        \"ThoughtsTokenCount@24\",\n        \"CachedContentTokenCount@28\",\n        \"PromptTokensDetails@32\",\n        \"CacheTokensDetails@56\",\n        \"CandidatesTokensDetails@80\",\n        \"ToolUsePromptTokensDetails@104\",\n        \"TrafficType@128\",\n        \"BillablePromptUsage@136\",\n        \"BillableCachedContentUsage@144\",\n        \"unknownFields@152\",\n        \"sizeCache@160\"\n      ]\n    },\n    {\n      \"name\": \"*continuation.Orchestrator\",\n      \"offset\": 204677824,\n      \"fields\": [\n        \"latestContinuationToken@0\",\n        \"initialInputTokens@24\",\n        \"initialCacheReadTokens@32\",\n        \"priorLegsThinkingTokens@40\",\n        \"priorLegsResponseTokens@48\",\n        \"leg@56\",\n        \"lastUsage@96\",\n        \"maxContinuationAttempts@152\",\n        \"continuationCount@160\",\n        \"maxMidStreamRetries@168\",\n        \"midStreamRetryCount@176\",\n        \"midStreamRetryBaseBackoff@184\",\n        \"initialMaxOutputTokens@192\",\n        \"lastMidStreamErr@200\",\n        \"hasPriorLeg@216\",\n        \"hasInitialInputTokens@217\",\n        \"hasLastUsage@218\",\n        \"suppressedMaxTokensReason@219\",\n        \"hasUncheckpointedChunks@220\",\n        \"resumingFromMidStreamError@221\"\n      ]\n    },\n    {\n      \"name\": \"*prediction_service_go_proto.GenerateContentRequest\",\n      \"offset\": 204819248,\n      \"fields\": [\n        \"state@0\",\n        \"Endpoint@8\",\n        \"Model@24\",\n        \"Contents@40\",\n        \"SystemInstruction@64\",\n        \"CachedContent@72\",\n        \"Tools@88\",\n        \"ToolConfig@112\",\n        \"Labels@120\",\n        \"SafetySettings@128\",\n        \"ModelArmorConfig@152\",\n        \"GenerationConfig@160\",\n        \"ServiceAccount@168\",\n        \"SessionId@184\",\n        \"UniserveEndpointOverride@200\",\n        \"GlobalEndpointTargetLocationHintTestingOnly@216\",\n        \"ServiceTier@232\",\n        \"ImplicitCacheConfig@240\",\n        \"AdmitTime@248\",\n        \"FailFast@256\",\n        \"ContinuationToken@264\",\n        \"OutputConfig@288\",\n        \"unknownFields@296\",\n        \"sizeCache@304\"\n      ]\n    },\n    {\n      \"name\": \"*prediction_service_go_proto.GenerateContentRequest\",\n      \"offset\": 204841736,\n      \"fields\": [\n        \"state@0\",\n        \"Endpoint@8\",\n        \"Model@24\",\n        \"Contents@40\",\n        \"SystemInstruction@64\",\n        \"PreambleConfig@72\",\n        \"CachedContent@80\",\n        \"Tools@96\",\n        \"ToolConfig@120\",\n        \"Labels@128\",\n        \"SafetySettings@136\",\n        \"ModelArmorConfig@160\",\n        \"GenerationConfig@168\",\n        \"ServiceAccount@176\",\n        \"SessionId@192\",\n        \"UniserveEndpointOverride@208\",\n        \"GlobalEndpointTargetLocationHintTestingOnly@224\",\n        \"ServiceTier@240\",\n        \"ImplicitCacheConfig@248\",\n        \"AdmitTime@256\",\n        \"FailFast@264\",\n        \"ContinuationToken@272\",\n        \"OutputConfig@296\",\n        \"unknownFields@304\",\n        \"sizeCache@312\"\n      ]\n    },\n    {\n      \"name\": \"*chat_go_proto.ChatMessagePrompt\",\n      \"offset\": 204907192,\n      \"fields\": [\n        \"state@0\",\n        \"MessageId@8\",\n        \"Source@24\",\n        \"Steps@32\",\n        \"Prompt@56\",\n        \"PromptStruct@72\",\n        \"NumTokens@80\",\n        \"SafeForCodeTelemetry@84\",\n        \"ToolCalls@88\",\n        \"ToolCallId@112\",\n        \"PromptCacheOptions@128\",\n        \"ToolResultIsError@136\",\n        \"Images@144\",\n        \"Media@168\",\n        \"Thinking@192\",\n        \"RawThinking@208\",\n        \"Signature@224\",\n        \"ThinkingSignature@240\",\n        \"ThinkingRedacted@264\",\n        \"PromptAnnotationRanges@272\",\n        \"StepIdx@296\",\n        \"MergedStepIdxs@304\",\n        \"ProviderAssignedMessageId@328\",\n        \"SideChannels@344\",\n        \"PassbackContext@368\",\n        \"TelemetryRedacted@392\",\n        \"unknownFields@400\",\n        \"sizeCache@408\"\n      ]\n    }\n  ]\n}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "C:/Program Files/Git/bin/bash.exe",
+        "H:/orca/rea/site/antigravity/analysis/macos/transaction/ROLLBACK.sh",
+        "C:/WINDOWS/TEMP/artex-codec-rollback-4Xq3zP/rollback-copy.md"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "C:\\WINDOWS\\TEMP\\artex-codec-rollback-4Xq3zP\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "historical_four_roles_reopened_and_unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "bound_c3_sample_reopened",
+      "status": "passed",
+      "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d"
+    },
+    {
+      "name": "codec_continuation_trace_rebuilt_from_raw_bytes",
+      "status": "passed",
+      "functions": 79,
+      "verified_direct_call_instructions": 935,
+      "unresolved_indirect_call_sites": 68
+    },
+    {
+      "name": "direct_call_anchors_rechecked",
+      "status": "passed",
+      "count": 20
+    },
+    {
+      "name": "type_pointer_chains_and_signed_rip_callback_bindings",
+      "status": "passed",
+      "type_chains": 3,
+      "callback_bindings": 3
+    },
+    {
+      "name": "selected_instruction_operands_and_raw_bytes_recorded",
+      "status": "passed",
+      "count": 16
+    },
+    {
+      "name": "machine_readable_codec_continuation_contract_written",
+      "status": "passed",
+      "anchors": 20
+    },
+    {
+      "name": "report_utf8_fences_and_local_links",
+      "status": "passed",
+      "local_links": 5
+    },
+    {
+      "name": "historical_rollback_executed_on_separate_copy",
+      "status": "passed"
+    },
+    {
+      "name": "historical_baseline_modified_rollback_outputs_repeated",
+      "status": "passed"
+    },
+    {
+      "name": "git_diff_check",
+      "status": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-evidence.json",
+      "bytes": 383111,
+      "sha256": "295ccdbd9d1e41ca77d5cd4004fecc097efd6a0a78c51d92d00f12d424e610bc"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-contract.json",
+      "bytes": 34569,
+      "sha256": "c15f9da0d786886ab6f78bc492e636eee5be6391e77d1bd511fe91e753f6af94"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation.md",
+      "bytes": 10135,
+      "sha256": "0e4d2c186a6e997396a93eb4b6acfff9b3fe530b639d2e0b5191bc770b5afb42"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\trace-cli-codec-continuation.mjs",
+      "bytes": 7470,
+      "sha256": "7e97c2b34ab570549293beb0a9b6cd2439ff803d9e1dafa7b79aa14470820a34"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-codec-continuation-delivery.mjs",
+      "bytes": 28155,
+      "sha256": "119d38c655c2ab44563d3b1742529dbc5e8aedc4f860eed6a19df83cb7cc73ab"
+    }
+  ],
+  "probes": [
+    {
+      "label": "BASELINE",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "MODIFIED",
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "ROLLBACK",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ],
+  "roles_reopened": {
+    "MODIFIED_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 18045,
+      "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+    },
+    "DIFF_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 30031,
+      "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+    },
+    "VERIFICATION": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 66082,
+      "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+    },
+    "ROLLBACK": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+    }
+  },
+  "contract": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-contract.json",
+    "bytes": 34569,
+    "sha256": "c15f9da0d786886ab6f78bc492e636eee5be6391e77d1bd511fe91e753f6af94"
+  },
+  "official_client_executed": false,
+  "authenticated_end_to_end_tested": false,
+  "runtime_hook_or_bridge_invoked": false,
+  "subway_source_refactored": false,
+  "runtime_resource_benchmark_performed": false,
+  "git_commit_or_push_performed": false,
+  "result": "C3 codec and continuation contract reconstructed from 79 functions, 935 direct CALL instructions and runtime type fields; no official runtime compatibility claim",
+  "next_executable_action": "On the same C3 sample, resolve continuation error-classifier callbacks and test captured token and usage boundary rules in an isolated fixture; bind actual Subway source before any production adapter change",
+  "corrected_errors": [
+    {
+      "exit_status": 1,
+      "source": "First delivery verifier compared a Go generic NewStream name with a non-generic suffix",
+      "correction": "Matched the exact generic symbol including type arguments and rechecked the direct CALL target"
+    },
+    {
+      "exit_status": null,
+      "source": "Initial draft used a single name for duplicated protobuf types and a linear Mermaid graph for callback edges",
+      "correction": "Resolved request/response/usage struct pointers by raw type descriptors; corrected graph ordering and dotted callback edges before delivery"
+    },
+    {
+      "exit_status": 0,
+      "source": "Disassembler pretty-printed negative RIP displacements as unsigned, producing an unmapped memory-preview address",
+      "correction": "Decoded signed int32 displacements directly; validated callbacks at 30482080/30482176 and clone function value at 205911392"
+    }
+  ]
+}

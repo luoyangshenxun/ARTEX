@@ -1,0 +1,608 @@
+{
+  "date": "2026-11-27",
+  "sample": "C3",
+  "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+  "official_client_executed": false,
+  "authenticated_end_to_end_tested": false,
+  "runtime_hook_or_bridge_invoked": false,
+  "verification_kind": "Raw-byte direct CALL verification, Go interface/itab decoding and selected instruction operands",
+  "verified_functions": 278,
+  "verified_direct_call_instructions": 3447,
+  "unresolved_indirect_call_sites": 341,
+  "anchors": [
+    {
+      "source": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).GenerateStream",
+      "source_offset": 38873216,
+      "instruction_offset": 38873632,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildRequest",
+      "target_offset": 30421376
+    },
+    {
+      "source": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).GenerateStream",
+      "source_offset": 38873216,
+      "instruction_offset": 38873880,
+      "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openStreamGenerateContentWithOptions",
+      "target_offset": 38877568
+    },
+    {
+      "source": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openStreamGenerateContentWithOptions",
+      "source_offset": 38877568,
+      "instruction_offset": 38879488,
+      "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openCCPAContinuationStream",
+      "target_offset": 38880000
+    },
+    {
+      "source": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openCCPAContinuationStream",
+      "source_offset": 38880000,
+      "instruction_offset": 38880077,
+      "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).newCCPAHTTPTransport",
+      "target_offset": 38874752
+    },
+    {
+      "source": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).newCCPAHTTPTransport",
+      "source_offset": 38874752,
+      "instruction_offset": 38875221,
+      "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.New",
+      "target_offset": 30491648
+    },
+    {
+      "source": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).Stream",
+      "source_offset": 38875392,
+      "instruction_offset": 38875623,
+      "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream",
+      "target_offset": 30493184
+    },
+    {
+      "source": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream",
+      "source_offset": 30493184,
+      "instruction_offset": 30493559,
+      "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+      "target_offset": 30482240
+    },
+    {
+      "source": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream",
+      "source_offset": 30493184,
+      "instruction_offset": 30494148,
+      "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).newPostRequest",
+      "target_offset": 30502592
+    },
+    {
+      "source": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream",
+      "source_offset": 30493184,
+      "instruction_offset": 30494194,
+      "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).clientForCall",
+      "target_offset": 30504672
+    },
+    {
+      "source": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream",
+      "source_offset": 30493184,
+      "instruction_offset": 30494240,
+      "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.sendStreamRequestWithIdleTimeout",
+      "target_offset": 30484512
+    },
+    {
+      "source": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.sendStreamRequestWithIdleTimeout",
+      "source_offset": 30484512,
+      "instruction_offset": 30485210,
+      "target": "net/http.(*Client).do",
+      "target_offset": 5977152
+    },
+    {
+      "source": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+      "source_offset": 30482240,
+      "instruction_offset": 30482432,
+      "target": "google3/third_party/golang/protobuf/v2/encoding/protojson/protojson.MarshalOptions.marshal",
+      "target_offset": 3042784
+    },
+    {
+      "source": "google3/third_party/jetski/cli/backend/backend.(*ServerBackend).applyAuthResult",
+      "source_offset": 47562368,
+      "instruction_offset": 47563468,
+      "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).SetTokenSource",
+      "target_offset": 38746560
+    },
+    {
+      "source": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetHTTPClient",
+      "source_offset": 38755648,
+      "instruction_offset": 38755692,
+      "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetTokenSource",
+      "target_offset": 38752384
+    },
+    {
+      "source": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*oauthTransport).RoundTrip",
+      "source_offset": 38737472,
+      "instruction_offset": 38737838,
+      "target": "google3/third_party/golang/oauth2/oauth2.(*Token).SetAuthHeader",
+      "target_offset": 14614208
+    },
+    {
+      "source": "google3/third_party/jetski/cli/backend/auth/auth.(*oauthMethod).completeOAuth.func1.1",
+      "source_offset": 39623872,
+      "instruction_offset": 39624106,
+      "target": "google3/third_party/golang/oauth2/oauth2.(*Config).Exchange",
+      "target_offset": 14610048
+    },
+    {
+      "source": "google3/third_party/jetski/cli/backend/auth/auth.(*oauthMethod).StartInteractive",
+      "source_offset": 39598048,
+      "instruction_offset": 39598313,
+      "target": "google3/third_party/golang/oauth2/oauth2.GenerateVerifier",
+      "target_offset": 14613280
+    },
+    {
+      "source": "google3/third_party/jetski/cli/backend/auth/auth.(*oauthMethod).StartInteractive",
+      "source_offset": 39598048,
+      "instruction_offset": 39598381,
+      "target": "google3/third_party/golang/oauth2/oauth2.S256ChallengeFromVerifier",
+      "target_offset": 14613376
+    },
+    {
+      "source": "google3/third_party/golang/oauth2/oauth2.(*tokenRefresher).Token",
+      "source_offset": 14611520,
+      "instruction_offset": 14611991,
+      "target": "google3/third_party/golang/oauth2/oauth2.retrieveToken",
+      "target_offset": 14615392
+    },
+    {
+      "source": "google3/third_party/golang/oauth2/internal/internal.doTokenRoundTrip",
+      "source_offset": 14595904,
+      "instruction_offset": 14596281,
+      "target": "net/http.(*Client).do",
+      "target_offset": 5977152
+    },
+    {
+      "source": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Recv",
+      "source_offset": 30489632,
+      "instruction_offset": 30489856,
+      "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.parseSSEBlock",
+      "target_offset": 30487328
+    }
+  ],
+  "auth_provider_interface": {
+    "address": 5570514416,
+    "offset": 201800688,
+    "methods": [
+      {
+        "itab_byte": 24,
+        "name": "GetAuthMethod"
+      },
+      {
+        "itab_byte": 32,
+        "name": "GetCAICProject"
+      },
+      {
+        "itab_byte": 40,
+        "name": "GetEndpointURL"
+      },
+      {
+        "itab_byte": 48,
+        "name": "GetEntitlement"
+      },
+      {
+        "itab_byte": 56,
+        "name": "GetGCPLocation"
+      },
+      {
+        "itab_byte": 64,
+        "name": "GetHTTPClient"
+      },
+      {
+        "itab_byte": 72,
+        "name": "GetTokenSource"
+      },
+      {
+        "itab_byte": 80,
+        "name": "GetUserAgentName"
+      },
+      {
+        "itab_byte": 88,
+        "name": "GetUserTier"
+      },
+      {
+        "itab_byte": 96,
+        "name": "GetWIFProvider"
+      },
+      {
+        "itab_byte": 104,
+        "name": "IsBusinessEnterprise"
+      },
+      {
+        "itab_byte": 112,
+        "name": "IsBusinessPayGo"
+      },
+      {
+        "itab_byte": 120,
+        "name": "IsEval"
+      },
+      {
+        "itab_byte": 128,
+        "name": "ResolveAuthMode"
+      },
+      {
+        "itab_byte": 136,
+        "name": "SetEndpointURL"
+      },
+      {
+        "itab_byte": 144,
+        "name": "SetHTTPHeaders"
+      },
+      {
+        "itab_byte": 152,
+        "name": "SetUserTier"
+      },
+      {
+        "itab_byte": 160,
+        "name": "ShouldUseCAICProjectAsOverride"
+      }
+    ]
+  },
+  "provider_tables": [
+    {
+      "offset": 205843752,
+      "interface": "*codeassistclient.AuthProvider",
+      "concrete": "*codeassistclient.AntigravityHubAuthProvider",
+      "methods": [
+        {
+          "itab_byte": 24,
+          "address": 5407487648,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetAuthMethod",
+          "offset": 38775968,
+          "name": "GetAuthMethod"
+        },
+        {
+          "itab_byte": 32,
+          "address": 5407485728,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetCAICProject",
+          "offset": 38774048,
+          "name": "GetCAICProject"
+        },
+        {
+          "itab_byte": 40,
+          "address": 5407487872,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetEndpointURL",
+          "offset": 38776192,
+          "name": "GetEndpointURL"
+        },
+        {
+          "itab_byte": 48,
+          "address": 5407489184,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetEntitlement",
+          "offset": 38777504,
+          "name": "GetEntitlement"
+        },
+        {
+          "itab_byte": 56,
+          "address": 5407485984,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetGCPLocation",
+          "offset": 38774304,
+          "name": "GetGCPLocation"
+        },
+        {
+          "itab_byte": 64,
+          "address": 5407486848,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetHTTPClient",
+          "offset": 38775168,
+          "name": "GetHTTPClient"
+        },
+        {
+          "itab_byte": 72,
+          "address": 5407482592,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetTokenSource",
+          "offset": 38770912,
+          "name": "GetTokenSource"
+        },
+        {
+          "itab_byte": 80,
+          "address": 5407487328,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetUserAgentName",
+          "offset": 38775648,
+          "name": "GetUserAgentName"
+        },
+        {
+          "itab_byte": 88,
+          "address": 5407472320,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetUserTier",
+          "offset": 38760640,
+          "name": "GetUserTier"
+        },
+        {
+          "itab_byte": 96,
+          "address": 5407473760,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetWIFProvider",
+          "offset": 38762080,
+          "name": "GetWIFProvider"
+        },
+        {
+          "itab_byte": 104,
+          "address": 5407486368,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).IsBusinessEnterprise",
+          "offset": 38774688,
+          "name": "IsBusinessEnterprise"
+        },
+        {
+          "itab_byte": 112,
+          "address": 5407486240,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).IsBusinessPayGo",
+          "offset": 38774560,
+          "name": "IsBusinessPayGo"
+        },
+        {
+          "itab_byte": 120,
+          "address": 5407488384,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).IsEval",
+          "offset": 38776704,
+          "name": "IsEval"
+        },
+        {
+          "itab_byte": 128,
+          "address": 5407486496,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).ResolveAuthMode",
+          "offset": 38774816,
+          "name": "ResolveAuthMode"
+        },
+        {
+          "itab_byte": 136,
+          "address": 5407488160,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).SetEndpointURL",
+          "offset": 38776480,
+          "name": "SetEndpointURL"
+        },
+        {
+          "itab_byte": 144,
+          "address": 5407488608,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).SetHTTPHeaders",
+          "offset": 38776928,
+          "name": "SetHTTPHeaders"
+        },
+        {
+          "itab_byte": 152,
+          "address": 5407471712,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).SetUserTier",
+          "offset": 38760032,
+          "name": "SetUserTier"
+        },
+        {
+          "itab_byte": 160,
+          "address": 5407488416,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).ShouldUseCAICProjectAsOverride",
+          "offset": 38776736,
+          "name": "ShouldUseCAICProjectAsOverride"
+        }
+      ]
+    },
+    {
+      "offset": 205843920,
+      "interface": "*codeassistclient.AuthProvider",
+      "concrete": "*codeassistclient.CLIAuthProvider",
+      "methods": [
+        {
+          "itab_byte": 24,
+          "address": 5407460480,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetAuthMethod",
+          "offset": 38748800,
+          "name": "GetAuthMethod"
+        },
+        {
+          "itab_byte": 32,
+          "address": 5407464640,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetCAICProject",
+          "offset": 38752960,
+          "name": "GetCAICProject"
+        },
+        {
+          "itab_byte": 40,
+          "address": 5407467872,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetEndpointURL",
+          "offset": 38756192,
+          "name": "GetEndpointURL"
+        },
+        {
+          "itab_byte": 48,
+          "address": 5407470080,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetEntitlement",
+          "offset": 38758400,
+          "name": "GetEntitlement"
+        },
+        {
+          "itab_byte": 56,
+          "address": 5407464928,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetGCPLocation",
+          "offset": 38753248,
+          "name": "GetGCPLocation"
+        },
+        {
+          "itab_byte": 64,
+          "address": 5407467328,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetHTTPClient",
+          "offset": 38755648,
+          "name": "GetHTTPClient"
+        },
+        {
+          "itab_byte": 72,
+          "address": 5407464064,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetTokenSource",
+          "offset": 38752384,
+          "name": "GetTokenSource"
+        },
+        {
+          "itab_byte": 80,
+          "address": 5407467808,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetUserAgentName",
+          "offset": 38756128,
+          "name": "GetUserAgentName"
+        },
+        {
+          "itab_byte": 88,
+          "address": 5407461184,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetUserTier",
+          "offset": 38749504,
+          "name": "GetUserTier"
+        },
+        {
+          "itab_byte": 96,
+          "address": 5407460960,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).GetWIFProvider",
+          "offset": 38749280,
+          "name": "GetWIFProvider"
+        },
+        {
+          "itab_byte": 104,
+          "address": 5407465344,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).IsBusinessEnterprise",
+          "offset": 38753664,
+          "name": "IsBusinessEnterprise"
+        },
+        {
+          "itab_byte": 112,
+          "address": 5407465216,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).IsBusinessPayGo",
+          "offset": 38753536,
+          "name": "IsBusinessPayGo"
+        },
+        {
+          "itab_byte": 120,
+          "address": 5407469312,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).IsEval",
+          "offset": 38757632,
+          "name": "IsEval"
+        },
+        {
+          "itab_byte": 128,
+          "address": 5407465472,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).ResolveAuthMode",
+          "offset": 38753792,
+          "name": "ResolveAuthMode"
+        },
+        {
+          "itab_byte": 136,
+          "address": 5407468096,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).SetEndpointURL",
+          "offset": 38756416,
+          "name": "SetEndpointURL"
+        },
+        {
+          "itab_byte": 144,
+          "address": 5407469504,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).SetHTTPHeaders",
+          "offset": 38757824,
+          "name": "SetHTTPHeaders"
+        },
+        {
+          "itab_byte": 152,
+          "address": 5407459072,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).SetUserTier",
+          "offset": 38747392,
+          "name": "SetUserTier"
+        },
+        {
+          "itab_byte": 160,
+          "address": 5407469344,
+          "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CLIAuthProvider).ShouldUseCAICProjectAsOverride",
+          "offset": 38757664,
+          "name": "ShouldUseCAICProjectAsOverride"
+        }
+      ]
+    }
+  ],
+  "http_roundtripper": {
+    "offset": 205310200,
+    "interface": "*http.RoundTripper",
+    "concrete": "*codeassistclient.oauthTransport",
+    "methods": [
+      {
+        "itab_byte": 24,
+        "address": 5407449152,
+        "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*oauthTransport).RoundTrip",
+        "offset": 38737472
+      }
+    ]
+  },
+  "hub_token_rpc_concrete_type_gate": {
+    "offset": 205843752,
+    "interface": "*codeassistclient.AuthProvider",
+    "concrete": "*codeassistclient.AntigravityHubAuthProvider",
+    "methods": [
+      {
+        "itab_byte": 24,
+        "address": 5407487648,
+        "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).GetAuthMethod",
+        "offset": 38775968
+      }
+    ]
+  },
+  "instruction_bindings": [
+    {
+      "instruction_offset": 38874887,
+      "instruction": "0000000142513907 file=38874887 lea rcx, ptr [rip+0x40632]                    mem=0x142553f40 file=39138624"
+    },
+    {
+      "instruction_offset": 38874966,
+      "instruction": "0000000142513956 file=38874966 lea rdx, ptr [rip+0x40543]                    mem=0x142553ea0 file=39138464"
+    },
+    {
+      "instruction_offset": 38875045,
+      "instruction": "00000001425139a5 file=38875045 lea rdx, ptr [rip+0x40414]                    mem=0x142553dc0 file=39138240"
+    },
+    {
+      "instruction_offset": 39138659,
+      "instruction": "0000000142553f63 file=39138659 mov rsi, qword ptr [rsi+0x28]"
+    },
+    {
+      "instruction_offset": 39138569,
+      "instruction": "0000000142553f09 file=39138569 mov rsi, qword ptr [rsi+0x40]"
+    },
+    {
+      "instruction_offset": 38755891,
+      "instruction": "00000001424f6833 file=38755891 lea rdx, ptr [rip+0x9ed72be]                  mem=0x14c3cdaf8 file=205310200"
+    },
+    {
+      "instruction_offset": 59897702,
+      "instruction": "0000000143920166 file=59897702 lea rsi, ptr [rip+0x8b2fdbb]                  mem=0x14c44ff28 file=205843752"
+    },
+    {
+      "instruction_offset": 59897709,
+      "instruction": "000000014392016d file=59897709 cmp qword ptr [rdx+0x568], rsi"
+    },
+    {
+      "instruction_offset": 38737884,
+      "instruction": "00000001424f21dc file=38737884 cmp qword ptr [rax+0x10], 0x191"
+    }
+  ],
+  "strings": [
+    {
+      "offset": 76418396,
+      "bytes": 35,
+      "value": "https://cloudcode-pa.googleapis.com"
+    },
+    {
+      "offset": 74466734,
+      "bytes": 8,
+      "value": "%s/%s:%s"
+    },
+    {
+      "offset": 74164866,
+      "bytes": 3,
+      "value": "alt"
+    },
+    {
+      "offset": 74164869,
+      "bytes": 3,
+      "value": "sse"
+    },
+    {
+      "offset": 75676321,
+      "bytes": 21,
+      "value": "streamGenerateContent"
+    },
+    {
+      "offset": 76345385,
+      "bytes": 33,
+      "value": "enable-remote-local-browser-hands"
+    }
+  ],
+  "limitations": [
+    "Interface tables establish conditional dispatch for the identified concrete type; they are not an execution trace.",
+    "The selected calls are not an exhaustive whole-program graph. Unresolved callbacks remain explicit.",
+    "OAuth redirects, credentials, refresh HTTP and generation HTTP were not executed."
+  ]
+}

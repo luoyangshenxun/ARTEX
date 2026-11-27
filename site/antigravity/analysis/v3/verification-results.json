@@ -1,0 +1,284 @@
+{
+  "date": "2026-11-26",
+  "target": "H:\\orca\\rea\\site\\antigravity\\analysis",
+  "changed_report": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\antigravity-2.35.2-changes.md",
+  "status": "pass",
+  "source_report_preserved": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\antigravity-macos-fingerprint.md",
+    "bytes": 6685,
+    "sha256": "497d1343b09a97e1ef2cbc3142dbf9a4ca8e90c46bb6f93be0a464155006b7db"
+  },
+  "original_baseline": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+    "bytes": 10709,
+    "sha256": "8e30933cc10c763aae28fa07eec7e1749248d819dd2d669f8c1b43a3001bd182"
+  },
+  "commands": [
+    {
+      "label": "BASELINE",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "spawn_error": null
+    },
+    {
+      "label": "MODIFIED",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "spawn_error": null
+    },
+    {
+      "label": "DIFF",
+      "command": [
+        "C:/Program Files/Git/usr/bin/diff.exe",
+        "-U0",
+        "--label",
+        "antigravity-macos-fingerprint.md",
+        "--label",
+        "antigravity-macos-fingerprint.md",
+        "H:/orca/rea/site/antigravity/analysis/macos/transaction/BASELINE_FILE.md",
+        "H:/orca/rea/site/antigravity/analysis/macos/transaction/MODIFIED_FILE.md"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "--- antigravity-macos-fingerprint.md\n+++ antigravity-macos-fingerprint.md\n@@ -1 +1 @@\n-# Antigravity macOS 客户端指纹分析\n+# Antigravity 最新版变化分析 · 第三轮\n@@ -3 +3 @@\n-分析对象是官方 Antigravity App 2.32.0 的 macOS Apple Silicon 安装包。本文给出从 DMG、Electron `app.asar` 和 ARM64 原生 `language_server` 静态恢复的请求指纹，供 Subway 对照实现。\n+核验日期：2026-11-26。对照基线为项目第二轮的 Windows/macOS Hub **2.32.1**，本轮静态样本为 Windows x64、macOS arm64 Hub **2.35.2**，以及 Windows x64 `agy` **1.5.18**。官方客户端均未执行。\n@@ -5 +5 @@\n-## 结论\n+**结论：Hub 的生成链路发生了 codec/HTTP transport 拆分，但已对照的核心请求消息没有改变。兼容性上应特别关注 thinkingLevel 的枚举序列化条件、requestId 的会话 ID 归一化，以及 quota project 头的条件扩大。只更新版本和 CL 无法覆盖这些差异。**\n@@ -7 +7 @@\n-macOS ARM64 的 Hub 请求可以从静态代码恢复出以下核心 UA：\n+机器规格：[antigravity-hub-profiles.json](antigravity-hub-profiles.json)。完整证据：[evidence-catalog.json](evidence-catalog.json)；指令窗口：[evidence-excerpts.log](evidence-excerpts.log)。下文 `[ID]` 对应 catalog 条目，所有偏移都是十进制、零起始的文件字节偏移，不是虚拟地址。E2 为沿静态指令确认的实现，E3 为包内源码/描述符/精确字节，E4 为明确受限的跨平台推断，E5 为未解决的运行时状态；本轮无 E1 抓包。\n@@ -9,3 +9 @@\n-```text\n-antigravity/hub/2.32.0 (aidev_client; os_type=darwin; arch=arm64; cl=1020486441)\n-```\n+## 1. 最新版本与样本身份\n@@ -13 +11,6 @@\n-这是由原生二进制中的 UA 格式、评论字段、Changelist 常量，以及 Electron 启动参数共同重建的值。它不是 mitmproxy 运行时抓包结果；可选的 `auth_method`、`purpose`、`host_path`、`proxy_client` 评论是否在某个具体请求中出现，还取决于运行时认证和路由状态。\n+| 产品/样本 | 旧基线 | 本轮确认 | build 目录号 | 产品 CL |\n+|---|---|---|---|---|\n+| Windows Hub，W3 | 2.32.1 / 1021296516 | **2.35.2** | 4585983447007232 | **1029311855** |\n+| macOS Hub，M3 | 2.32.1 / 1021296516 | **2.35.2** | 4585983447007232 | **1029311855** |\n+| Windows `agy`，C3 | 1.5.9 | **1.5.18** | 6386224290725888 | **1030252320** |\n+| IDE | 首轮样本 2.7.0 | 官网列出 **2.8.0**，11 月 19 日 | 本轮未取二进制 | 未分析 |\n@@ -15 +18 @@\n-最关键的 macOS 结果如下：\n+Hub 官方 changelog 将 2.35.2 标为 **2026-11-25**；11 月 26 日取得的四个平台 channel 均为该版。CLI manifest 已返回 1.5.18，但下载页/changelog 仍列 1.5.16，不能把网页日期套给 1.5.18。两条发布渠道分别记录在 [update-sources.json](update-sources.json) 和 [changelog-summary.json](changelog-summary.json)。这里的“最新”指这些官方稳定分发源在本次采样时返回的版本，不涵盖内部/预览渠道。\n@@ -17,12 +20 @@\n-| 项目 | 静态确认值 | 证据 |\n-|---|---|---|\n-| App 版本 | `2.32.0` | `Info.plist`、`asar/package.json` |\n-| App 标识 | `com.google.antigravity` | `Info.plist` |\n-| Hub 启动参数 | `--override_ide_name antigravity`、`--subclient_type hub`、`--override_ide_version 2.32.0` | `dist/lsDefaults.js` |\n-| UA 基础格式 | `%s/%s/%s (%s)` | 原生 `codeassistclient.userAgent` |\n-| UA 评论分隔符 | `; ` | 原生字符串 |\n-| 平台评论 | `os_type=darwin` | 原生 `userAgent` |\n-| 架构评论 | `arch=arm64` | 原生 `userAgent` |\n-| 产品 Changelist | `1020486441` | 原生 `fallback_changelist_string` |\n-| Go 构建 Changelist | `1012564305` | `go version -m`；不是 UA 产品 CL |\n-| 默认 Cloud Code 地址 | `https://daily-cloudcode-pa.googleapis.com` | `dist/lsDefaults.js` |\n+官方下载源：\n@@ -30 +22,8 @@\n-## 样本与完整性\n+```text\n+https://antigravity.google/download\n+https://antigravity.google/docs/changelog\n+https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-win.yml\n+https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-win.yml\n+https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-mac.yml\n+https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-mac.yml\n+```\n@@ -32,13 +31 @@\n-| 项目 | 值 |\n-|---|---|\n-| 安装包 | `Antigravity-App-2.32.0-darwin-arm.parallel.dmg` |\n-| 官方下载构建目录 | `2.32.0-6141816156848128/darwin-arm` |\n-| DMG 字节数 | `241278833` |\n-| DMG SHA-256 | `7ec0f204cf306506ecd77abbb7ba2a6e722471dbf908a86433dcb8efa6ed98f7` |\n-| GCS CRC32C | `/QFW9w==`，与响应头一致 |\n-| 原生文件 | `Antigravity.app/Contents/Resources/bin/language_server` |\n-| 原生文件大小 | `205328048` |\n-| 原生文件 SHA-256 | `5084a59982e1ff3b6dc4cf2ca35680c72c23435450080c2921cd8996c8440aae` |\n-| 原生架构 | Mach-O ARM64 |\n-| Go pclntab 函数数量 | `190160` |\n-| 官方客户端是否执行 | 否 |\n+manifest 请求使用 `x-app-version: 2.32.1`。W3、M3、C3 下载后均验证了各自 manifest 的 SHA-512，再计算 SHA-256；样本 URL、字节数和哈希见 [samples.json](samples.json)。未下载 Windows arm64 / macOS x64 安装包，四 channel 同版不等于已分析四个平台。\n@@ -46 +33,5 @@\n-## P0：版本、UA 和 Changelist\n+| 样本 | 安装包 SHA-256 | 原生 language_server / CLI SHA-256 |\n+|---|---|---|\n+| W3 | `1c66f68fa45e9ebc55aec5479617a9eeaa305ba8b16a1bee8327b8bad9d10258` | `fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02` |\n+| M3 | `748ce2894e6a2651724606a1b917e9d695a037935f2fac666939abf7fd8c5a8d` | `8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575` |\n+| C3 | `a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d` | 同左，独立原生可执行文件 |\n@@ -48 +39,3 @@\n-Electron 层把 Hub 身份传给原生语言服务器：\n+## 2. UA、版本与 CL\n+\n+新版 Hub 的核心 UA：\n@@ -51,5 +44,2 @@\n---standalone\n---override_ide_name antigravity\n---subclient_type hub\n---override_ide_version 2.32.0\n---override_user_agent_name antigravity\n+antigravity/hub/2.35.2 (aidev_client; os_type=windows; arch=amd64; cl=1029311855)\n+antigravity/hub/2.35.2 (aidev_client; os_type=darwin; arch=arm64; cl=1029311855)\n@@ -58 +48 @@\n-原生 `codeassistclient.userAgent` 使用以下格式：\n+格式沿用第二轮；变化是版本与 CL。认证方式、purpose、host_path 等附加 comment 仍依赖运行时上下文，上面不是声称抓获的完整 HTTP UA。[UA-W3：函数偏移 45292672；UA-M3：37727152，E2]\n@@ -60,3 +50 @@\n-```text\n-%s/%s/%s (%s)\n-```\n+CL 从 `build.ClientInfo` 中首个 `strconv.Atoi` 的实际输入定位，避免把相邻库的 CL 误认为产品 CL。M3 的 Go string header 位于 **194751888**，数据位于 **66482584**；W3 分别为 **203074096 / 74794656**。两平台产品 CL 相同，提供了新的同版跨平台证据。[CL-M3、CL-W3，E2]\n@@ -64 +52 @@\n-其中 Hub 的三个主体字段由上述参数提供，评论字段通过 `strings.Join(..., \"; \")` 组合。原生二进制中可直接看到：\n+历史三元组：\n@@ -66,10 +54,5 @@\n-```text\n-aidev_client\n-os_type=%s\n-arch=%s\n-cl=%d\n-auth_method=%s\n-purpose=%s\n-host_path=%s\n-proxy_client=%s\n-```\n+| app_version | build_dir_id | cl | 证据 |\n+|---|---|---|---|\n+| 2.32.0 | 6141816156848128 | 1020486441 | 第一轮 macOS |\n+| 2.32.1 | 6001966350991360 | 1021296516 | 第二轮 Windows/macOS |\n+| 2.35.2 | 4585983447007232 | 1029311855 | 本轮 Windows/macOS |\n@@ -77 +60 @@\n-`fallback_changelist_string` 是一个长度为 10 的 Go 字符串，值为：\n+**没有证据支持从版本字符串或 build 目录号算出 CL。** 自动发现版本可读 manifest；确定 CL 仍应读取对应、经过哈希固定的原生二进制。C3 的 1030252320 属于 CLI，不能代替 Hub CL。\n@@ -79,3 +62 @@\n-```text\n-1020486441\n-```\n+## 3. 生成链路：拆分实现，保留已确认的 CCPA 入口\n@@ -83 +64 @@\n-它被 `codeassistclient.userAgent` 用作数值 Changelist 的回退值，因此本样本的默认 Hub 指纹是：\n+旧版 `codeassistclient.BuildGenerateContentRequest / computeRequestID / marshalCCPARequest` 等职责迁移至：\n@@ -86 +67,6 @@\n-antigravity/hub/2.32.0 (aidev_client; os_type=darwin; arch=arm64; cl=1020486441)\n+codeassistclient.CodeAssistClient.GenerateStream\n+  -> model_api/codecs/ccpa/ccpa.BuildRequest\n+  -> codeassistclient.openStreamGenerateContent\n+  -> codeassistclient.openCCPAContinuationStream\n+  -> model_api/transports/ccpahttp.Transport.Stream\n+  -> ccpahttp.MarshalRequest / newPostRequest\n@@ -89 +75,17 @@\n-原生文件的 Go build info 另有：\n+这不是只看符号名：M3 的 `GenerateStream` 在 **37704244** 直接调用 `ccpa.BuildRequest`，在 **37704400** 调用 dispatch；continuation 分支实际绑定新 HTTP transport。[GENERATE、BUILD、DISPATCH、CONTINUATION、HTTP-BRIDGE，E2；调用边见 generation-callers.json]\n+\n+该 CCPA 流式分支继续使用 `POST /v1internal:streamGenerateContent?alt=sse`、`application/json`、protojson 的 lowerCamelCase。新版 `Transport.Unary` 同时确认支持 `generateContent`，但不能据此断言普通聊天已经切到非流式，也不能将 descriptor 注册的 `streamGenerateChat` 当成主调用路径。[HTTP-STREAM：30919008，action 指令 30919572；HTTP-UNARY：30920576，action 指令 30920980，E2]\n+\n+个人 AICode/gateway、business 等分支仍存在；`USE_AICODE`/feature 状态/冷却条件保留。profile 限定为 personal CCPA 分支，没有把它扩大为每个账号、每次请求的唯一线路。[AICODE-FLOW：37713568，E2/E5]\n+\n+### 3.1 thinkingLevel 改变整个请求的枚举编码条件\n+\n+| 行为 | Hub 2.32.1 | Hub 2.35.2 |\n+|---|---|---|\n+| 触发 `UseEnumNumbers` 的条件 | thinkingLevel 是 5 或 6 | **thinkingLevel > 4**，有符号比较 |\n+| 默认字段名 | lowerCamelCase | lowerCamelCase |\n+| 影响范围 | 此次 protojson marshal 中的枚举字段 | 同左，不局限于 thinkingLevel 一个字段 |\n+\n+M3 `MarshalRequest` 在 **30909764 / 30909772** 检查 5、6，又在 **30909780** 比较 4，`b.le` 跳过；其余大于 4 的值在 **30909792** 启用该选项。旧实现位于 M1 **35542000**，只接受 5、6。[MARSHAL，E2；旧证据见第二轮 catalog]\n+\n+经 Go 运行时类型的真实指针逐层确认，字段为：\n@@ -92 +94,4 @@\n-go1.28-20261102-RC00 cl/1012564305 +298f53e483\n+GenerateContentRequest.Request                    +40\n+  -> inner.GenerateContentRequest.GenerationConfig +168\n+  -> GenerationConfig.ThinkingConfig               +272\n+  -> ThinkingConfig.ThinkingLevel                   +24\n@@ -95 +100 @@\n-`1012564305` 是 Go 构建信息中的工具链/构建 CL，不能替代 UA 中的产品 CL `1020486441`。\n+类型定义偏移分别为 **153266008、154365328、154582256、152882224**，详见 [serialization-types.json](serialization-types.json)。这一步排除了同名 proto 类型的其他版本。[WIRE-TYPE-0..3，E3]\n@@ -97 +102 @@\n-## P1：请求头\n+因此新 thinking level 场景可能让 `enabledCreditTypes` 等枚举一起变为数字。不要把 `GOOGLE_ONE_AI` 总写成字符串或总写成数字；该字段本身仍由 `EnableAiCredits` 决定是否携带。[BUILD：开关 30862048、枚举值 1 写入 30862080、字段写入 30862120，E2]\n@@ -99 +104 @@\n-`CodeAssistClient.setHeaders` 静态确认每个请求的公共处理至少包括：\n+### 3.2 requestId 新增会话路径归一化\n@@ -101,7 +106 @@\n-| 头 | 结论 |\n-|---|---|\n-| `User-Agent` | 由原生 `userAgent` 生成；macOS ARM64 默认值见上 |\n-| `Content-Type` | 原生路径会设置为 `application/json`；具体请求可能由其他层覆盖 |\n-| `Authorization` | 由认证 provider 设置；Hub provider 的实现单独存在 |\n-| `X-Goog-User-Project` | 只在 quota project / 路由条件满足时由 `maybeOverrideQuotaProject` 加入 |\n-| `X-Goog-Request-Reason` | 原生代码存在条件分支，不能静态断言每个 action 都发送 |\n+新增 `ccpa.normalizeConversationID`：扫描最后一个 `/`，用 `uuid.Parse` 检查其后缀。有效 UUID 后缀取代完整输入；无分隔符或解析失败时保留原输入。[NORMALIZE-ID：30856928；扫描 30856984、解析 30857052、返回后缀 30857076，E2]\n@@ -109 +108 @@\n-原生字符串表还包含这些候选头名或头相关字段：\n+例如，`workspace/<UUID>` 在后缀有效时归一为 `<UUID>`。requestId 保留斜杠分段形式：\n@@ -112,5 +111,3 @@\n-X-Goog-User-Project\n-X-Goog-Request-Reason\n-Authorization\n-User-Agent\n-Content-Type\n+<REQUEST_TYPE>/<NORMALIZED_CONVERSATION_ID>/<TIMESTAMP_MS>/<USER_PROMPT_ID>/<REASON_ENUM>\n+<REQUEST_TYPE>/<TIMESTAMP_MS>/<USER_PROMPT_ID>/<REASON_ENUM>\n+<REQUEST_TYPE>/<UUID_V4>  （无 user prompt ID）\n@@ -119 +116 @@\n-`aicode`、trajectory、代理和安装标识相关字符串也出现在二进制中，但仅凭字符串表不能证明它们在每一个 `/v1internal:*` 请求中都存在，更不能证明顺序。要获得真实线上头集合和顺序，仍需在可运行的 macOS 环境上抓包。\n+新 `ComputeRequestID` 起点 **30856304**，**30856364** 调用归一化。它不支持将 Subway 的 `agent-<uuid>` 直接视为同样的构造。[REQUEST-ID，E2]\n@@ -121 +118 @@\n-`X-Goog-Api-Client: gl-node/22.21.1` 是 Subway 当前给出的 Node 客户端值。macOS 官方请求由 Go 原生 `language_server` 发出，静态代码没有把这个 Node 值作为官方 macOS 指纹确认下来，因此 Subway 不能直接把它当成 macOS 真值。\n+外层 `userPromptId` 在参与 requestId 计算后，仍被 dispatch 清空；新 transport clone/stamp 也排除该字段。不要因为 schema 中存在它而始终发送。`requestType` 来自上层调用方，本轮不声称它只有 `agent`/`web_search` 两值。[DISPATCH：37708520 / 37708548；STAMP：30909904，E2]\n@@ -123 +120 @@\n-## P1：metadata 和请求体 schema\n+## 4. schema 与 metadata：请求稳定，响应新增字段\n@@ -125 +122 @@\n-原生 protobuf descriptor 确认 `ClientMetadata` 字段为：\n+M3 和 W3 的五个 raw descriptor 逐个 SHA-256 相同。与 M1 对照，以下八个消息的归一化定义没有变化：`Credits`、`GenerateContentRequest`、`FetchAvailableModelsRequest`、`OnboardUserRequest`、`LoadCodeAssistRequest`、`ClientMetadata`、`GenerateChatRequest`、`InternalAtomicAgenticChatRequest`。这是所选消息的比较，不代表内嵌的所有 proto 都没变。[SCHEMA-M3-*、SCHEMA-W3-*，E3；完整差异见 schema-diff.json]\n@@ -127 +124,3 @@\n-| 字段 | 类型/枚举 | macOS 结论 |\n+已定位的响应新增项：\n+\n+| 位置 | 新增定义 | 对解析方的影响 |\n@@ -129,8 +128,3 @@\n-| `ide_type` | `ANTIGRAVITY=9` | 应使用 Antigravity |\n-| `ide_version` | 字符串 | `2.32.0` |\n-| `plugin_version` | 字符串 | schema 存在，静态未确认运行时是否填充 |\n-| `platform` | `DARWIN_AMD64=1`、`DARWIN_ARM64=2` 等 | Apple Silicon 为 `DARWIN_ARM64` |\n-| `update_channel` | 字符串 | schema 存在，静态未确认运行时是否填充 |\n-| `duet_project` | 字符串 | schema 存在，运行时取决于账号/项目 |\n-| `plugin_type` | 枚举 | schema 存在，静态未确认 Hub 请求的最终值 |\n-| `ide_name` | 字符串 | `antigravity` |\n+| `FetchAvailableModelsResponse` | `groupedModels`、`ModelVariantList`、`SupportedThinkingLevel` | 可表达模型分组、显示名、thinking 选项/默认后缀 |\n+| `GenerateContentResponse.Metadata.SafetySignals` | `introspectionScores` 及分类器/分数子消息 | 接收方应容忍并按需保留新响应字段 |\n+| `cloudcode.proto` | raw descriptor 哈希改变，但规范化消息/枚举/service 定义相同 | 本轮不将元数据字节差异判成 wire 结构变化 |\n@@ -138 +132 @@\n-确认的请求消息字段如下：\n+load/onboard 的实际构造仍然是：\n@@ -140,26 +134,2 @@\n-```text\n-LoadCodeAssistRequest:\n-  cloudaicompanion_project\n-  metadata\n-  mode (optional)\n-\n-OnboardUserRequest:\n-  tier_id\n-  cloudaicompanion_project\n-  metadata\n-\n-GenerateContentRequest:\n-  project\n-  request_id\n-  request\n-  model\n-  user_prompt_id\n-  user_agent\n-  request_type\n-  enabled_credit_types\n-\n-FetchAvailableModelsRequest:\n-  project\n-  request_id\n-  entitlement\n-  location\n+```json\n+{\"metadata\":{\"ideType\":\"ANTIGRAVITY\"}}\n@@ -168 +138 @@\n-schema 中存在 `thought_signature` 相关字段和内容处理代码；本次静态分析确认了实现存在，未确认某一次真实请求中它的具体值和编码。\n+可另有 project/tier 等调用参数，但该 metadata 构造中未设置 `ideVersion`、`ideName`、`platform`；`pluginType` 为零值，默认序列化时省略。M3 load 的 enum 9 / plugin 零值写入位于 **37847120 / 37847124**，onboard 位于 **37851048 / 37851052**。W3 相应构造也单独核对。[LOAD-M3、ONBOARD-M3、LOAD-W3、ONBOARD-W3，E2]\n@@ -170 +140 @@\n-## P2：端点与 OAuth\n+`WINDOWS_AMD64=5` 和 macOS 对应平台仍是 schema 枚举定义，不能将它们误当成这些 metadata 已发送的值。`fetchAvailableModels` 转到新 transport，所选请求定义仍支持 project/requestId/entitlement/location；schema 支持不等于每个字段都会填写。\n@@ -172 +142 @@\n-App 通过 `dist/lsDefaults.js` 给语言服务器传入：\n+## 5. 请求头与端点：quota context 的适用范围扩大\n@@ -174,3 +144 @@\n-```text\n-API server:\n-  https://generativelanguage.googleapis.com\n+新版 `CodeAssistClient.setHeaders` 保留旧 `/v1alpha/remote:` 路径分支，并新增 `isAICodeRequestURL` 条件，可进入 `maybeOverrideQuotaProject`。旧版仅有前一个路径分支。[HEADERS：37729408；新 predicate 调用 **37730200**、quota override **37730240**，E2；旧函数 M1 35572000]\n@@ -178,3 +146 @@\n-Cloud Code endpoint:\n-  https://daily-cloudcode-pa.googleapis.com\n-```\n+这只证明特定请求上下文的 quota project 覆盖扩大，**不等于每个 CCPA 请求都应加 `X-Goog-User-Project`**。另有 auth provider 自身的账号/host/project gate。`isAICodeRequestURL` 还检查非 AICode Google host，并读取 `AICODE_ENDPOINT_URL` / `JETSKI_SERVICE_ENDPOINT_URL` 等配置，不能仅以字符串含有 aicode 决定。[HEADERS-PROVIDER：37623200；AICODE-URL：37730288，E2]\n@@ -182 +148 @@\n-原生 descriptor 注册了包括以下在内的 `/v1internal:*` RPC：\n+其它已对照部分：\n@@ -184,11 +150,8 @@\n-```text\n-/v1internal:loadCodeAssist\n-/v1internal:onboardUser\n-/v1internal:onboardUserBackgroundTasks\n-/v1internal:streamGenerateChat\n-/v1internal:generateChat\n-/v1internal:listModelConfigs\n-/v1internal:recordCodeAssistMetrics\n-/v1internal:recordClientEvent\n-/v1internal:fetchAdminControls\n-```\n+| 项目 | 本轮结果 |\n+|---|---|\n+| `X-Goog-Api-Client: gl-node/22.21.1` | 新 native 中无该常量，沿用的 Go CCPA 公共构造不设置它；仍不应作为 Hub 固定头 |\n+| `X-Goog-Request-Reason` | 条件性上下文，未发现应始终发送的依据 |\n+| Content-Type / Authorization | JSON 请求头；OAuth2 transport 的 Bearer 授权 |\n+| Endpoint | bootstrap daily；个人/business/GCP ToS 与自定义配置分别选路 |\n+| prod 优先 / 5 分钟 fallback | 仍未发现可据以复刻的官方统一策略 |\n+| 完整头序、自动 transport 头 | 静态分析不能给出最终线上全集，仍为 E5 |\n@@ -196 +159 @@\n-个人账号 OAuth 客户端：\n+端点判断函数 `AntigravityHubAuthProvider.UpdateEndpointURL` 位于 **37624448**，保留 `CLOUD_CODE_URL`/dev/custom guards；prod/daily 的关键分支见 **37624788 / 37624828**。[ENDPOINT，E2]\n@@ -198,3 +161 @@\n-```text\n-client_id:\n-1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com\n+“无 gl-node 字符串”本身只是一项阴性证据，结论同时限定在已追踪的公共构造路径，未声称所有动态 header override 都已排除。\n@@ -202,8 +163 @@\n-scopes:\n-https://www.googleapis.com/auth/cloud-platform\n-https://www.googleapis.com/auth/userinfo.email\n-https://www.googleapis.com/auth/userinfo.profile\n-https://www.googleapis.com/auth/cclog\n-https://www.googleapis.com/auth/experimentsandconfigs\n-https://www.googleapis.com/auth/aicode\n-```\n+## 6. OAuth 与 prompt/signature\n@@ -211 +165 @@\n-企业账号客户端：\n+包内 `dist/remote/signInUrls.js` 从 5684 字节增至 12234 字节，但 **`LS_GOOGLE_SCOPES` 与 `SIGN_IN_CLIENTS` 配置块逐字节相同**。个人 client_id 仍为 `1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com`，六 scope 包含 `aicode`；PKCE S256、offline、consent、动态 loopback `/auth/callback` 保留。[OAUTH-SOURCE-M3/W3、OAUTH-CONFIG：41958992、OAUTH-URL：41917120，E2/E3；source-diff.json]\n@@ -213,6 +167 @@\n-```text\n-client_id:\n-884354919052-36trc1jjb3tguiac32ov6cod268c5blh.apps.googleusercontent.com\n-```\n-\n-WIF 客户端：\n+新增的是远程插件/MCP 登录中转辅助与校验：state/consent 处理、loopback 地址分类、参数冲突与本地网络相关检查。不能将文件体积增加解释成个人 OAuth client 或 scope 已轮换。`lsDefaults.js` 另把未提供 CSRF token 时的 `--csrf_token` 参数改为条件传入，Hub subclient/version 启动参数保留。[LAUNCH-M3/W3，E3]\n@@ -220,4 +169 @@\n-```text\n-client_id:\n-a2a6f0e3e-3ff0-462b-869a-47277df4c806\n-```\n+三条嵌入 client_secret 候选的 SHA-256 inventory 与第二轮相同；不发布明文，也不据此建立每个 client_id 与 secret 的映射。没有 token 的有效性、撤销状态或重新授权实测结论。\n@@ -225 +171 @@\n-登录 URL 的静态校验要求：\n+第二轮的 **1133 字节** identity 模板在 W3/M3/C3 均原样存在。M3 偏移 **59500955**，SHA-256：\n@@ -228,5 +174 @@\n-response_type=code\n-access_type=offline\n-code_challenge_method=S256\n-code_challenge=<PKCE value>\n-redirect_uri=http://localhost:<port>/auth/callback\n+bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b\n@@ -235 +177 @@\n-## 版本号权威来源\n+这证明该模板未被替换，不证明所有模型/实验/调用都会用同一最终 systemInstruction。[IDENTITY，E3/E5]\n@@ -237 +179 @@\n-App 内置的 `Contents/app-update.yml` 指向：\n+thought signature 的工具调用关联路径迁入新 codec，`processToolCalls` / `ConvertResponse` 仍处理签名；运行时类型保留 `ChatToolCall.Id/ThoughtSignature/ThinkingSignature` 和 `ChatMessagePrompt.Signature/ThinkingSignature`。前者类型偏移 **153523456**，后者 **154406608**；字段分别见 serialization-types.json。[THOUGHT-SEND：30866880、THOUGHT-RECEIVE：30878224、SIGNATURE-TYPE-*，E2/E3]\n@@ -239,3 +181 @@\n-```text\n-https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/\n-```\n+没有执行工具往返，故不声称新版本所有模型的签名回传行为已运行验证。\n@@ -243 +183 @@\n-macOS 更新器设置：\n+## 7. 对 Subway 对照的实际影响\n@@ -245,4 +185 @@\n-```text\n-channel = latest-${process.arch}\n-request header = x-app-version: <App.getVersion()>\n-```\n+仍以需求中 f314f5d7 的源码摘录为基线；本轮没有重新查询线上配置、账号或 Subway 源码。\n@@ -250 +187,11 @@\n-因此 Apple Silicon 的 manifest 名称为：\n+| Subway 摘录中的实现 | 本轮静态结论 |\n+|---|---|\n+| `antigravity/hub/2.23.0 windows/amd64`，无 CL | 与新版核心格式/值不符；新版版本与 CL 必须成对固定 |\n+| `agent-<uuid>` requestId | 与已确认的斜杠分段格式不同；新增会话 UUID 后缀归一化 |\n+| 将 JSON enum 当成固定字符串 | 新版在 thinkingLevel >4 时对整个请求启用数字枚举 |\n+| onboard 带 `PLATFORM_UNSPECIFIED`、`pluginType:GEMINI` | 常规 Hub 构造只设置 `ideType`；零值省略 |\n+| load 带 ideVersion/ideName | 本轮构造仍未设置这两项 |\n+| 固定 Node API client 头、daily Host | 没有 Hub Go 公共路径依据；Host 由所选 URL 决定 |\n+| prod 优先 | 官方按账号/配置分支选择，不能无条件一刀切 |\n+| 五 scope，缺 `aicode` | 个人 Hub 配置仍是六 scope；本轮未授权/刷新真实账号 |\n+| 所有生成都强塞 identity | 模板未变，但最终注入仍受上层条件控制 |\n@@ -252,3 +199 @@\n-```text\n-latest-arm64-mac.yml\n-```\n+新 profile 同时提供 Windows/macOS 规格，并明确 `ready_as_unconditional_constants:false`。其中 null、`<PORT>` 等项是条件/运行时槽位，不能原样发送。Windows 的 UA、CL、metadata 和五份 descriptor 独立核对；详细生成指令分析在 M3，跨平台推广部分按 E4 标明。\n@@ -256 +201 @@\n-在 **2026 年 11 月 16 日**以 `x-app-version: 2.32.0` 查询，返回：\n+agy 1.5.18 中存在相同新 codec/transport 符号，但其 CL、产品身份独立。本轮没有把 Hub profile 复制成 CLI profile，也没有证据支持直接把 geminicli 的 UA 改成 agy 就能完成协议迁移。\n@@ -258,5 +203 @@\n-```text\n-version: 2.32.1\n-url: https://storage.googleapis.com/antigravity-public/antigravity-hub/2.32.1-6001966350991360/darwin-arm/Antigravity.zip\n-size: 216300499\n-```\n+## 8. 产品层面的更新\n@@ -264 +205 @@\n-这说明下载页显示的 2.32.0 与 live updater manifest 可能不同。自动同步应优先读取平台对应的 updater manifest，并保存 `version`、构建目录和校验值；不能只解析下载页或假设 App 版本等于 Hub build CL。\n+以下为官方 changelog 的摘要，区别于前文二进制证据：\n@@ -266 +207,8 @@\n-## Subway 差异清单\n+| 日期 | Hub 版本 | 可见变化 |\n+|---|---|---|\n+| 2026-11-16 | 2.32.2 | 侧问支持多轮与只读工具，修复诊断日志截断 |\n+| 2026-11-17 | 2.33.0 | SSH 远程 Linux、GitHub PR 集成及企业协作扩展 |\n+| 2026-11-20 | 2.34.0 | Gemini 4 Neon、MCP Apps，企业/ADC 编排支持 |\n+| 2026-11-23 | 2.35.0 | 默认无限本地会话历史、会话管理 API、HTML 产物搜索 |\n+| 2026-11-24 | 2.35.1 | 重启恢复活跃会话、插件面板、诊断上传调整 |\n+| 2026-11-25 | 2.35.2 | 运行中的对话可以切换模型 |\n@@ -268 +216 @@\n-对照用户提供的 Subway 当前值：\n+日期来自本次取得的官方条目；旧轮的 manifest 返回值是当时的独立观测，不能用今天的 changelog 覆盖。来源页哈希、条目字节偏移与摘要在 changelog-summary.json / update-sources.json。\n@@ -270,3 +218 @@\n-```text\n-User-Agent:\n-antigravity/hub/2.23.0 windows/amd64\n+## 9. 验证边界与交付\n@@ -274,3 +220 @@\n-X-Goog-Api-Client:\n-gl-node/22.21.1\n-```\n+本轮执行的是安装包哈希验证、静态解包、Go 类型/指令/descriptor 分析和报告事务验证；没有执行官方客户端、没有登录自有/他人账号、没有发起模型生成请求。不能从这些结果推断 TOS 403 的服务端原因或宣称改常量能恢复账号。\n@@ -278,35 +222,3 @@\n-| 项目 | macOS 官方静态值 | Subway 当前值 | 状态 |\n-|---|---|---|---|\n-| Hub 版本 | `2.32.0` | `2.23.0` | 过期/待确认 |\n-| OS | `darwin` | `windows` | 平台值不同 |\n-| 架构 | `arm64` | `amd64` | 样本平台不同 |\n-| UA 格式 | `antigravity/hub/2.32.0 (...)` | 无括号评论 | 缺失 |\n-| 首个评论 | `aidev_client` | 无 | 缺失 |\n-| 产品 CL | `cl=1020486441` | 无 | 缺失 |\n-| metadata `ideType` | `ANTIGRAVITY` | 需检查 Subway body | 待对照 |\n-| metadata `ideVersion` | `2.32.0` | 需检查 Subway body | 待对照 |\n-| metadata `platform` | `DARWIN_ARM64` | 需检查 Subway body | 待对照 |\n-| `X-Goog-Api-Client` | Go 原生路径的实际值未由静态分析确定 | `gl-node/22.21.1` | 不能直接沿用 |\n-| `Authorization` | provider 动态设置 | 需检查 Subway | 待对照 |\n-| `X-Goog-User-Project` | 按 quota project 条件设置 | 需检查 Subway | 待对照 |\n-\n-## 可直接喂给改造 A/B 的规则\n-\n-1. 版本同步读取 `latest-arm64-mac.yml` / 对应平台 manifest，使用返回的 `version` 和构建目录；App 页面版本只作为下载入口信息。\n-2. macOS Apple Silicon 的静态 UA 基线使用 `darwin`、`arm64`、产品 CL `1020486441`；不要把 Go build info 的 `1012564305` 当成产品 CL。\n-3. Hub 的 body metadata 至少应能表达 `ANTIGRAVITY`、App 版本、`DARWIN_ARM64` 和 `antigravity`。\n-4. `X-Goog-Api-Client: gl-node/22.21.1` 不能作为官方 macOS Go 客户端的已证实值。\n-5. 需要最终上线前的逐字节确认时，必须补一份 macOS 运行时抓包，核对动态 Authorization、quota project、请求 ID、可选 UA 评论和头顺序。\n-\n-## 证据文件\n-\n-- [download-provenance.json](./download-provenance.json)\n-- [latest-arm64-mac.yml](./latest-arm64-mac.yml)\n-- [native-evidence.json](./native-evidence.json)\n-- [request-schemas.json](./request-schemas.json)\n-- [user-agent-construction.disasm.txt](./user-agent-construction.disasm.txt)\n-- [ua-and-headers.disasm.txt](./ua-and-headers.disasm.txt)\n-- [serialization-and-auth.disasm.txt](./serialization-and-auth.disasm.txt)\n-- [extract-asar.mjs](./extract-asar.mjs)\n-- [inspect-native.mjs](./inspect-native.mjs)\n-- [decode-native-schemas.mjs](./decode-native-schemas.mjs)\n+原第二轮实际 macOS 报告保持原字节，新增本文件保存第三轮结果。沿用 macOS transaction 的四个角色：修改副本为本文件的精确副本，patch 可从第一轮完整基线重建它，ROLLBACK.sh 恢复同目录的 pristine baseline。BASELINE/MODIFIED/ROLLBACK probe 仅解析报告中的版本/CL，分别应读到 **2.32.0/1020486441 → 2.35.2/1029311855 → 2.32.0/1020486441**；实际 stdout、exit status 与哈希见 [verification-results.json](verification-results.json)。这些结果不是客户端网络行为测试。\n+\n+安装包、解出的二进制、ASAR 全文和批量反汇编均保持 Git 忽略；可发布的报告、JSON、脚本与精选指令单独检查 UTF-8、secret 明文与本地链接。\n",
+      "stderr": "",
+      "exit_status": 1,
+      "spawn_error": null
+    },
+    {
+      "label": "PATCH_REPLAY",
+      "command": [
+        "C:/Program Files/Git/usr/bin/patch.exe",
+        "--binary",
+        "--batch",
+        "--forward",
+        "H:/orca/rea/site/antigravity/analysis/tools/v3-transaction/patch-replay.md",
+        "H:/orca/rea/site/antigravity/analysis/macos/transaction/DIFF_FILE.patch"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "patching file H:/orca/rea/site/antigravity/analysis/tools/v3-transaction/patch-replay.md\n",
+      "stderr": "",
+      "exit_status": 0,
+      "spawn_error": null
+    },
+    {
+      "label": "ROLLBACK_SCRIPT",
+      "command": [
+        "C:/Program Files/Git/usr/bin/sh.exe",
+        "H:/orca/rea/site/antigravity/analysis/macos/transaction/ROLLBACK.sh",
+        "H:/orca/rea/site/antigravity/analysis/tools/v3-transaction/rollback-copy.md"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "spawn_error": null
+    },
+    {
+      "label": "ROLLBACK",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\tools\\v3-transaction\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "spawn_error": null
+    },
+    {
+      "label": "OFFLINE_VALIDATION",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\validate-deliverables.mjs"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\n  \"pass\": true,\n  \"official_client_executed\": false,\n  \"checks\": [\n    {\n      \"name\": \"sample_W3\",\n      \"pass\": true,\n      \"version\": \"2.35.2\",\n      \"cl\": \"1029311855\",\n      \"installer_sha256\": \"1c66f68fa45e9ebc55aec5479617a9eeaa305ba8b16a1bee8327b8bad9d10258\",\n      \"native_sha256\": \"fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02\"\n    },\n    {\n      \"name\": \"sample_M3\",\n      \"pass\": true,\n      \"version\": \"2.35.2\",\n      \"cl\": \"1029311855\",\n      \"installer_sha256\": \"748ce2894e6a2651724606a1b917e9d695a037935f2fac666939abf7fd8c5a8d\",\n      \"native_sha256\": \"8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575\"\n    },\n    {\n      \"name\": \"sample_C3\",\n      \"pass\": true,\n      \"version\": \"1.5.18\",\n      \"cl\": \"1030252320\",\n      \"installer_sha256\": \"a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d\",\n      \"native_sha256\": \"a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d\"\n    },\n    {\n      \"name\": \"primary_source_snapshots\",\n      \"pass\": true,\n      \"channels\": 4,\n      \"changelog_entries\": 8\n    },\n    {\n      \"name\": \"evidence_regions\",\n      \"pass\": true,\n      \"count\": 58\n    },\n    {\n      \"name\": \"schema_comparison\",\n      \"pass\": true,\n      \"cross_platform_descriptors\": 5,\n      \"selected_request_definitions_equal\": true\n    },\n    {\n      \"name\": \"wire_type_pointer_chain\",\n      \"pass\": true,\n      \"checked_field\": \"request.generationConfig.thinkingConfig.thinkingLevel\",\n      \"offsets\": [\n        40,\n        168,\n        272,\n        24\n      ]\n    },\n    {\n      \"name\": \"conditional_profiles\",\n      \"pass\": true,\n      \"count\": 2,\n      \"oauth_config_unchanged\": true\n    },\n    {\n      \"name\": \"previous_reports_preserved\",\n      \"pass\": true,\n      \"v2_sha256\": \"497d1343b09a97e1ef2cbc3142dbf9a4ca8e90c46bb6f93be0a464155006b7db\"\n    },\n    {\n      \"name\": \"publication_files\",\n      \"pass\": true,\n      \"count\": 44,\n      \"json_files\": 22,\n      \"plaintext_secret_found\": false,\n      \"vendor_binary_found\": false\n    }\n  ]\n}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "spawn_error": null
+    },
+    {
+      "label": "GIT_WHITESPACE",
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "site/antigravity"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "spawn_error": null
+    }
+  ],
+  "behaviors": {
+    "BASELINE": {
+      "app_version": "2.32.0",
+      "cl": "1020486441",
+      "round": "v1"
+    },
+    "MODIFIED": {
+      "app_version": "2.35.2",
+      "cl": "1029311855",
+      "round": "v3"
+    },
+    "ROLLBACK": {
+      "app_version": "2.32.0",
+      "cl": "1020486441",
+      "round": "v1"
+    }
+  },
+  "patch_reconstructs_modified": true,
+  "restored_hash_equals_original": true,
+  "reapplied_modified": true,
+  "official_client_executed": false,
+  "roles_reopened": {
+    "MODIFIED_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 18045,
+      "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+    },
+    "DIFF_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 30031,
+      "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+    },
+    "VERIFICATION": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 66082,
+      "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+    },
+    "ROLLBACK": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+    }
+  },
+  "verification_result": {
+    "pass": true,
+    "official_client_executed": false,
+    "checks": [
+      {
+        "name": "sample_W3",
+        "pass": true,
+        "version": "2.35.2",
+        "cl": "1029311855",
+        "installer_sha256": "1c66f68fa45e9ebc55aec5479617a9eeaa305ba8b16a1bee8327b8bad9d10258",
+        "native_sha256": "fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02"
+      },
+      {
+        "name": "sample_M3",
+        "pass": true,
+        "version": "2.35.2",
+        "cl": "1029311855",
+        "installer_sha256": "748ce2894e6a2651724606a1b917e9d695a037935f2fac666939abf7fd8c5a8d",
+        "native_sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575"
+      },
+      {
+        "name": "sample_C3",
+        "pass": true,
+        "version": "1.5.18",
+        "cl": "1030252320",
+        "installer_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+        "native_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d"
+      },
+      {
+        "name": "primary_source_snapshots",
+        "pass": true,
+        "channels": 4,
+        "changelog_entries": 8
+      },
+      {
+        "name": "evidence_regions",
+        "pass": true,
+        "count": 58
+      },
+      {
+        "name": "schema_comparison",
+        "pass": true,
+        "cross_platform_descriptors": 5,
+        "selected_request_definitions_equal": true
+      },
+      {
+        "name": "wire_type_pointer_chain",
+        "pass": true,
+        "checked_field": "request.generationConfig.thinkingConfig.thinkingLevel",
+        "offsets": [
+          40,
+          168,
+          272,
+          24
+        ]
+      },
+      {
+        "name": "conditional_profiles",
+        "pass": true,
+        "count": 2,
+        "oauth_config_unchanged": true
+      },
+      {
+        "name": "previous_reports_preserved",
+        "pass": true,
+        "v2_sha256": "497d1343b09a97e1ef2cbc3142dbf9a4ca8e90c46bb6f93be0a464155006b7db"
+      },
+      {
+        "name": "publication_files",
+        "pass": true,
+        "count": 44,
+        "json_files": 22,
+        "plaintext_secret_found": false,
+        "vendor_binary_found": false
+      }
+    ]
+  },
+  "corrected_errors": [
+    {
+      "source": "fetch-latest.mjs initial fetch range downloader",
+      "exit_status": 1,
+      "error": "TimeoutError while downloading 8 MiB ranges",
+      "correction": "Use curl range downloader with bounded connection/body retries"
+    },
+    {
+      "source": "curl.exe 8 MiB range attempt",
+      "exit_status": 56,
+      "error": "Recv failure: Connection was reset",
+      "correction": "Reduce ranges to 1 MiB; final three samples verified against manifest SHA-512"
+    },
+    {
+      "source": "PowerShell piped inline changelog generator",
+      "exit_status": 0,
+      "error": "Chinese literal text was converted to question marks by the pipeline encoding",
+      "correction": "Regenerated through the UTF-8 collect-changelog.mjs source file"
+    },
+    {
+      "source": "fetch-latest.mjs update source serialization",
+      "exit_status": 0,
+      "error": "cli manifest URL key was overwritten by asset URL spread",
+      "correction": "Store manifest_url and asset url as separate fields; retain original manifest snapshot"
+    }
+  ],
+  "git": "No commit, push or merge performed in round v3"
+}

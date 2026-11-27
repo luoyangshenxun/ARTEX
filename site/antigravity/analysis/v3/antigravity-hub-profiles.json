@@ -1,0 +1,572 @@
+{
+  "schema_version": 3,
+  "analysis_date": "2026-11-26",
+  "status": "static_branch_specification",
+  "baseline_profile": "../v2/antigravity-hub-profiles.json",
+  "evidence_catalog": "evidence-catalog.json",
+  "official_client_executed": false,
+  "secret_policy": "SHA-256 inventory only; client-to-secret mapping not asserted",
+  "version_changelist": [
+    {
+      "sample": "W3",
+      "app_version": "2.35.2",
+      "build_dir_id": "4585983447007232",
+      "cl": "1029311855"
+    },
+    {
+      "sample": "M3",
+      "app_version": "2.35.2",
+      "build_dir_id": "4585983447007232",
+      "cl": "1029311855"
+    },
+    {
+      "sample": "C3",
+      "app_version": "1.5.18",
+      "build_dir_id": "6386224290725888",
+      "cl": "1030252320"
+    }
+  ],
+  "cl_derivation": "Extract exact pinned native product CL; manifest and build directory provide no verified formula",
+  "profiles": [
+    {
+      "id": "hub-2.35.2-windows-amd64-personal-ccpa",
+      "sample": "W3",
+      "app_version": "2.35.2",
+      "build_dir_id": "4585983447007232",
+      "cl": "1029311855",
+      "os_type": "windows",
+      "arch": "amd64",
+      "ua": "antigravity/hub/2.35.2 (aidev_client; os_type=windows; arch=amd64; cl=1029311855)",
+      "ua_semantics": "core-only; authentication/context comments must be resolved at runtime",
+      "ua_optional_comments": [
+        "auth_method=<AUTH_METHOD>",
+        "datacollection_opt_in=false",
+        "purpose=<PURPOSE>",
+        "host_path=<HOST_PATH>",
+        "proxy_client=<PROXY_CLIENT>"
+      ],
+      "metadata_platform": 0,
+      "metadata_platform_name": "PLATFORM_UNSPECIFIED",
+      "metadata_platform_emitted": false,
+      "schema_platform_for_os": {
+        "name": "WINDOWS_AMD64",
+        "value": 5
+      },
+      "ide_name": "antigravity",
+      "ide_version": "2.35.2",
+      "ide_field_semantics": "launch override values; absent from observed load/onboard metadata construction",
+      "endpoints": {
+        "bootstrap": "https://daily-cloudcode-pa.googleapis.com",
+        "personal": "https://daily-cloudcode-pa.googleapis.com",
+        "business_or_gcp_tos": "https://cloudcode-pa.googleapis.com",
+        "precedence": [
+          "CLOUD_CODE_URL/dev/custom configured URL guards",
+          "business/GCP ToS -> prod",
+          "personal token -> daily",
+          "no-token load-response branch: tier predicate requires runtime data"
+        ],
+        "fallback_policy": null,
+        "privacy_endpoint": null,
+        "note": "No evidence for Subway prod-first/5-minute fallback policy or a universal privacy override"
+      },
+      "oauth": {
+        "account_type": "personal",
+        "client_id": "1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com",
+        "scopes": [
+          "https://www.googleapis.com/auth/cloud-platform",
+          "https://www.googleapis.com/auth/userinfo.email",
+          "https://www.googleapis.com/auth/userinfo.profile",
+          "https://www.googleapis.com/auth/cclog",
+          "https://www.googleapis.com/auth/experimentsandconfigs",
+          "https://www.googleapis.com/auth/aicode"
+        ],
+        "redirect": "http://localhost:<PORT>/auth/callback",
+        "port_policy": "ephemeral loopback port; IPv4 then IPv6 on same port, localhost fallback",
+        "pkce": "S256",
+        "response_type": "code",
+        "access_type": "offline",
+        "prompt": "consent",
+        "state": "<STATE>",
+        "client_secret_sha256_candidates": [
+          "a2ddedc84850a9c48b7e01d61700848083bf0e10fb8d6c99c496803e8b48ced0",
+          "1d2f041093fd95aa8995a038c711d50a7960da09a505381c09a745d6ad0ecc60",
+          "9a015b93b682ec7a547d239ebd42d15b05340615ee63c64f121517e523784918"
+        ],
+        "client_secret_mapping": "hash-only inventory; individual client-to-secret mapping not asserted"
+      },
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": null,
+        "Authorization": null,
+        "X-Goog-Api-Client": null,
+        "X-Goog-Request-Reason": null,
+        "X-Goog-User-Project": null
+      },
+      "header_policy": {
+        "null_means": "Resolve under corresponding policy, or omit; never send JSON null as a header",
+        "User-Agent": "ua core plus provider/context comments; no invented auth_method",
+        "Authorization": "OAuth2 transport Bearer <TOKEN>",
+        "X-Goog-Api-Client": "not set in traced common CCPA Go path; remove gl-node/22.21.1",
+        "X-Goog-Request-Reason": "nonempty request context only",
+        "X-Goog-User-Project": "Provider account/host/project gate; context override extends from remote path to isAICodeRequestURL-qualified URLs. Do not add universally.",
+        "Accept": "no constant inferred for all actions",
+        "Host": "derive from selected URL; no fixed daily host",
+        "header_order": null,
+        "scope": "Application-constructed headers only; transport headers/order require capture"
+      },
+      "requests": {
+        "wire_format": "JSON (protojson)",
+        "field_names": "lowerCamelCase",
+        "emit_unpopulated": false,
+        "loadCodeAssist": {
+          "method": "POST",
+          "path": "/v1internal:loadCodeAssist",
+          "metadata": {
+            "ideType": "ANTIGRAVITY"
+          },
+          "optional": [
+            "cloudaicompanionProject: nonempty input"
+          ]
+        },
+        "onboardUser": {
+          "method": "POST",
+          "path": "/v1internal:onboardUser",
+          "metadata": {
+            "ideType": "ANTIGRAVITY"
+          },
+          "optional": [
+            "tierId: caller input",
+            "cloudaicompanionProject: nonempty input"
+          ]
+        },
+        "fetchAvailableModels": {
+          "method": "POST",
+          "path": "/v1internal:fetchAvailableModels",
+          "metadata": null,
+          "fields": [
+            "project"
+          ],
+          "conditional": [
+            "location",
+            "entitlement"
+          ],
+          "response_extensions": [
+            "groupedModels",
+            "ModelVariantList.supportedThinkingLevels",
+            "ModelVariantList.defaultThinkingSuffix"
+          ]
+        },
+        "generation": {
+          "branch": "personal CCPA continuation; personal AICode/gateway/business dispatches also exist",
+          "method": "POST",
+          "path": "/v1internal:streamGenerateContent",
+          "query": {
+            "alt": "sse"
+          },
+          "content_type": "application/json",
+          "wrapper_fields": [
+            "project",
+            "requestId",
+            "request",
+            "model",
+            "userAgent",
+            "requestType",
+            "enabledCreditTypes"
+          ],
+          "userAgent": "antigravity",
+          "userPromptId": {
+            "emitted": false,
+            "reason": "Cleared by openStreamGenerateContent after ComputeRequestID; not restored by shallowCloneAndStamp"
+          },
+          "requestId": {
+            "prompt_and_session": "<REQUEST_TYPE>/<NORMALIZED_CONVERSATION_ID>/<TIMESTAMP_MS>/<USER_PROMPT_ID>/<REASON_ENUM>",
+            "prompt_without_session": "<REQUEST_TYPE>/<TIMESTAMP_MS>/<USER_PROMPT_ID>/<REASON_ENUM>",
+            "no_prompt": "<REQUEST_TYPE>/<UUID_V4>",
+            "empty_request_type": "unknown",
+            "conversation_id_normalization": "If the suffix after the final slash parses as UUID, use that suffix; otherwise keep original conversation ID"
+          },
+          "enabledCreditTypes": {
+            "condition": "EnableAiCredits boolean input",
+            "when_true": [
+              "GOOGLE_ONE_AI"
+            ],
+            "numeric_value": 1,
+            "when_false": "omit",
+            "enum_number_exception": "MarshalRequest uses UseEnumNumbers when request.generationConfig.thinkingConfig.thinkingLevel >4 (signed comparison); baseline only accepted 5 or 6"
+          },
+          "systemInstruction": {
+            "source": "caller-supplied prompt assembled above transport",
+            "identity_template_evidence": "IDENTITY",
+            "template_experiment": "generic-system-prompt",
+            "autonomous_flag": "IsAutonomous",
+            "fixed_identity_literal_per_all_requests": false
+          },
+          "thoughtSignature": {
+            "wire": "base64 string (protobuf bytes)",
+            "storage": "ChatMessagePrompt.ThinkingSignature or ChatToolCall.ThinkingSignature; legacy base64 string fallback",
+            "preserve": "Keep original assistant parts and per-tool call ID/name/arguments/signature association; no global cache inferred"
+          },
+          "non_stream_generateContent": "Confirmed in ccpahttp.Transport.Unary; does not establish ordinary chat caller selection",
+          "aicode_selection": "USE_AICODE parsed boolean or feature state/cooldown; missing-scope fallback exists",
+          "implementation_chain": [
+            "codeassistclient.GenerateStream",
+            "ccpa.BuildRequest",
+            "openStreamGenerateContent",
+            "openCCPAContinuationStream",
+            "ccpahttp.Transport.Stream",
+            "ccpahttp.MarshalRequest"
+          ],
+          "requestType_source": "GenerateStreamRequest.RequestType supplied by agent caller; no unconditional two-value restriction inferred",
+          "serializer": {
+            "function": "ccpahttp.MarshalRequest",
+            "format": "protojson",
+            "field_names": "lowerCamelCase",
+            "enum_number_condition": {
+              "field": "request.generationConfig.thinkingConfig.thinkingLevel",
+              "operator": ">",
+              "value": 4,
+              "comparison": "signed",
+              "baseline_values": [
+                5,
+                6
+              ],
+              "scope": "UseEnumNumbers applies to enum fields throughout the marshaled message"
+            }
+          }
+        }
+      },
+      "evidence_refs": [
+        "UA-M3",
+        "OS-M3",
+        "LOAD-M3",
+        "ONBOARD-M3",
+        "CL-M3",
+        "LAUNCH-M3",
+        "OAUTH-SOURCE-M3",
+        "SCHEMA-M3-credits",
+        "SCHEMA-M3-prediction_service",
+        "SCHEMA-M3-model_configs",
+        "SCHEMA-M3-onboarding",
+        "SCHEMA-M3-cloudcode",
+        "UA-W3",
+        "OS-W3",
+        "LOAD-W3",
+        "ONBOARD-W3",
+        "CL-W3",
+        "LAUNCH-W3",
+        "OAUTH-SOURCE-W3",
+        "SCHEMA-W3-credits",
+        "SCHEMA-W3-prediction_service",
+        "SCHEMA-W3-model_configs",
+        "SCHEMA-W3-onboarding",
+        "SCHEMA-W3-cloudcode",
+        "GENERATE",
+        "BUILD",
+        "DISPATCH",
+        "CONTINUATION",
+        "HTTP-BRIDGE",
+        "REQUEST-ID",
+        "NORMALIZE-ID",
+        "MARSHAL",
+        "STAMP",
+        "HTTP-STREAM",
+        "HTTP-UNARY",
+        "HTTP-POST",
+        "MODELS",
+        "HEADERS",
+        "HEADERS-PROVIDER",
+        "AICODE-URL",
+        "ENDPOINT",
+        "AICODE-FLOW",
+        "THOUGHT-SEND",
+        "THOUGHT-RECEIVE",
+        "OAUTH-CONFIG",
+        "OAUTH-URL",
+        "IDENTITY",
+        "WIRE-TYPE-0",
+        "WIRE-TYPE-1",
+        "WIRE-TYPE-2",
+        "WIRE-TYPE-3",
+        "SIGNATURE-TYPE-0",
+        "SIGNATURE-TYPE-1",
+        "MARSHAL-W3",
+        "BUILD-W3"
+      ],
+      "cross_platform_note": "Windows UA/metadata individually checked. Five descriptors match M3; detailed generation branch trace is macOS E2 and Windows E4.",
+      "runtime_capture": false,
+      "ready_as_unconditional_constants": false,
+      "unresolved": [
+        "Full UA with actual authenticated provider state",
+        "Transport-generated headers and order",
+        "Selected personal CCPA vs AICode branch for a live account",
+        "Exact rendered system prompt per model/experiment/harness",
+        "Entitlement/tier-dependent optional fields",
+        "Privacy-action routing beyond traced common path",
+        "Final payload after caller CustomMetadata/transport CallMetadata.Headers overrides"
+      ]
+    },
+    {
+      "id": "hub-2.35.2-darwin-arm64-personal-ccpa",
+      "sample": "M3",
+      "app_version": "2.35.2",
+      "build_dir_id": "4585983447007232",
+      "cl": "1029311855",
+      "os_type": "darwin",
+      "arch": "arm64",
+      "ua": "antigravity/hub/2.35.2 (aidev_client; os_type=darwin; arch=arm64; cl=1029311855)",
+      "ua_semantics": "core-only; authentication/context comments must be resolved at runtime",
+      "ua_optional_comments": [
+        "auth_method=<AUTH_METHOD>",
+        "datacollection_opt_in=false",
+        "purpose=<PURPOSE>",
+        "host_path=<HOST_PATH>",
+        "proxy_client=<PROXY_CLIENT>"
+      ],
+      "metadata_platform": 0,
+      "metadata_platform_name": "PLATFORM_UNSPECIFIED",
+      "metadata_platform_emitted": false,
+      "schema_platform_for_os": {
+        "name": "DARWIN_ARM64",
+        "value": 2
+      },
+      "ide_name": "antigravity",
+      "ide_version": "2.35.2",
+      "ide_field_semantics": "launch override values; absent from observed load/onboard metadata construction",
+      "endpoints": {
+        "bootstrap": "https://daily-cloudcode-pa.googleapis.com",
+        "personal": "https://daily-cloudcode-pa.googleapis.com",
+        "business_or_gcp_tos": "https://cloudcode-pa.googleapis.com",
+        "precedence": [
+          "CLOUD_CODE_URL/dev/custom configured URL guards",
+          "business/GCP ToS -> prod",
+          "personal token -> daily",
+          "no-token load-response branch: tier predicate requires runtime data"
+        ],
+        "fallback_policy": null,
+        "privacy_endpoint": null,
+        "note": "No evidence for Subway prod-first/5-minute fallback policy or a universal privacy override"
+      },
+      "oauth": {
+        "account_type": "personal",
+        "client_id": "1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com",
+        "scopes": [
+          "https://www.googleapis.com/auth/cloud-platform",
+          "https://www.googleapis.com/auth/userinfo.email",
+          "https://www.googleapis.com/auth/userinfo.profile",
+          "https://www.googleapis.com/auth/cclog",
+          "https://www.googleapis.com/auth/experimentsandconfigs",
+          "https://www.googleapis.com/auth/aicode"
+        ],
+        "redirect": "http://localhost:<PORT>/auth/callback",
+        "port_policy": "ephemeral loopback port; IPv4 then IPv6 on same port, localhost fallback",
+        "pkce": "S256",
+        "response_type": "code",
+        "access_type": "offline",
+        "prompt": "consent",
+        "state": "<STATE>",
+        "client_secret_sha256_candidates": [
+          "a2ddedc84850a9c48b7e01d61700848083bf0e10fb8d6c99c496803e8b48ced0",
+          "1d2f041093fd95aa8995a038c711d50a7960da09a505381c09a745d6ad0ecc60",
+          "9a015b93b682ec7a547d239ebd42d15b05340615ee63c64f121517e523784918"
+        ],
+        "client_secret_mapping": "hash-only inventory; individual client-to-secret mapping not asserted"
+      },
+      "headers": {
+        "Content-Type": "application/json",
+        "User-Agent": null,
+        "Authorization": null,
+        "X-Goog-Api-Client": null,
+        "X-Goog-Request-Reason": null,
+        "X-Goog-User-Project": null
+      },
+      "header_policy": {
+        "null_means": "Resolve under corresponding policy, or omit; never send JSON null as a header",
+        "User-Agent": "ua core plus provider/context comments; no invented auth_method",
+        "Authorization": "OAuth2 transport Bearer <TOKEN>",
+        "X-Goog-Api-Client": "not set in traced common CCPA Go path; remove gl-node/22.21.1",
+        "X-Goog-Request-Reason": "nonempty request context only",
+        "X-Goog-User-Project": "Provider account/host/project gate; context override extends from remote path to isAICodeRequestURL-qualified URLs. Do not add universally.",
+        "Accept": "no constant inferred for all actions",
+        "Host": "derive from selected URL; no fixed daily host",
+        "header_order": null,
+        "scope": "Application-constructed headers only; transport headers/order require capture"
+      },
+      "requests": {
+        "wire_format": "JSON (protojson)",
+        "field_names": "lowerCamelCase",
+        "emit_unpopulated": false,
+        "loadCodeAssist": {
+          "method": "POST",
+          "path": "/v1internal:loadCodeAssist",
+          "metadata": {
+            "ideType": "ANTIGRAVITY"
+          },
+          "optional": [
+            "cloudaicompanionProject: nonempty input"
+          ]
+        },
+        "onboardUser": {
+          "method": "POST",
+          "path": "/v1internal:onboardUser",
+          "metadata": {
+            "ideType": "ANTIGRAVITY"
+          },
+          "optional": [
+            "tierId: caller input",
+            "cloudaicompanionProject: nonempty input"
+          ]
+        },
+        "fetchAvailableModels": {
+          "method": "POST",
+          "path": "/v1internal:fetchAvailableModels",
+          "metadata": null,
+          "fields": [
+            "project"
+          ],
+          "conditional": [
+            "location",
+            "entitlement"
+          ],
+          "response_extensions": [
+            "groupedModels",
+            "ModelVariantList.supportedThinkingLevels",
+            "ModelVariantList.defaultThinkingSuffix"
+          ]
+        },
+        "generation": {
+          "branch": "personal CCPA continuation; personal AICode/gateway/business dispatches also exist",
+          "method": "POST",
+          "path": "/v1internal:streamGenerateContent",
+          "query": {
+            "alt": "sse"
+          },
+          "content_type": "application/json",
+          "wrapper_fields": [
+            "project",
+            "requestId",
+            "request",
+            "model",
+            "userAgent",
+            "requestType",
+            "enabledCreditTypes"
+          ],
+          "userAgent": "antigravity",
+          "userPromptId": {
+            "emitted": false,
+            "reason": "Cleared by openStreamGenerateContent after ComputeRequestID; not restored by shallowCloneAndStamp"
+          },
+          "requestId": {
+            "prompt_and_session": "<REQUEST_TYPE>/<NORMALIZED_CONVERSATION_ID>/<TIMESTAMP_MS>/<USER_PROMPT_ID>/<REASON_ENUM>",
+            "prompt_without_session": "<REQUEST_TYPE>/<TIMESTAMP_MS>/<USER_PROMPT_ID>/<REASON_ENUM>",
+            "no_prompt": "<REQUEST_TYPE>/<UUID_V4>",
+            "empty_request_type": "unknown",
+            "conversation_id_normalization": "If the suffix after the final slash parses as UUID, use that suffix; otherwise keep original conversation ID"
+          },
+          "enabledCreditTypes": {
+            "condition": "EnableAiCredits boolean input",
+            "when_true": [
+              "GOOGLE_ONE_AI"
+            ],
+            "numeric_value": 1,
+            "when_false": "omit",
+            "enum_number_exception": "MarshalRequest uses UseEnumNumbers when request.generationConfig.thinkingConfig.thinkingLevel >4 (signed comparison); baseline only accepted 5 or 6"
+          },
+          "systemInstruction": {
+            "source": "caller-supplied prompt assembled above transport",
+            "identity_template_evidence": "IDENTITY",
+            "template_experiment": "generic-system-prompt",
+            "autonomous_flag": "IsAutonomous",
+            "fixed_identity_literal_per_all_requests": false
+          },
+          "thoughtSignature": {
+            "wire": "base64 string (protobuf bytes)",
+            "storage": "ChatMessagePrompt.ThinkingSignature or ChatToolCall.ThinkingSignature; legacy base64 string fallback",
+            "preserve": "Keep original assistant parts and per-tool call ID/name/arguments/signature association; no global cache inferred"
+          },
+          "non_stream_generateContent": "Confirmed in ccpahttp.Transport.Unary; does not establish ordinary chat caller selection",
+          "aicode_selection": "USE_AICODE parsed boolean or feature state/cooldown; missing-scope fallback exists",
+          "implementation_chain": [
+            "codeassistclient.GenerateStream",
+            "ccpa.BuildRequest",
+            "openStreamGenerateContent",
+            "openCCPAContinuationStream",
+            "ccpahttp.Transport.Stream",
+            "ccpahttp.MarshalRequest"
+          ],
+          "requestType_source": "GenerateStreamRequest.RequestType supplied by agent caller; no unconditional two-value restriction inferred",
+          "serializer": {
+            "function": "ccpahttp.MarshalRequest",
+            "format": "protojson",
+            "field_names": "lowerCamelCase",
+            "enum_number_condition": {
+              "field": "request.generationConfig.thinkingConfig.thinkingLevel",
+              "operator": ">",
+              "value": 4,
+              "comparison": "signed",
+              "baseline_values": [
+                5,
+                6
+              ],
+              "scope": "UseEnumNumbers applies to enum fields throughout the marshaled message"
+            }
+          }
+        }
+      },
+      "evidence_refs": [
+        "UA-M3",
+        "OS-M3",
+        "LOAD-M3",
+        "ONBOARD-M3",
+        "CL-M3",
+        "LAUNCH-M3",
+        "OAUTH-SOURCE-M3",
+        "SCHEMA-M3-credits",
+        "SCHEMA-M3-prediction_service",
+        "SCHEMA-M3-model_configs",
+        "SCHEMA-M3-onboarding",
+        "SCHEMA-M3-cloudcode",
+        "GENERATE",
+        "BUILD",
+        "DISPATCH",
+        "CONTINUATION",
+        "HTTP-BRIDGE",
+        "REQUEST-ID",
+        "NORMALIZE-ID",
+        "MARSHAL",
+        "STAMP",
+        "HTTP-STREAM",
+        "HTTP-UNARY",
+        "HTTP-POST",
+        "MODELS",
+        "HEADERS",
+        "HEADERS-PROVIDER",
+        "AICODE-URL",
+        "ENDPOINT",
+        "AICODE-FLOW",
+        "THOUGHT-SEND",
+        "THOUGHT-RECEIVE",
+        "OAUTH-CONFIG",
+        "OAUTH-URL",
+        "IDENTITY",
+        "WIRE-TYPE-0",
+        "WIRE-TYPE-1",
+        "WIRE-TYPE-2",
+        "WIRE-TYPE-3",
+        "SIGNATURE-TYPE-0",
+        "SIGNATURE-TYPE-1"
+      ],
+      "cross_platform_note": null,
+      "runtime_capture": false,
+      "ready_as_unconditional_constants": false,
+      "unresolved": [
+        "Full UA with actual authenticated provider state",
+        "Transport-generated headers and order",
+        "Selected personal CCPA vs AICode branch for a live account",
+        "Exact rendered system prompt per model/experiment/harness",
+        "Entitlement/tier-dependent optional fields",
+        "Privacy-action routing beyond traced common path",
+        "Final payload after caller CustomMetadata/transport CallMetadata.Headers overrides"
+      ]
+    }
+  ]
+}

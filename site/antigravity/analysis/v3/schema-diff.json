@@ -1,0 +1,653 @@
+{
+  "baseline": "M1 Hub 2.32.1",
+  "modified": "M3 Hub 2.35.2",
+  "schemas": [
+    {
+      "file": "google/internal/cloud/code/v1internal/credits.proto",
+      "old": {
+        "offset": 56399144,
+        "bytes": 523,
+        "sha256": "bf362b0c3d49ff7c15bc4c77e1f70a5ad02b39e52ea10813c170fa95831bfa7b"
+      },
+      "new": {
+        "offset": 59275707,
+        "bytes": 523,
+        "sha256": "bf362b0c3d49ff7c15bc4c77e1f70a5ad02b39e52ea10813c170fa95831bfa7b"
+      },
+      "raw_descriptor_equal": true,
+      "windows_macos_descriptor_equal": true,
+      "selected_request_messages_equal": true,
+      "messages": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      },
+      "enums": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      },
+      "services": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      }
+    },
+    {
+      "file": "google/internal/cloud/code/v1internal/prediction_service.proto",
+      "old": {
+        "offset": 57591413,
+        "bytes": 5880,
+        "sha256": "7083333895648871257354517d3c328d67bb1d624e32ae022b5a256d254a1658"
+      },
+      "new": {
+        "offset": 60634280,
+        "bytes": 6541,
+        "sha256": "7ef1b2bfd5ca367a8f53b3e86c18f114f82beaf87a50ace219023e8dfc4e6b20"
+      },
+      "raw_descriptor_equal": false,
+      "windows_macos_descriptor_equal": true,
+      "selected_request_messages_equal": true,
+      "messages": {
+        "added": {
+          "GenerateContentResponse.Metadata.SafetySignals.IntrospectionScores": {
+            "fields": [
+              {
+                "name": "results",
+                "number": 1,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionScores.ClassifierResult",
+                "options": {},
+                "jsonName": "results"
+              }
+            ],
+            "oneofs": [],
+            "options": null
+          },
+          "GenerateContentResponse.Metadata.SafetySignals.IntrospectionScores.HeadScore": {
+            "fields": [
+              {
+                "name": "label",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "options": {},
+                "jsonName": "label"
+              },
+              {
+                "name": "score",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_FLOAT",
+                "options": {},
+                "jsonName": "score"
+              }
+            ],
+            "oneofs": [],
+            "options": null
+          },
+          "GenerateContentResponse.Metadata.SafetySignals.IntrospectionScores.ClassifierResult": {
+            "fields": [
+              {
+                "name": "name",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "options": {},
+                "jsonName": "name"
+              },
+              {
+                "name": "head_scores",
+                "number": 2,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionScores.HeadScore",
+                "options": {},
+                "jsonName": "headScores"
+              }
+            ],
+            "oneofs": [],
+            "options": null
+          }
+        },
+        "removed": {},
+        "changed": {
+          "GenerateContentResponse.Metadata.SafetySignals": {
+            "before": {
+              "fields": [
+                {
+                  "name": "introspection_verdicts",
+                  "number": 1,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionVerdicts",
+                  "options": {},
+                  "jsonName": "introspectionVerdicts"
+                },
+                {
+                  "name": "embedding_verdicts",
+                  "number": 2,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.EmbeddingVerdicts",
+                  "options": {},
+                  "jsonName": "embeddingVerdicts"
+                },
+                {
+                  "name": "sybill_verdicts",
+                  "number": 3,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.SybillVerdicts",
+                  "options": {},
+                  "jsonName": "sybillVerdicts"
+                }
+              ],
+              "oneofs": [],
+              "options": null
+            },
+            "after": {
+              "fields": [
+                {
+                  "name": "introspection_verdicts",
+                  "number": 1,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionVerdicts",
+                  "options": {},
+                  "jsonName": "introspectionVerdicts"
+                },
+                {
+                  "name": "embedding_verdicts",
+                  "number": 2,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.EmbeddingVerdicts",
+                  "options": {},
+                  "jsonName": "embeddingVerdicts"
+                },
+                {
+                  "name": "sybill_verdicts",
+                  "number": 3,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.SybillVerdicts",
+                  "options": {},
+                  "jsonName": "sybillVerdicts"
+                },
+                {
+                  "name": "introspection_scores",
+                  "number": 4,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.GenerateContentResponse.Metadata.SafetySignals.IntrospectionScores",
+                  "options": {},
+                  "jsonName": "introspectionScores"
+                }
+              ],
+              "oneofs": [],
+              "options": null
+            }
+          }
+        }
+      },
+      "enums": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      },
+      "services": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      }
+    },
+    {
+      "file": "google/internal/cloud/code/v1internal/model_configs.proto",
+      "old": {
+        "offset": 57664508,
+        "bytes": 6302,
+        "sha256": "f9912a577025def786532abde588a0174dfd9513c54fe62f9ae25b0f6cb3d1cd"
+      },
+      "new": {
+        "offset": 60695008,
+        "bytes": 6943,
+        "sha256": "69eda7c2d7ef748be038e412e6352545d57b733183e6d75cc769cb9228b632d8"
+      },
+      "raw_descriptor_equal": false,
+      "windows_macos_descriptor_equal": true,
+      "selected_request_messages_equal": true,
+      "messages": {
+        "added": {
+          "SupportedThinkingLevel": {
+            "fields": [
+              {
+                "name": "thinking_suffix",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "options": {},
+                "jsonName": "thinkingSuffix"
+              },
+              {
+                "name": "thinking_display_name",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "options": {},
+                "jsonName": "thinkingDisplayName"
+              }
+            ],
+            "oneofs": [],
+            "options": null
+          },
+          "ModelVariantList": {
+            "fields": [
+              {
+                "name": "display_name",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "options": {},
+                "jsonName": "displayName"
+              },
+              {
+                "name": "supported_thinking_levels",
+                "number": 2,
+                "label": "LABEL_REPEATED",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".google.internal.cloud.code.v1internal.SupportedThinkingLevel",
+                "jsonName": "supportedThinkingLevels"
+              },
+              {
+                "name": "default_thinking_suffix",
+                "number": 3,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "options": {},
+                "jsonName": "defaultThinkingSuffix"
+              }
+            ],
+            "oneofs": [],
+            "options": null
+          },
+          "FetchAvailableModelsResponse.GroupedModelsEntry": {
+            "fields": [
+              {
+                "name": "key",
+                "number": 1,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_STRING",
+                "jsonName": "key"
+              },
+              {
+                "name": "value",
+                "number": 2,
+                "label": "LABEL_OPTIONAL",
+                "type": "TYPE_MESSAGE",
+                "typeName": ".google.internal.cloud.code.v1internal.ModelVariantList",
+                "jsonName": "value"
+              }
+            ],
+            "oneofs": [],
+            "options": {
+              "mapEntry": true
+            }
+          }
+        },
+        "removed": {},
+        "changed": {
+          "FetchAvailableModelsResponse": {
+            "before": {
+              "fields": [
+                {
+                  "name": "models",
+                  "number": 1,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.FetchAvailableModelsResponse.ModelsEntry",
+                  "jsonName": "models"
+                },
+                {
+                  "name": "default_agent_model_id",
+                  "number": 2,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_STRING",
+                  "options": {
+                    "deprecated": true
+                  },
+                  "jsonName": "defaultAgentModelId"
+                },
+                {
+                  "name": "agent_model_sorts",
+                  "number": 3,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.ModelSort",
+                  "jsonName": "agentModelSorts"
+                },
+                {
+                  "name": "command_model_ids",
+                  "number": 4,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {
+                    "deprecated": true
+                  },
+                  "jsonName": "commandModelIds"
+                },
+                {
+                  "name": "tab_model_ids",
+                  "number": 5,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "tabModelIds"
+                },
+                {
+                  "name": "image_generation_model_ids",
+                  "number": 6,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "imageGenerationModelIds"
+                },
+                {
+                  "name": "mquery_model_ids",
+                  "number": 7,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {
+                    "deprecated": true
+                  },
+                  "jsonName": "mqueryModelIds"
+                },
+                {
+                  "name": "web_search_model_ids",
+                  "number": 8,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "webSearchModelIds"
+                },
+                {
+                  "name": "commit_message_model_ids",
+                  "number": 10,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "commitMessageModelIds"
+                },
+                {
+                  "name": "deprecated_model_ids",
+                  "number": 9,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.FetchAvailableModelsResponse.DeprecatedModelIdsEntry",
+                  "jsonName": "deprecatedModelIds"
+                },
+                {
+                  "name": "audio_transcription_model_ids",
+                  "number": 11,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "audioTranscriptionModelIds"
+                },
+                {
+                  "name": "battle_mode_model_sorts",
+                  "number": 12,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.ModelSort",
+                  "options": {},
+                  "jsonName": "battleModeModelSorts"
+                },
+                {
+                  "name": "tiered_model_ids",
+                  "number": 14,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.TieredModelConfig",
+                  "jsonName": "tieredModelIds"
+                },
+                {
+                  "name": "experiment_ids",
+                  "number": 13,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_INT32",
+                  "options": {},
+                  "jsonName": "experimentIds"
+                },
+                {
+                  "name": "shared_model_experiments",
+                  "number": 15,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.FetchAvailableModelsResponse.SharedModelExperimentsEntry",
+                  "jsonName": "sharedModelExperiments"
+                }
+              ],
+              "oneofs": [],
+              "options": null
+            },
+            "after": {
+              "fields": [
+                {
+                  "name": "models",
+                  "number": 1,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.FetchAvailableModelsResponse.ModelsEntry",
+                  "jsonName": "models"
+                },
+                {
+                  "name": "default_agent_model_id",
+                  "number": 2,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_STRING",
+                  "options": {
+                    "deprecated": true
+                  },
+                  "jsonName": "defaultAgentModelId"
+                },
+                {
+                  "name": "agent_model_sorts",
+                  "number": 3,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.ModelSort",
+                  "jsonName": "agentModelSorts"
+                },
+                {
+                  "name": "command_model_ids",
+                  "number": 4,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {
+                    "deprecated": true
+                  },
+                  "jsonName": "commandModelIds"
+                },
+                {
+                  "name": "tab_model_ids",
+                  "number": 5,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "tabModelIds"
+                },
+                {
+                  "name": "image_generation_model_ids",
+                  "number": 6,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "imageGenerationModelIds"
+                },
+                {
+                  "name": "mquery_model_ids",
+                  "number": 7,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {
+                    "deprecated": true
+                  },
+                  "jsonName": "mqueryModelIds"
+                },
+                {
+                  "name": "web_search_model_ids",
+                  "number": 8,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "webSearchModelIds"
+                },
+                {
+                  "name": "commit_message_model_ids",
+                  "number": 10,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "commitMessageModelIds"
+                },
+                {
+                  "name": "deprecated_model_ids",
+                  "number": 9,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.FetchAvailableModelsResponse.DeprecatedModelIdsEntry",
+                  "jsonName": "deprecatedModelIds"
+                },
+                {
+                  "name": "audio_transcription_model_ids",
+                  "number": 11,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_STRING",
+                  "options": {},
+                  "jsonName": "audioTranscriptionModelIds"
+                },
+                {
+                  "name": "battle_mode_model_sorts",
+                  "number": 12,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.ModelSort",
+                  "options": {},
+                  "jsonName": "battleModeModelSorts"
+                },
+                {
+                  "name": "tiered_model_ids",
+                  "number": 14,
+                  "label": "LABEL_OPTIONAL",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.TieredModelConfig",
+                  "jsonName": "tieredModelIds"
+                },
+                {
+                  "name": "experiment_ids",
+                  "number": 13,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_INT32",
+                  "options": {},
+                  "jsonName": "experimentIds"
+                },
+                {
+                  "name": "shared_model_experiments",
+                  "number": 15,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.FetchAvailableModelsResponse.SharedModelExperimentsEntry",
+                  "jsonName": "sharedModelExperiments"
+                },
+                {
+                  "name": "grouped_models",
+                  "number": 16,
+                  "label": "LABEL_REPEATED",
+                  "type": "TYPE_MESSAGE",
+                  "typeName": ".google.internal.cloud.code.v1internal.FetchAvailableModelsResponse.GroupedModelsEntry",
+                  "jsonName": "groupedModels"
+                }
+              ],
+              "oneofs": [],
+              "options": null
+            }
+          }
+        }
+      },
+      "enums": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      },
+      "services": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      }
+    },
+    {
+      "file": "google/internal/cloud/code/v1internal/onboarding.proto",
+      "old": {
+        "offset": 57941933,
+        "bytes": 9778,
+        "sha256": "783569dab0969eff075a73e63019b2a509bf075f5b30e12bcc86f5529a901eef"
+      },
+      "new": {
+        "offset": 60883222,
+        "bytes": 9778,
+        "sha256": "783569dab0969eff075a73e63019b2a509bf075f5b30e12bcc86f5529a901eef"
+      },
+      "raw_descriptor_equal": true,
+      "windows_macos_descriptor_equal": true,
+      "selected_request_messages_equal": true,
+      "messages": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      },
+      "enums": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      },
+      "services": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      }
+    },
+    {
+      "file": "google/internal/cloud/code/v1internal/cloudcode.proto",
+      "old": {
+        "offset": 59553586,
+        "bytes": 31550,
+        "sha256": "521e8f601acff6fe6bd92533fb72cf740dc905aa92d5b88f13029e12e4c5efbf"
+      },
+      "new": {
+        "offset": 62460274,
+        "bytes": 31437,
+        "sha256": "2228b9ca77206e7b7d0c21e9899fb1823bc97bceabeb8ecbbff7f4708b83eb81"
+      },
+      "raw_descriptor_equal": false,
+      "windows_macos_descriptor_equal": true,
+      "selected_request_messages_equal": true,
+      "messages": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      },
+      "enums": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      },
+      "services": {
+        "added": {},
+        "removed": {},
+        "changed": {}
+      }
+    }
+  ]
+}

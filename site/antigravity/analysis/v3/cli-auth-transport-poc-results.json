@@ -1,0 +1,594 @@
+{
+  "date": "2026-11-27",
+  "task": "Continue the bound C3 extraction investigation with an isolated local auth and transport architecture experiment",
+  "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+  "expected_sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+  "previous_verification_sha256": "bc3b290a213986d34e757c90532a29a7a5630ca08aa7ba662d8a03d06fe89133",
+  "environment": {
+    "GO111MODULE": "on",
+    "GOPROXY": "off",
+    "GOSUMDB": "off"
+  },
+  "commands": [
+    {
+      "command": [
+        "go",
+        "version"
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "go version go1.20.6 windows/amd64\n",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "go",
+        "env",
+        "CGO_ENABLED",
+        "GO111MODULE",
+        "GOPROXY",
+        "GOSUMDB"
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "0\non\noff\noff\n",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "gofmt",
+        "-l",
+        "auth.go",
+        "transport.go",
+        "chain_test.go"
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-json",
+        "-count=1",
+        "-timeout=45s",
+        "./..."
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "{\"Time\":\"2026-11-27T01:27:22.4850809+08:00\",\"Action\":\"start\",\"Package\":\"artex.local/authtransportpoc\"}\n{\"Time\":\"2026-11-27T01:27:23.7498354+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\"}\n{\"Time\":\"2026-11-27T01:27:23.7498354+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\",\"Output\":\"=== RUN   TestConcurrentRefreshRoutesAndSSE\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7621804+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\",\"Output\":\"    chain_test.go:353: OBSERVED local_concurrency=32 generated=32 refresh_A=1 refresh_B=1 persisted_rotation=2 proxy_requests=34 signatures_preserved=32\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7627064+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\",\"Output\":\"--- PASS: TestConcurrentRefreshRoutesAndSSE (0.01s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7627064+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\",\"Elapsed\":0.01}\n{\"Time\":\"2026-11-27T01:27:23.7627064+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\"}\n{\"Time\":\"2026-11-27T01:27:23.7627064+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\",\"Output\":\"=== RUN   TestExpiredCredentialsReloadAfterProviderRestart\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7643163+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\",\"Output\":\"    chain_test.go:378: OBSERVED provider_restart_reloaded_saved_refresh=true refresh_calls=2 revision=2\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7648328+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\",\"Output\":\"--- PASS: TestExpiredCredentialsReloadAfterProviderRestart (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7648328+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.7648328+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable\"}\n{\"Time\":\"2026-11-27T01:27:23.7648328+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable\",\"Output\":\"=== RUN   Test401RetryIsBoundedAndBodyStable\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7648328+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\"}\n{\"Time\":\"2026-11-27T01:27:23.7648328+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\",\"Output\":\"=== RUN   Test401RetryIsBoundedAndBodyStable/retry\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7659167+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\",\"Output\":\"    chain_test.go:400: OBSERVED model=retry generation_attempts=2 refresh_calls=1 stable_request_id=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7659167+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\",\"Output\":\"--- PASS: Test401RetryIsBoundedAndBodyStable/retry (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7659167+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.7659167+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\"}\n{\"Time\":\"2026-11-27T01:27:23.7659167+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\",\"Output\":\"=== RUN   Test401RetryIsBoundedAndBodyStable/always-401\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7674786+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\",\"Output\":\"    chain_test.go:400: OBSERVED model=always-401 generation_attempts=2 refresh_calls=1 stable_request_id=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7674786+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\",\"Output\":\"--- PASS: Test401RetryIsBoundedAndBodyStable/always-401 (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7674786+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.7674786+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable\",\"Output\":\"--- PASS: Test401RetryIsBoundedAndBodyStable (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7674786+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.7674786+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test403DoesNotRefreshOrReplay\"}\n{\"Time\":\"2026-11-27T01:27:23.7674786+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test403DoesNotRefreshOrReplay\",\"Output\":\"=== RUN   Test403DoesNotRefreshOrReplay\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7686165+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test403DoesNotRefreshOrReplay\",\"Output\":\"    chain_test.go:414: OBSERVED status=403 code=TOS_VIOLATION refresh_calls=0 generation_attempts=1\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7686165+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test403DoesNotRefreshOrReplay\",\"Output\":\"--- PASS: Test403DoesNotRefreshOrReplay (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7686165+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"Test403DoesNotRefreshOrReplay\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.7686165+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestStreamCancellationReachesUpstream\"}\n{\"Time\":\"2026-11-27T01:27:23.7686165+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestStreamCancellationReachesUpstream\",\"Output\":\"=== RUN   TestStreamCancellationReachesUpstream\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7696693+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestStreamCancellationReachesUpstream\",\"Output\":\"    chain_test.go:438: OBSERVED first_event_received=true canceled_reader=true upstream_context_canceled=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7696693+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestStreamCancellationReachesUpstream\",\"Output\":\"--- PASS: TestStreamCancellationReachesUpstream (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7696693+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestStreamCancellationReachesUpstream\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.7696693+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestPartialStreamIsNotReplayed\"}\n{\"Time\":\"2026-11-27T01:27:23.7696693+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestPartialStreamIsNotReplayed\",\"Output\":\"=== RUN   TestPartialStreamIsNotReplayed\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7713352+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestPartialStreamIsNotReplayed\",\"Output\":\"    chain_test.go:455: OBSERVED partial_event=unexpected_EOF generation_attempts=1\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7713352+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestPartialStreamIsNotReplayed\",\"Output\":\"--- PASS: TestPartialStreamIsNotReplayed (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.7713352+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestPartialStreamIsNotReplayed\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.7713352+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\"}\n{\"Time\":\"2026-11-27T01:27:23.7713352+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\",\"Output\":\"=== RUN   TestRefreshWaitIsCancelableAndAccountsIndependent\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.862546+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\",\"Output\":\"    chain_test.go:485: OBSERVED refresh_wait_deadline=true other_account_completed_while_first_blocked=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8630616+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\",\"Output\":\"--- PASS: TestRefreshWaitIsCancelableAndAccountsIndependent (0.09s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8630616+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\",\"Elapsed\":0.09}\n{\"Time\":\"2026-11-27T01:27:23.8630616+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch\"}\n{\"Time\":\"2026-11-27T01:27:23.8630616+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch\",\"Output\":\"=== RUN   TestCredentialFailureStopsDispatch\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8630616+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\"}\n{\"Time\":\"2026-11-27T01:27:23.8630616+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\",\"Output\":\"=== RUN   TestCredentialFailureStopsDispatch/revoked\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8635934+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\",\"Output\":\"    chain_test.go:512: OBSERVED scenario=revoked generation_attempts=0 credential_error_returned=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.864114+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\",\"Output\":\"--- PASS: TestCredentialFailureStopsDispatch/revoked (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.864114+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.864114+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\"}\n{\"Time\":\"2026-11-27T01:27:23.864114+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\",\"Output\":\"=== RUN   TestCredentialFailureStopsDispatch/store-failure\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.864652+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\",\"Output\":\"    chain_test.go:512: OBSERVED scenario=store-failure generation_attempts=0 credential_error_returned=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8651658+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\",\"Output\":\"--- PASS: TestCredentialFailureStopsDispatch/store-failure (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8651658+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.8651658+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\"}\n{\"Time\":\"2026-11-27T01:27:23.8651658+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\",\"Output\":\"=== RUN   TestCredentialFailureStopsDispatch/store-conflict\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8656911+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\",\"Output\":\"    chain_test.go:512: OBSERVED scenario=store-conflict generation_attempts=0 credential_error_returned=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8662086+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\",\"Output\":\"--- PASS: TestCredentialFailureStopsDispatch/store-conflict (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8662086+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.8662086+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch\",\"Output\":\"--- PASS: TestCredentialFailureStopsDispatch (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8662086+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCredentialFailureStopsDispatch\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.8662086+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\"}\n{\"Time\":\"2026-11-27T01:27:23.8662086+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\",\"Output\":\"=== RUN   TestRedirectsDoNotReceiveCredentials\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8662086+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\",\"Output\":\"    chain_test.go:552: OBSERVED redirect_status=307 redirected_requests=0\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.866747+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\",\"Output\":\"--- PASS: TestRedirectsDoNotReceiveCredentials (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.866747+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.866747+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\"}\n{\"Time\":\"2026-11-27T01:27:23.866747+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\",\"Output\":\"=== RUN   TestOnlyLiteralLoopbackEndpointsAreAccepted\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.866747+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\",\"Output\":\"    chain_test.go:571: OBSERVED rejected_endpoints=6 accepted_literal_loopback_endpoints=2\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.866747+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\",\"Output\":\"--- PASS: TestOnlyLiteralLoopbackEndpointsAreAccepted (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.866747+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.866747+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\"}\n{\"Time\":\"2026-11-27T01:27:23.866747+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\",\"Output\":\"=== RUN   TestLate401UsesAlreadyRefreshedToken\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.867262+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\",\"Output\":\"    chain_test.go:603: OBSERVED delayed_401_callers=16 additional_refresh_calls=0\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8677805+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\",\"Output\":\"--- PASS: TestLate401UsesAlreadyRefreshedToken (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8677805+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.8677805+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\"}\n{\"Time\":\"2026-11-27T01:27:23.8677805+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\",\"Output\":\"=== RUN   TestCanceledRefreshDoesNotPersistAndReleasesAccount\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8688294+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\",\"Output\":\"    chain_test.go:639: OBSERVED canceled_refresh_persisted=false next_refresh_completed=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8688294+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\",\"Output\":\"--- PASS: TestCanceledRefreshDoesNotPersistAndReleasesAccount (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8688294+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.8688294+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState\"}\n{\"Time\":\"2026-11-27T01:27:23.8688294+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState\",\"Output\":\"=== RUN   TestSSEUTF8BoundAndTerminalState\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8688294+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\"}\n{\"Time\":\"2026-11-27T01:27:23.8688294+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\",\"Output\":\"=== RUN   TestSSEUTF8BoundAndTerminalState/utf8-split\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8693504+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\",\"Output\":\"    chain_test.go:694: OBSERVED sse_scenario=utf8-split passed=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8693504+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\",\"Output\":\"--- PASS: TestSSEUTF8BoundAndTerminalState/utf8-split (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8693504+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T01:27:23.8693504+08:00\",\"Action\":\"run\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\"}\n{\"Time\":\"2026-11-27T01:27:23.8693504+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\",\"Output\":\"=== RUN   TestSSEUTF8BoundAndTerminalState/oversize-event\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8752718+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\",\"Output\":\"    chain_test.go:694: OBSERVED sse_scenario=oversize-event passed=true\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8752718+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\",\"Output\":\"--- PASS: TestSSEUTF8BoundAndTerminalState/oversize-event (0.01s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8752718+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\",\"Elapsed\":0.01}\n{\"Time\":\"2026-11-27T01:27:23.8757951+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState\",\"Output\":\"--- PASS: TestSSEUTF8BoundAndTerminalState (0.01s)\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8757951+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState\",\"Elapsed\":0.01}\n{\"Time\":\"2026-11-27T01:27:23.8757951+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Output\":\"PASS\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8918554+08:00\",\"Action\":\"output\",\"Package\":\"artex.local/authtransportpoc\",\"Output\":\"ok  \\tartex.local/authtransportpoc\\t1.407s\\n\"}\n{\"Time\":\"2026-11-27T01:27:23.8918554+08:00\",\"Action\":\"pass\",\"Package\":\"artex.local/authtransportpoc\",\"Elapsed\":1.407}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=45s",
+        "./..."
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "",
+      "stderr": "go: -race requires cgo; enable cgo by setting CGO_ENABLED=1\n",
+      "exit_status": 2,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "C:/Program Files/Git/bin/bash.exe",
+        "H:/orca/rea/site/antigravity/analysis/macos/transaction/ROLLBACK.sh",
+        "C:/WINDOWS/TEMP/artex-cli-auth-poc-rollback-s0jJLx/rollback-copy.md"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "C:\\WINDOWS\\TEMP\\artex-cli-auth-poc-rollback-s0jJLx\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "bound_sample_and_previous_designs_unchanged",
+      "status": "passed",
+      "preserved_reports": 7
+    },
+    {
+      "name": "historical_four_roles_reopened_and_unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "go_files_formatted_and_module_mode_explicit",
+      "status": "passed"
+    },
+    {
+      "name": "loopback_auth_refresh_route_generation_sse_and_failure_tests",
+      "status": "passed",
+      "top_level_tests": 13,
+      "subtests": 7
+    },
+    {
+      "name": "go_vet",
+      "status": "passed"
+    },
+    {
+      "name": "go_race_detector",
+      "status": "not_run_to_completion",
+      "reason": "go: -race requires cgo; enable cgo by setting CGO_ENABLED=1"
+    },
+    {
+      "name": "report_utf8_newline_fences_and_local_links",
+      "status": "passed",
+      "local_links": 8
+    },
+    {
+      "name": "historical_rollback_executed_on_separate_copy",
+      "status": "passed",
+      "copy": "C:\\WINDOWS\\TEMP\\artex-cli-auth-poc-rollback-s0jJLx\\rollback-copy.md",
+      "before_sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4",
+      "restored_sha256": "8e30933cc10c763aae28fa07eec7e1749248d819dd2d669f8c1b43a3001bd182"
+    },
+    {
+      "name": "historical_report_baseline_modified_rollback_outputs_match",
+      "status": "passed"
+    },
+    {
+      "name": "git_diff_check",
+      "status": "passed"
+    },
+    {
+      "name": "bound_sample_four_roles_and_new_artifacts_reopened_at_end",
+      "status": "passed"
+    }
+  ],
+  "report_probes": [
+    {
+      "label": "BASELINE",
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "label": "MODIFIED",
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "label": "ROLLBACK",
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "C:\\WINDOWS\\TEMP\\artex-cli-auth-poc-rollback-s0jJLx\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "environment": {
+        "GO111MODULE": "on",
+        "GOPROXY": "off",
+        "GOSUMDB": "off"
+      },
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "signal": null,
+      "error": null
+    }
+  ],
+  "roles_reopened": {
+    "MODIFIED_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 18045,
+      "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+    },
+    "DIFF_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 30031,
+      "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+    },
+    "VERIFICATION": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 66082,
+      "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+    },
+    "ROLLBACK": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+    }
+  },
+  "official_client_executed": false,
+  "authenticated_official_end_to_end_tested": false,
+  "official_code_linked_or_hooked": false,
+  "real_credentials_used": false,
+  "subway_source_refactored": false,
+  "runtime_resource_benchmark_performed": false,
+  "distributed_refresh_tested": false,
+  "durable_credential_storage_tested": false,
+  "git_commit_or_push_performed": false,
+  "test_results": {
+    "top_level_tests": [
+      "TestConcurrentRefreshRoutesAndSSE",
+      "TestExpiredCredentialsReloadAfterProviderRestart",
+      "Test401RetryIsBoundedAndBodyStable",
+      "Test403DoesNotRefreshOrReplay",
+      "TestStreamCancellationReachesUpstream",
+      "TestPartialStreamIsNotReplayed",
+      "TestRefreshWaitIsCancelableAndAccountsIndependent",
+      "TestCredentialFailureStopsDispatch",
+      "TestRedirectsDoNotReceiveCredentials",
+      "TestOnlyLiteralLoopbackEndpointsAreAccepted",
+      "TestLate401UsesAlreadyRefreshedToken",
+      "TestCanceledRefreshDoesNotPersistAndReleasesAccount",
+      "TestSSEUTF8BoundAndTerminalState"
+    ],
+    "subtests": [
+      "Test401RetryIsBoundedAndBodyStable/retry",
+      "Test401RetryIsBoundedAndBodyStable/always-401",
+      "TestCredentialFailureStopsDispatch/revoked",
+      "TestCredentialFailureStopsDispatch/store-failure",
+      "TestCredentialFailureStopsDispatch/store-conflict",
+      "TestSSEUTF8BoundAndTerminalState/utf8-split",
+      "TestSSEUTF8BoundAndTerminalState/oversize-event"
+    ],
+    "observations": [
+      {
+        "Time": "2026-11-27T01:27:23.7621804+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestConcurrentRefreshRoutesAndSSE",
+        "Output": "    chain_test.go:353: OBSERVED local_concurrency=32 generated=32 refresh_A=1 refresh_B=1 persisted_rotation=2 proxy_requests=34 signatures_preserved=32\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.7643163+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestExpiredCredentialsReloadAfterProviderRestart",
+        "Output": "    chain_test.go:378: OBSERVED provider_restart_reloaded_saved_refresh=true refresh_calls=2 revision=2\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.7659167+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "Test401RetryIsBoundedAndBodyStable/retry",
+        "Output": "    chain_test.go:400: OBSERVED model=retry generation_attempts=2 refresh_calls=1 stable_request_id=true\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.7674786+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "Test401RetryIsBoundedAndBodyStable/always-401",
+        "Output": "    chain_test.go:400: OBSERVED model=always-401 generation_attempts=2 refresh_calls=1 stable_request_id=true\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.7686165+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "Test403DoesNotRefreshOrReplay",
+        "Output": "    chain_test.go:414: OBSERVED status=403 code=TOS_VIOLATION refresh_calls=0 generation_attempts=1\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.7696693+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestStreamCancellationReachesUpstream",
+        "Output": "    chain_test.go:438: OBSERVED first_event_received=true canceled_reader=true upstream_context_canceled=true\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.7713352+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestPartialStreamIsNotReplayed",
+        "Output": "    chain_test.go:455: OBSERVED partial_event=unexpected_EOF generation_attempts=1\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.862546+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestRefreshWaitIsCancelableAndAccountsIndependent",
+        "Output": "    chain_test.go:485: OBSERVED refresh_wait_deadline=true other_account_completed_while_first_blocked=true\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.8635934+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestCredentialFailureStopsDispatch/revoked",
+        "Output": "    chain_test.go:512: OBSERVED scenario=revoked generation_attempts=0 credential_error_returned=true\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.864652+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestCredentialFailureStopsDispatch/store-failure",
+        "Output": "    chain_test.go:512: OBSERVED scenario=store-failure generation_attempts=0 credential_error_returned=true\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.8656911+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestCredentialFailureStopsDispatch/store-conflict",
+        "Output": "    chain_test.go:512: OBSERVED scenario=store-conflict generation_attempts=0 credential_error_returned=true\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.8662086+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestRedirectsDoNotReceiveCredentials",
+        "Output": "    chain_test.go:552: OBSERVED redirect_status=307 redirected_requests=0\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.866747+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestOnlyLiteralLoopbackEndpointsAreAccepted",
+        "Output": "    chain_test.go:571: OBSERVED rejected_endpoints=6 accepted_literal_loopback_endpoints=2\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.867262+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestLate401UsesAlreadyRefreshedToken",
+        "Output": "    chain_test.go:603: OBSERVED delayed_401_callers=16 additional_refresh_calls=0\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.8688294+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestCanceledRefreshDoesNotPersistAndReleasesAccount",
+        "Output": "    chain_test.go:639: OBSERVED canceled_refresh_persisted=false next_refresh_completed=true\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.8693504+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestSSEUTF8BoundAndTerminalState/utf8-split",
+        "Output": "    chain_test.go:694: OBSERVED sse_scenario=utf8-split passed=true\n"
+      },
+      {
+        "Time": "2026-11-27T01:27:23.8752718+08:00",
+        "Action": "output",
+        "Package": "artex.local/authtransportpoc",
+        "Test": "TestSSEUTF8BoundAndTerminalState/oversize-event",
+        "Output": "    chain_test.go:694: OBSERVED sse_scenario=oversize-event passed=true\n"
+      }
+    ],
+    "scope": "Synthetic literal-loopback HTTP endpoints, two account fixtures, in-memory CAS store; no official client, upstream or credential"
+  },
+  "race_detector": {
+    "status": "unavailable",
+    "reason": "go: -race requires cgo; enable cgo by setting CGO_ENABLED=1",
+    "exit_status": 2
+  },
+  "artifacts": [
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\go.mod",
+      "bytes": 45,
+      "sha256": "fd44fc163dabffc73d3b87361d81238961d882de79665c393f70b227490389f8"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\auth.go",
+      "bytes": 5974,
+      "sha256": "7359a51b3374b5e6687c0bfdae2500df3069cf9e509a142c26901e3fd585c812"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\transport.go",
+      "bytes": 5272,
+      "sha256": "325bb8bb4d15f3edc94dfe03890f0c7fab95b8bece7edb25c6b77c2b6e32c8c9"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\chain_test.go",
+      "bytes": 22173,
+      "sha256": "3eaa9db79f887c2a568b36121c4796c50723c364266d61bf74c657b690768c8a"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-poc.md",
+      "bytes": 7504,
+      "sha256": "e675a13660f71206fa0d33ca9b3a7b1301770ffb68d5bccad61d8933a67f4bf1"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-auth-transport-poc.mjs",
+      "bytes": 13191,
+      "sha256": "f00ebab3223ca2c67b0bf482ca71792e4908f7d8d3e2f4364e9e846e4993e85c"
+    }
+  ],
+  "sample_reopened": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+    "bytes": 245461240,
+    "sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d"
+  },
+  "result": "Local-only own-Go auth and transport boundary exercised end to end against synthetic HTTP fixtures; official protocol compatibility, durable storage and capacity remain unverified",
+  "status": "local_tests_passed_with_race_detector_unavailable",
+  "scope": "Supplemental local architecture behavior. Historical report probes do not test OAuth or generation. A 32-caller correctness fixture is not a capacity benchmark.",
+  "corrected_errors": [
+    {
+      "exit_status": 1,
+      "source": "where.exe gcc could not find a compiler in PATH",
+      "correction": "Recorded actual go test -race result; no compiler installed or environment-wide settings changed"
+    },
+    {
+      "exit_status": 1,
+      "source": "Exploratory node -e command lost string quotes through Windows PowerShell native argument parsing",
+      "correction": "Read the ledger through this checked-in JavaScript file; no shell-built JavaScript is used by the verifier"
+    }
+  ],
+  "continuation_checkpoint": {
+    "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+    "last_confirmed_result": "Local-only own-Go auth and transport boundary exercised end to end against synthetic HTTP fixtures; official protocol compatibility, durable storage and capacity remain unverified",
+    "next_executable_action": "Inspect the bound C3 request builder, codec and response converter for continuation, thought-signature and usage boundaries; extend static evidence before any official compatibility claim",
+    "input_paths": [
+      "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-chain.json",
+      "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-interface-evidence.json",
+      "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-poc-results.json"
+    ],
+    "acceptance_event": "A new source-offset-backed codec/continuation contract, with independently checked direct call bytes and fixture coverage of any newly implemented transform"
+  }
+}

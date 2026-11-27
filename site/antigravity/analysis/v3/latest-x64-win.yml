@@ -1,0 +1,7 @@
+version: 2.35.2
+files:
+  - url: https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/windows-x64/Antigravity-x64.exe
+    sha512: TErR0T1E2xsLuLgR0KVozOlgReHHrIl5C6ewKrs40IbRgfp8ryWNFHmnCQMwOLUa5my+ZHKMx3gDrrp0/wnP/A==
+    size: 170273968
+path: Antigravity-x64.exe
+sha512: TErR0T1E2xsLuLgR0KVozOlgReHHrIl5C6ewKrs40IbRgfp8ryWNFHmnCQMwOLUa5my+ZHKMx3gDrrp0/wnP/A==

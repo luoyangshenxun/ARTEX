@@ -1,0 +1,485 @@
+{
+  "observed_date": "2026-11-26",
+  "baseline": "../v2/samples.json",
+  "samples": {
+    "W3": {
+      "id": "W3",
+      "version": "2.35.2",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/windows-x64/Antigravity-x64.exe",
+      "size": 170273968,
+      "expected_sha512": "4c4ad1d13d44db1b0bb8b811d0a568cce96045e1c7ac89790ba7b02abb38d086d181fa7caf258d1479a709033038b51ae66cbe64728cc77803aeba74ff09cffc",
+      "name": "Antigravity-App-2.35.2-windows-x64.exe",
+      "file": "../../installer/Antigravity-App-2.35.2-windows-x64.exe",
+      "build_dir_id": "4585983447007232",
+      "sha256": "1c66f68fa45e9ebc55aec5479617a9eeaa305ba8b16a1bee8327b8bad9d10258",
+      "sha512_hex": "4c4ad1d13d44db1b0bb8b811d0a568cce96045e1c7ac89790ba7b02abb38d086d181fa7caf258d1479a709033038b51ae66cbe64728cc77803aeba74ff09cffc",
+      "sha512_verified": true,
+      "observedAt": "2026-11-26T14:38:48.905Z",
+      "official_client_executed": false,
+      "native": {
+        "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+        "sha256": "fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02",
+        "bytes": 208390656,
+        "format": "PE",
+        "arch": "amd64",
+        "function_count": 230275,
+        "cl": {
+          "address": 5571792944,
+          "offset": 203074096,
+          "dataOffset": 74794656,
+          "length": 10,
+          "value": "1029311855",
+          "atoi_call_offset": 1766727
+        },
+        "cl_candidates": [
+          {
+            "address": 5571792944,
+            "offset": 203074096,
+            "dataOffset": 74794656,
+            "length": 10,
+            "value": "1029311855",
+            "atoi_call_offset": 1766727
+          },
+          {
+            "address": 5571793216,
+            "offset": 203074368,
+            "dataOffset": 74794640,
+            "length": 10,
+            "value": "1027784732",
+            "atoi_call_offset": 1766752
+          },
+          {
+            "address": 5571793216,
+            "offset": 203074368,
+            "dataOffset": 74794640,
+            "length": 10,
+            "value": "1027784732",
+            "atoi_call_offset": 1766787
+          },
+          {
+            "address": 5571792944,
+            "offset": 203074096,
+            "dataOffset": 74794656,
+            "length": 10,
+            "value": "1029311855",
+            "atoi_call_offset": 1766888
+          }
+        ],
+        "client_secrets_sha256_only": [
+          {
+            "offset": 66418180,
+            "bytes": 35,
+            "sha256": "a2ddedc84850a9c48b7e01d61700848083bf0e10fb8d6c99c496803e8b48ced0",
+            "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+          },
+          {
+            "offset": 66418320,
+            "bytes": 35,
+            "sha256": "1d2f041093fd95aa8995a038c711d50a7960da09a505381c09a745d6ad0ecc60",
+            "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+          },
+          {
+            "offset": 66421890,
+            "bytes": 35,
+            "sha256": "9a015b93b682ec7a547d239ebd42d15b05340615ee63c64f121517e523784918",
+            "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+          }
+        ],
+        "literals": {
+          "X-Goog-Api-Client": [],
+          "gl-node/22.21.1": [],
+          "streamGenerateContent": [
+            65738743,
+            66487595,
+            66761119,
+            68864408,
+            68941760,
+            70685834,
+            70685912,
+            70685951,
+            71271223,
+            71271298,
+            71769364,
+            71769446,
+            73588761,
+            73588823,
+            73588879,
+            73589228
+          ],
+          "streamGenerateChat": [
+            70798945
+          ],
+          "internalAtomicAgenticChat": [
+            70799209
+          ],
+          "auth_method=%s": [
+            65212862
+          ],
+          "os_type=%s": [
+            64813133
+          ],
+          "cl=%d": [
+            64402352
+          ],
+          "USE_AICODE": [
+            64813113
+          ],
+          "https://daily-cloudcode-pa.googleapis.com": [
+            66583024
+          ],
+          "https://cloudcode-pa.googleapis.com": [
+            66418215
+          ],
+          "http://localhost:%d/auth/callback": [
+            66354595
+          ],
+          "You are Antigravity": [
+            67252613,
+            67798509,
+            67798607
+          ],
+          "enabled_credit_types": [
+            68937317,
+            167846003,
+            167846124
+          ],
+          "user_prompt_id": [
+            65218630,
+            68937174,
+            70778194,
+            70778398,
+            161669588,
+            161669635,
+            162474029,
+            162474082
+          ]
+        },
+        "identity_v2_template": {
+          "bytes": 1133,
+          "sha256": "bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b",
+          "found_unchanged": true,
+          "offset": 67798410
+        },
+        "official_client_executed": false
+      }
+    },
+    "M3": {
+      "id": "M3",
+      "version": "2.35.2",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/darwin-arm/Antigravity.zip",
+      "size": 216133032,
+      "expected_sha512": "f41bee8916fea818853c8e6d5b8083114ebee908ba6aff7290910ea56c01414adeeda4da76348e00c9fdf96de1b4e8313b349fb50069cc325bf13056a5aacf83",
+      "name": "Antigravity-App-2.35.2-darwin-arm.zip",
+      "file": "../../installer/Antigravity-App-2.35.2-darwin-arm.zip",
+      "build_dir_id": "4585983447007232",
+      "sha256": "748ce2894e6a2651724606a1b917e9d695a037935f2fac666939abf7fd8c5a8d",
+      "sha512_hex": "f41bee8916fea818853c8e6d5b8083114ebee908ba6aff7290910ea56c01414adeeda4da76348e00c9fdf96de1b4e8313b349fb50069cc325bf13056a5aacf83",
+      "sha512_verified": true,
+      "observedAt": "2026-11-26T14:38:48.905Z",
+      "official_client_executed": false,
+      "native": {
+        "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+        "sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575",
+        "bytes": 197343440,
+        "format": "Mach-O",
+        "arch": "arm64",
+        "function_count": 192082,
+        "cl": {
+          "address": 4489719184,
+          "offset": 194751888,
+          "dataOffset": 66482584,
+          "length": 10,
+          "value": "1029311855",
+          "atoi_call_offset": 1490560
+        },
+        "cl_candidates": [
+          {
+            "address": 4489719184,
+            "offset": 194751888,
+            "dataOffset": 66482584,
+            "length": 10,
+            "value": "1029311855",
+            "atoi_call_offset": 1490560
+          },
+          {
+            "address": 4489719456,
+            "offset": 194752160,
+            "dataOffset": 66482568,
+            "length": 10,
+            "value": "1027784732",
+            "atoi_call_offset": 1490580
+          },
+          {
+            "address": 4489719456,
+            "offset": 194752160,
+            "dataOffset": 66482568,
+            "length": 10,
+            "value": "1027784732",
+            "atoi_call_offset": 1490620
+          },
+          {
+            "address": 4489719184,
+            "offset": 194751888,
+            "dataOffset": 66482584,
+            "length": 10,
+            "value": "1029311855",
+            "atoi_call_offset": 1490692
+          }
+        ],
+        "client_secrets_sha256_only": [
+          {
+            "offset": 58124816,
+            "bytes": 35,
+            "sha256": "a2ddedc84850a9c48b7e01d61700848083bf0e10fb8d6c99c496803e8b48ced0",
+            "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+          },
+          {
+            "offset": 58124956,
+            "bytes": 35,
+            "sha256": "1d2f041093fd95aa8995a038c711d50a7960da09a505381c09a745d6ad0ecc60",
+            "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+          },
+          {
+            "offset": 58128526,
+            "bytes": 35,
+            "sha256": "9a015b93b682ec7a547d239ebd42d15b05340615ee63c64f121517e523784918",
+            "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+          }
+        ],
+        "literals": {
+          "X-Goog-Api-Client": [],
+          "gl-node/22.21.1": [],
+          "streamGenerateContent": [
+            57455445,
+            58194023,
+            58467317,
+            60562388,
+            60639740,
+            62374556,
+            62374634,
+            62374673,
+            62959945,
+            62960020,
+            63458086,
+            63458168,
+            65277483,
+            65277545,
+            65277601,
+            65277950
+          ],
+          "streamGenerateChat": [
+            62487667
+          ],
+          "internalAtomicAgenticChat": [
+            62487931
+          ],
+          "auth_method=%s": [
+            56936297
+          ],
+          "os_type=%s": [
+            56538809
+          ],
+          "cl=%d": [
+            56128156
+          ],
+          "USE_AICODE": [
+            56538789
+          ],
+          "https://daily-cloudcode-pa.googleapis.com": [
+            58289228
+          ],
+          "https://cloudcode-pa.googleapis.com": [
+            58124851
+          ],
+          "http://localhost:%d/auth/callback": [
+            58061468
+          ],
+          "You are Antigravity": [
+            58956626,
+            59501054,
+            59501152
+          ],
+          "enabled_credit_types": [
+            60635297,
+            150293035,
+            150293156
+          ],
+          "user_prompt_id": [
+            56941435,
+            60635154,
+            62466916,
+            62467120,
+            144131466,
+            144131513,
+            144932821,
+            144932874
+          ]
+        },
+        "identity_v2_template": {
+          "bytes": 1133,
+          "sha256": "bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b",
+          "found_unchanged": true,
+          "offset": 59500955
+        },
+        "official_client_executed": false
+      }
+    },
+    "C3": {
+      "id": "C3",
+      "version": "1.5.18",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.18-6386224290725888/windows-x64/cli_windows_x64.exe",
+      "expected_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+      "name": "Antigravity-CLI-1.5.18-windows-x64.exe",
+      "size": 245461240,
+      "file": "../../installer/Antigravity-CLI-1.5.18-windows-x64.exe",
+      "build_dir_id": "6386224290725888",
+      "sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+      "sha512_hex": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+      "sha512_verified": true,
+      "observedAt": "2026-11-26T14:38:48.905Z",
+      "official_client_executed": false,
+      "native": {
+        "file": "../../installer/Antigravity-CLI-1.5.18-windows-x64.exe",
+        "sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+        "bytes": 245461240,
+        "format": "PE",
+        "arch": "amd64",
+        "function_count": 226235,
+        "cl": {
+          "address": 5589775568,
+          "offset": 221058768,
+          "dataOffset": 86657648,
+          "length": 10,
+          "value": "1030252320",
+          "atoi_call_offset": 2659239
+        },
+        "cl_candidates": [
+          {
+            "address": 5589775568,
+            "offset": 221058768,
+            "dataOffset": 86657648,
+            "length": 10,
+            "value": "1030252320",
+            "atoi_call_offset": 2659239
+          },
+          {
+            "address": 5589775840,
+            "offset": 221059040,
+            "dataOffset": 86657632,
+            "length": 10,
+            "value": "1030252320",
+            "atoi_call_offset": 2659264
+          },
+          {
+            "address": 5589775840,
+            "offset": 221059040,
+            "dataOffset": 86657632,
+            "length": 10,
+            "value": "1030252320",
+            "atoi_call_offset": 2659299
+          },
+          {
+            "address": 5589775568,
+            "offset": 221058768,
+            "dataOffset": 86657648,
+            "length": 10,
+            "value": "1030252320",
+            "atoi_call_offset": 2659400
+          }
+        ],
+        "client_secrets_sha256_only": [
+          {
+            "offset": 76418361,
+            "bytes": 35,
+            "sha256": "a2ddedc84850a9c48b7e01d61700848083bf0e10fb8d6c99c496803e8b48ced0",
+            "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+          },
+          {
+            "offset": 76418501,
+            "bytes": 35,
+            "sha256": "1d2f041093fd95aa8995a038c711d50a7960da09a505381c09a745d6ad0ecc60",
+            "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+          },
+          {
+            "offset": 76421966,
+            "bytes": 35,
+            "sha256": "9a015b93b682ec7a547d239ebd42d15b05340615ee63c64f121517e523784918",
+            "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+          }
+        ],
+        "literals": {
+          "X-Goog-Api-Client": [],
+          "gl-node/22.21.1": [],
+          "streamGenerateContent": [
+            75676321,
+            76501760,
+            76809897,
+            79506040,
+            79681742,
+            81993032,
+            81993110,
+            81993149,
+            82738288,
+            82738363,
+            83236429,
+            83236511
+          ],
+          "streamGenerateChat": [
+            82165935
+          ],
+          "internalAtomicAgenticChat": [
+            82166199
+          ],
+          "auth_method=%s": [
+            75102453
+          ],
+          "os_type=%s": [
+            74672082
+          ],
+          "cl=%d": [
+            74239323
+          ],
+          "USE_AICODE": [
+            74672062
+          ],
+          "https://daily-cloudcode-pa.googleapis.com": [
+            76606585
+          ],
+          "https://cloudcode-pa.googleapis.com": [
+            76418396
+          ],
+          "http://localhost:%d/auth/callback": [
+            76344923
+          ],
+          "You are Antigravity": [
+            77389779,
+            77928274,
+            77928372
+          ],
+          "enabled_credit_types": [
+            79677299,
+            200797150,
+            200797271
+          ],
+          "user_prompt_id": [
+            75107087,
+            79677156,
+            82145184,
+            82145388,
+            194787571,
+            194787618,
+            195527896,
+            195527949
+          ]
+        },
+        "identity_v2_template": {
+          "bytes": 1133,
+          "sha256": "bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b",
+          "found_unchanged": true,
+          "offset": 77928175
+        },
+        "official_client_executed": false
+      }
+    }
+  }
+}

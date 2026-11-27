@@ -1,0 +1,810 @@
+{
+  "offset_convention": "Zero-based file byte offsets; ASAR source offsets relative to extracted file",
+  "levels": {
+    "E1": "Exact sample runtime capture (none)",
+    "E2": "Static instructions and traced branch",
+    "E3": "Packaged source, descriptor, manifest, exact bytes",
+    "E4": "Explicitly bounded inference across samples",
+    "E5": "Unresolved runtime state"
+  },
+  "evidence": [
+    {
+      "id": "UA-M3",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.userAgent",
+      "offset": 37727152,
+      "bytes": 2256,
+      "sha256": "a19ec2608dfa334324fc1a0d00eebf4131595718d9a21153668a1e010631a7df",
+      "instruction_offsets": [],
+      "note": "Core UA format plus conditional provider comments; not a runtime capture"
+    },
+    {
+      "id": "OS-M3",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/metadata_provider/metadata_provider.Initialize.func1",
+      "offset": 11752752,
+      "bytes": 208,
+      "sha256": "46c91d4c1175090e4ec0afdc83ff7ceef427d46d95fe611243f26050a524b414",
+      "instruction_offsets": [],
+      "note": "Compile-target platform constants"
+    },
+    {
+      "id": "LOAD-M3",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).fetchLoadCodeAssistResponse",
+      "offset": 37846304,
+      "bytes": 4064,
+      "sha256": "24634b5728283609a1cde4bb06648d38682afd7b231c0e207a05774d18a160c5",
+      "instruction_offsets": [],
+      "note": "Metadata stores IdeType=9, PluginType=0; zero-valued fields omitted"
+    },
+    {
+      "id": "ONBOARD-M3",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).OnboardUser",
+      "offset": 37850832,
+      "bytes": 1680,
+      "sha256": "ce6633ec12435e367a60799fd9b5dec6dc56085c5c176bd81a589f8beb5f89c6",
+      "instruction_offsets": [],
+      "note": "Same metadata assignment; no IDE version/name/platform store"
+    },
+    {
+      "id": "CL-M3",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "build.ClientInfo -> first strconv.Atoi input (fallback product changelist)",
+      "offset": 194751888,
+      "bytes": 16,
+      "data_offset": 66482584,
+      "value": "1029311855",
+      "instruction_offsets": [
+        1490560
+      ]
+    },
+    {
+      "id": "LAUNCH-M3",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/asar/dist/lsDefaults.js",
+      "symbol": "dist/lsDefaults.js",
+      "offset": 0,
+      "bytes": 1035,
+      "sha256": "11bec4bac29bf86af6c5439812720a5cc9b781524fb4cee85b4b8864135deb96",
+      "locations": [
+        {
+          "needle": "--subclient_type",
+          "offset": 533
+        },
+        {
+          "needle": "--override_ide_version",
+          "offset": 576
+        },
+        {
+          "needle": "opts.csrfToken !== undefined",
+          "offset": 768
+        }
+      ]
+    },
+    {
+      "id": "OAUTH-SOURCE-M3",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/asar/dist/remote/signInUrls.js",
+      "symbol": "dist/remote/signInUrls.js",
+      "offset": 0,
+      "bytes": 12234,
+      "sha256": "b1bf2c012f44e5570c965023f98b3e7cf421ebf26d16628c3bc137527beecf8c",
+      "locations": [
+        {
+          "needle": "const SIGN_IN_CLIENTS",
+          "offset": 1163
+        },
+        {
+          "needle": "https://www.googleapis.com/auth/aicode",
+          "offset": 1462
+        },
+        {
+          "needle": "classifyLoopbackSignInUrl",
+          "offset": 200
+        },
+        {
+          "needle": "withState",
+          "offset": 169
+        },
+        {
+          "needle": "withConsentPrompt",
+          "offset": 263
+        }
+      ]
+    },
+    {
+      "id": "SCHEMA-M3-credits",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google/internal/cloud/code/v1internal/credits.proto",
+      "offset": 59275707,
+      "bytes": 523,
+      "sha256": "bf362b0c3d49ff7c15bc4c77e1f70a5ad02b39e52ea10813c170fa95831bfa7b"
+    },
+    {
+      "id": "SCHEMA-M3-prediction_service",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google/internal/cloud/code/v1internal/prediction_service.proto",
+      "offset": 60634280,
+      "bytes": 6541,
+      "sha256": "7ef1b2bfd5ca367a8f53b3e86c18f114f82beaf87a50ace219023e8dfc4e6b20"
+    },
+    {
+      "id": "SCHEMA-M3-model_configs",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google/internal/cloud/code/v1internal/model_configs.proto",
+      "offset": 60695008,
+      "bytes": 6943,
+      "sha256": "69eda7c2d7ef748be038e412e6352545d57b733183e6d75cc769cb9228b632d8"
+    },
+    {
+      "id": "SCHEMA-M3-onboarding",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google/internal/cloud/code/v1internal/onboarding.proto",
+      "offset": 60883222,
+      "bytes": 9778,
+      "sha256": "783569dab0969eff075a73e63019b2a509bf075f5b30e12bcc86f5529a901eef"
+    },
+    {
+      "id": "SCHEMA-M3-cloudcode",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google/internal/cloud/code/v1internal/cloudcode.proto",
+      "offset": 62460274,
+      "bytes": 31437,
+      "sha256": "2228b9ca77206e7b7d0c21e9899fb1823bc97bceabeb8ecbbff7f4708b83eb81"
+    },
+    {
+      "id": "UA-W3",
+      "sample": "W3",
+      "level": "E2",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.userAgent",
+      "offset": 45292672,
+      "bytes": 2976,
+      "sha256": "36efb3a1f75539b818802a394de7c515a6bf73271c3c2bd1cecdc79cfe3014c5",
+      "instruction_offsets": [],
+      "note": "Core UA format plus conditional provider comments; not a runtime capture"
+    },
+    {
+      "id": "OS-W3",
+      "sample": "W3",
+      "level": "E2",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google3/third_party/jetski/language_server/metadata_provider/metadata_provider.Initialize.func1",
+      "offset": 14122848,
+      "bytes": 224,
+      "sha256": "4536ec842373b4e155cb04625a3051c26f74959711558d67d131c9fb66685368",
+      "instruction_offsets": [],
+      "note": "Compile-target platform constants"
+    },
+    {
+      "id": "LOAD-W3",
+      "sample": "W3",
+      "level": "E2",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).fetchLoadCodeAssistResponse",
+      "offset": 45433728,
+      "bytes": 4736,
+      "sha256": "b73513047d11069adac78917e6741d337dc4655cb0a91d4ea6ea3206c1298b35",
+      "instruction_offsets": [],
+      "note": "Metadata stores IdeType=9, PluginType=0; zero-valued fields omitted"
+    },
+    {
+      "id": "ONBOARD-W3",
+      "sample": "W3",
+      "level": "E2",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).OnboardUser",
+      "offset": 45438912,
+      "bytes": 2144,
+      "sha256": "a358f200210db388326cde256be7b0b4ed6706ed8e016fd81bbaacd1a9f63133",
+      "instruction_offsets": [],
+      "note": "Same metadata assignment; no IDE version/name/platform store"
+    },
+    {
+      "id": "CL-W3",
+      "sample": "W3",
+      "level": "E2",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "build.ClientInfo -> first strconv.Atoi input (fallback product changelist)",
+      "offset": 203074096,
+      "bytes": 16,
+      "data_offset": 74794656,
+      "value": "1029311855",
+      "instruction_offsets": [
+        1766727
+      ]
+    },
+    {
+      "id": "LAUNCH-W3",
+      "sample": "W3",
+      "level": "E3",
+      "file": "../unpacked/windows-app-2.35.2/asar/dist/lsDefaults.js",
+      "symbol": "dist/lsDefaults.js",
+      "offset": 0,
+      "bytes": 1035,
+      "sha256": "11bec4bac29bf86af6c5439812720a5cc9b781524fb4cee85b4b8864135deb96",
+      "locations": [
+        {
+          "needle": "--subclient_type",
+          "offset": 533
+        },
+        {
+          "needle": "--override_ide_version",
+          "offset": 576
+        },
+        {
+          "needle": "opts.csrfToken !== undefined",
+          "offset": 768
+        }
+      ]
+    },
+    {
+      "id": "OAUTH-SOURCE-W3",
+      "sample": "W3",
+      "level": "E3",
+      "file": "../unpacked/windows-app-2.35.2/asar/dist/remote/signInUrls.js",
+      "symbol": "dist/remote/signInUrls.js",
+      "offset": 0,
+      "bytes": 12234,
+      "sha256": "b1bf2c012f44e5570c965023f98b3e7cf421ebf26d16628c3bc137527beecf8c",
+      "locations": [
+        {
+          "needle": "const SIGN_IN_CLIENTS",
+          "offset": 1163
+        },
+        {
+          "needle": "https://www.googleapis.com/auth/aicode",
+          "offset": 1462
+        },
+        {
+          "needle": "classifyLoopbackSignInUrl",
+          "offset": 200
+        },
+        {
+          "needle": "withState",
+          "offset": 169
+        },
+        {
+          "needle": "withConsentPrompt",
+          "offset": 263
+        }
+      ]
+    },
+    {
+      "id": "SCHEMA-W3-credits",
+      "sample": "W3",
+      "level": "E3",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google/internal/cloud/code/v1internal/credits.proto",
+      "offset": 67571993,
+      "bytes": 523,
+      "sha256": "bf362b0c3d49ff7c15bc4c77e1f70a5ad02b39e52ea10813c170fa95831bfa7b"
+    },
+    {
+      "id": "SCHEMA-W3-prediction_service",
+      "sample": "W3",
+      "level": "E3",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google/internal/cloud/code/v1internal/prediction_service.proto",
+      "offset": 68936300,
+      "bytes": 6541,
+      "sha256": "7ef1b2bfd5ca367a8f53b3e86c18f114f82beaf87a50ace219023e8dfc4e6b20"
+    },
+    {
+      "id": "SCHEMA-W3-model_configs",
+      "sample": "W3",
+      "level": "E3",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google/internal/cloud/code/v1internal/model_configs.proto",
+      "offset": 68997028,
+      "bytes": 6943,
+      "sha256": "69eda7c2d7ef748be038e412e6352545d57b733183e6d75cc769cb9228b632d8"
+    },
+    {
+      "id": "SCHEMA-W3-onboarding",
+      "sample": "W3",
+      "level": "E3",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google/internal/cloud/code/v1internal/onboarding.proto",
+      "offset": 69194500,
+      "bytes": 9778,
+      "sha256": "783569dab0969eff075a73e63019b2a509bf075f5b30e12bcc86f5529a901eef"
+    },
+    {
+      "id": "SCHEMA-W3-cloudcode",
+      "sample": "W3",
+      "level": "E3",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google/internal/cloud/code/v1internal/cloudcode.proto",
+      "offset": 70771552,
+      "bytes": 31437,
+      "sha256": "2228b9ca77206e7b7d0c21e9899fb1823bc97bceabeb8ecbbff7f4708b83eb81"
+    },
+    {
+      "id": "GENERATE",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).GenerateStream",
+      "offset": 37704016,
+      "bytes": 560,
+      "sha256": "980ac4791cf97a132abdce4b2fe5d961d1dd2ee75ee4d682c7aceb89d28031d2",
+      "instruction_offsets": [
+        37704244,
+        37704400
+      ],
+      "note": "Traced calls into new codec then dispatch"
+    },
+    {
+      "id": "BUILD",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildRequest",
+      "offset": 30857360,
+      "bytes": 5712,
+      "sha256": "c43461ad6bd74083e25dad1a0dfdc9bf8a1362b2c263281c94e510c0624dadd9",
+      "instruction_offsets": [
+        30862048,
+        30862080,
+        30862120
+      ],
+      "note": "New CCPA codec, caller request type, conditional credits"
+    },
+    {
+      "id": "DISPATCH",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openStreamGenerateContent",
+      "offset": 37707840,
+      "bytes": 1792,
+      "sha256": "0a77f139b561f06e164e2b7e0a843d125972ade304ae227062c230951b804b00",
+      "instruction_offsets": [
+        37708360,
+        37708520,
+        37708548,
+        37709080
+      ],
+      "note": "Recompute request ID; clear userPromptId; auth dispatch"
+    },
+    {
+      "id": "CONTINUATION",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openCCPAContinuationStream",
+      "offset": 37709632,
+      "bytes": 704,
+      "sha256": "ba0dcbd9a467a49bb18b9faf2362e6f5873afa61f4ff3bdc69c4f144b21f85e7",
+      "instruction_offsets": [
+        37709688,
+        37710156
+      ],
+      "note": "CCPA HTTP transport bound to continuation stream"
+    },
+    {
+      "id": "HTTP-BRIDGE",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).newCCPAHTTPTransport",
+      "offset": 37705328,
+      "bytes": 528,
+      "sha256": "441dc4c0e31d669ce74c3d7d2fa6fce374d27956f3ed6d7dc63dd577ce1b02da",
+      "instruction_offsets": [
+        37705696
+      ],
+      "note": "Binds provider endpoint/client/header callbacks"
+    },
+    {
+      "id": "REQUEST-ID",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ComputeRequestID",
+      "offset": 30856304,
+      "bytes": 624,
+      "sha256": "fceb9d748d67d7447aa97ec60e39a51d9c193ce618261ccbe47f0cc1708b831c",
+      "instruction_offsets": [
+        30856364,
+        30856548,
+        30856692,
+        30856820
+      ],
+      "note": "Slash-delimited forms; conversation ID normalization"
+    },
+    {
+      "id": "NORMALIZE-ID",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.normalizeConversationID",
+      "offset": 30856928,
+      "bytes": 208,
+      "sha256": "e014474b5a3111c80c69812477c9940d3124274fd158a729fe2ecd76bf820198",
+      "instruction_offsets": [
+        30856984,
+        30857052,
+        30857076
+      ],
+      "note": "Use suffix after last slash only when it parses as UUID"
+    },
+    {
+      "id": "MARSHAL",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+      "offset": 30909648,
+      "bytes": 256,
+      "sha256": "b91e5dce95649a1d45d12852fc3ebdcfbea30dafaa18244e54428f17456edfd1",
+      "instruction_offsets": [
+        30909764,
+        30909772,
+        30909780,
+        30909792,
+        30909856
+      ],
+      "note": "Default lowerCamel protojson; UseEnumNumbers when request.generationConfig.thinkingConfig.thinkingLevel >4"
+    },
+    {
+      "id": "STAMP",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.shallowCloneAndStamp",
+      "offset": 30909904,
+      "bytes": 896,
+      "sha256": "13e7f62da93ffdf18ef84c1004527dc33819b7178acdc6c6265d204d1fe6f6de",
+      "instruction_offsets": [
+        30910080,
+        30910132,
+        30910564
+      ],
+      "note": "Clone selective fields; transport stamping; omit user_prompt_id"
+    },
+    {
+      "id": "HTTP-STREAM",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream",
+      "offset": 30919008,
+      "bytes": 1568,
+      "sha256": "12a393cca599ebba3f67aeaf731ee25d4ee8a0fae8e2e05648a0ac28162246a3",
+      "instruction_offsets": [
+        30919500,
+        30919548,
+        30919572
+      ],
+      "note": "POST streamGenerateContent and alt=sse"
+    },
+    {
+      "id": "HTTP-UNARY",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Unary",
+      "offset": 30920576,
+      "bytes": 1712,
+      "sha256": "a15b5c18fa689efe237571857cb357ffecbdda2823cca22c5da683b2bb8d104c",
+      "instruction_offsets": [
+        30920980
+      ],
+      "note": "Transport supports nonstream generateContent; caller selection remains conditional"
+    },
+    {
+      "id": "HTTP-POST",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).newPostRequest",
+      "offset": 30925552,
+      "bytes": 1616,
+      "sha256": "e96efadb4a3a9ca1c9a0644e7cc1c2ab9a935a6b4ca55d23c48d3b49755891c0",
+      "instruction_offsets": [
+        30925824,
+        30925884,
+        30925932,
+        30926056
+      ],
+      "note": "POST application/json, UA, static/call headers and setHeaders callback"
+    },
+    {
+      "id": "MODELS",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).FetchAvailableModels",
+      "offset": 30922288,
+      "bytes": 1552,
+      "sha256": "f5104b5a0c4662950a434576f06a7a81f55ac5f858b92aa284e37493e0d507ce",
+      "instruction_offsets": [],
+      "note": "Models fetch in extracted HTTP transport"
+    },
+    {
+      "id": "HEADERS",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).setHeaders",
+      "offset": 37729408,
+      "bytes": 880,
+      "sha256": "1dcab2fedd9efdd0d74a24292586a19077d858676555d09da3d29904e3006299",
+      "instruction_offsets": [
+        37730200,
+        37730240
+      ],
+      "note": "Quota context override now also gated by isAICodeRequestURL, in addition to remote path"
+    },
+    {
+      "id": "HEADERS-PROVIDER",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).SetHTTPHeaders",
+      "offset": 37623200,
+      "bytes": 816,
+      "sha256": "fc67ade3f31ec2e70b5bf7879cbe2dc5cf24cc81b52da6302d5f96a790ae6c58",
+      "instruction_offsets": [],
+      "note": "Provider-specific quota project policy retained"
+    },
+    {
+      "id": "AICODE-URL",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.isAICodeRequestURL",
+      "offset": 37730288,
+      "bytes": 560,
+      "sha256": "49336792db20cc8c0baf0515a36640b7d54def030af76ac6c513b84e63a31546",
+      "instruction_offsets": [
+        37730628,
+        37730640,
+        37730656
+      ],
+      "note": "Recognizes AICode URLs and configured overrides, excludes non-AICode Google hosts"
+    },
+    {
+      "id": "ENDPOINT",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*AntigravityHubAuthProvider).UpdateEndpointURL",
+      "offset": 37624448,
+      "bytes": 832,
+      "sha256": "bbbe05e9964a64f2907d76c75c39f590e19995f2e16ce3cee1b06798a72fa101",
+      "instruction_offsets": [
+        37624788,
+        37624828
+      ],
+      "note": "Account-mode selection with CLOUD_CODE_URL/dev/custom guards"
+    },
+    {
+      "id": "AICODE-FLOW",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).useAICodePredictionFlow",
+      "offset": 37713568,
+      "bytes": 144,
+      "sha256": "fa3e1bc03cc2448f5dc9da13d4319d2cfbb4841fb7f48f4ecb1c89e3b01ec706",
+      "instruction_offsets": [
+        37713608,
+        37713616,
+        37713652
+      ],
+      "note": "Environment bool or global feature/cooldown, same function shape as baseline"
+    },
+    {
+      "id": "THOUGHT-SEND",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolCalls",
+      "offset": 30866880,
+      "bytes": 1136,
+      "sha256": "8981be8e0693e5332fd380227fde085e006dbe7079e2118a25a6d2f5e06c222c",
+      "instruction_offsets": [],
+      "note": "Per-call signature reinjection in codec"
+    },
+    {
+      "id": "THOUGHT-RECEIVE",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ConvertResponse",
+      "offset": 30878224,
+      "bytes": 4848,
+      "sha256": "609fce3c29b49f1b6d6a6ebdfa5b3b114fc532c7f8c7534a41e26b2c3444b163",
+      "instruction_offsets": [],
+      "note": "Per-call signature response conversion in codec"
+    },
+    {
+      "id": "OAUTH-CONFIG",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/auth_client/authclient.getOAuthConfig",
+      "offset": 41958992,
+      "bytes": 1280,
+      "sha256": "7fe7c679cee097ce52ee17a77c4d93b6ec9baae77f6b5b57e5a86c2b1b60c093",
+      "instruction_offsets": [],
+      "note": "Personal/business/WIF config; secret inventory SHA-256 only"
+    },
+    {
+      "id": "OAUTH-URL",
+      "sample": "M3",
+      "level": "E2",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "google3/third_party/jetski/language_server/auth_client/authclient.buildAuthCodeURL",
+      "offset": 41917120,
+      "bytes": 528,
+      "sha256": "f15aead05ab8092ca265c66dd8daa5acb5965b4c153367726220ac3bd64ecf69",
+      "instruction_offsets": [],
+      "note": "S256/offline/consent retained"
+    },
+    {
+      "id": "IDENTITY",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "embedded antigravity_identity template",
+      "offset": 59500955,
+      "bytes": 1133,
+      "sha256": "bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b",
+      "note": "Exact 1133-byte v2 template still present; final rendered prompt remains runtime dependent"
+    },
+    {
+      "id": "WIRE-TYPE-0",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "*v1internal_prediction_service_go_proto.GenerateContentRequest",
+      "offset": 153266008,
+      "bytes": 80,
+      "sha256": "34ea07ea426b6a36125577435e2a83d7986258d1034988d21919110e27bddfb2",
+      "note": "Go runtime struct descriptor; see serialization-types.json for exact field descriptor offsets"
+    },
+    {
+      "id": "WIRE-TYPE-1",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "*prediction_service_go_proto.GenerateContentRequest",
+      "offset": 154365328,
+      "bytes": 80,
+      "sha256": "9620930b520479639ab0787245a366f7bbf0b9e96c2ad2b99fb814ebc0cb2243",
+      "note": "Go runtime struct descriptor; see serialization-types.json for exact field descriptor offsets"
+    },
+    {
+      "id": "WIRE-TYPE-2",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "*content_go_proto.GenerationConfig",
+      "offset": 154582256,
+      "bytes": 80,
+      "sha256": "b0bc3829523e2c87a0208e4c4072b0807b7c305e31a896897db91c5b5397bb2b",
+      "note": "Go runtime struct descriptor; see serialization-types.json for exact field descriptor offsets"
+    },
+    {
+      "id": "WIRE-TYPE-3",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "*content_go_proto.GenerationConfig_ThinkingConfig",
+      "offset": 152882224,
+      "bytes": 80,
+      "sha256": "e33fdc64e6cbca6e7114c98ccce0aeca95b7591feaf210864d850c18f2edecf1",
+      "note": "Go runtime struct descriptor; see serialization-types.json for exact field descriptor offsets"
+    },
+    {
+      "id": "SIGNATURE-TYPE-0",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "*codeium_common_go_proto.ChatToolCall",
+      "offset": 153523456,
+      "bytes": 80,
+      "sha256": "39f5e4957e7d2381ef41e7e2628349662b1adb69fc6fa0f50f8a43d4412f3ee1"
+    },
+    {
+      "id": "SIGNATURE-TYPE-1",
+      "sample": "M3",
+      "level": "E3",
+      "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+      "symbol": "*chat_go_proto.ChatMessagePrompt",
+      "offset": 154406608,
+      "bytes": 80,
+      "sha256": "96b58d06950233c05c16c28f33e33b2f87fe5278f6525ced22e9cc0bc0d4eda2"
+    },
+    {
+      "id": "MARSHAL-W3",
+      "sample": "W3",
+      "level": "E2",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+      "offset": 36995072,
+      "bytes": 224,
+      "sha256": "33d41062c8e592d9c16684035711462c8e824a235d2e2b75a5eb7484742dd21b",
+      "instruction_offsets": [],
+      "note": "Matching new transport serializer; detailed condition audited on M3"
+    },
+    {
+      "id": "BUILD-W3",
+      "sample": "W3",
+      "level": "E2",
+      "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+      "symbol": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildRequest",
+      "offset": 36934080,
+      "bytes": 7232,
+      "sha256": "fb047b8346eda81abc04e792c4fc8ef805a5f21ce673afd91585ace9a973a128",
+      "instruction_offsets": [],
+      "note": "New codec symbol present; detailed trace on M3"
+    },
+    {
+      "id": "MARSHAL-C3",
+      "sample": "C3",
+      "level": "E2",
+      "file": "../../installer/Antigravity-CLI-1.5.18-windows-x64.exe",
+      "symbol": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+      "offset": 30482240,
+      "bytes": 224,
+      "sha256": "fc0252bc614770620fbf1f1b1c80610271c026bf63fe54a5033801b8a6aebd73",
+      "instruction_offsets": [],
+      "note": "Matching new transport serializer; detailed condition audited on M3"
+    },
+    {
+      "id": "BUILD-C3",
+      "sample": "C3",
+      "level": "E2",
+      "file": "../../installer/Antigravity-CLI-1.5.18-windows-x64.exe",
+      "symbol": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildRequest",
+      "offset": 30421376,
+      "bytes": 7232,
+      "sha256": "b388bc8deb0173739e03b79b40ae597834ba3787937262d1aa4544d692a8cb80",
+      "instruction_offsets": [],
+      "note": "New codec symbol present; detailed trace on M3"
+    },
+    {
+      "id": "CL-C3",
+      "sample": "C3",
+      "level": "E2",
+      "file": "../../installer/Antigravity-CLI-1.5.18-windows-x64.exe",
+      "symbol": "build.ClientInfo -> first strconv.Atoi input",
+      "offset": 221058768,
+      "bytes": 16,
+      "data_offset": 86657648,
+      "value": "1030252320",
+      "instruction_offsets": [
+        2659239
+      ]
+    }
+  ]
+}

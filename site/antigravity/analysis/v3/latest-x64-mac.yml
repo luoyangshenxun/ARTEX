@@ -1,0 +1,7 @@
+version: 2.35.2
+files:
+  - url: https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/darwin-x64/Antigravity.zip
+    sha512: yqBDAH98a2IKRl+9EWDfa0js7QbKPq1R//hP1BiW09SQ1iVd1+VW5KdC34fEBTJb/1HkEqH6lgT0gDipF2bnJA==
+    size: 224099686
+path: Antigravity.zip
+sha512: yqBDAH98a2IKRl+9EWDfa0js7QbKPq1R//hP1BiW09SQ1iVd1+VW5KdC34fEBTJb/1HkEqH6lgT0gDipF2bnJA==

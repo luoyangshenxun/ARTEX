@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-27",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "url": "https://api.github.com/repos/google-antigravity/antigravity-sdk-python",
+        "status": 200,
+        "final_url": "https://api.github.com/repos/google-antigravity/antigravity-sdk-python",
+        "body_bytes": 7833,
+        "summary": {
+          "full_name": "google-antigravity/antigravity-sdk-python",
+          "default_branch": "main"
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "url": "https://pypi.org/pypi/google-antigravity/json",
+        "status": 200,
+        "final_url": "https://pypi.org/pypi/google-antigravity/json",
+        "body_bytes": 133149,
+        "summary": {
+          "name": "google-antigravity",
+          "version": "0.1.24",
+          "project_urls": {
+            "Homepage": "https://github.com/Google-Antigravity/antigravity-sdk-python"
+          }
+        }
+      }
+    }
+  ],
+  "sdk": {
+    "repository": "google-antigravity/antigravity-sdk-python",
+    "commit": "97c5c53d0741c601ea8c2401497cad3b5ee8dc98",
+    "commit_date": "2026-11-18T20:52:07Z",
+    "external_source_directory": "C:\\WINDOWS\\TEMP\\artex-antigravity-sdk-97c5c53d0741",
+    "selected_paths": [
+      "google/antigravity/connections/README.md",
+      "google/antigravity/connections/__init__.py",
+      "google/antigravity/connections/connection.py",
+      "google/antigravity/connections/connection_test.py",
+      "google/antigravity/connections/local/__init__.py",
+      "google/antigravity/connections/local/event_processor.py",
+      "google/antigravity/connections/local/event_processor_test.py",
+      "google/antigravity/connections/local/hook_router.py",
+      "google/antigravity/connections/local/hook_router_test.py",
+      "google/antigravity/connections/local/interactions_config_converter.py",
+      "google/antigravity/connections/local/interactions_config_converter_test.py",
+      "google/antigravity/connections/local/litert_connection.py",
+      "google/antigravity/connections/local/litert_connection_config.py",
+      "google/antigravity/connections/local/litert_connection_test.py",
+      "google/antigravity/connections/local/litert_server.py",
+      "google/antigravity/connections/local/local_connection.py",
+      "google/antigravity/connections/local/local_connection_config.py",
+      "google/antigravity/connections/local/local_connection_test.py",
+      "google/antigravity/connections/local/local_openai_connection.py",
+      "google/antigravity/connections/local/local_openai_connection_config.py",
+      "google/antigravity/connections/local/local_openai_connection_test.py",
+      "google/antigravity/connections/local/proto_converters.py",
+      "google/antigravity/connections/local/proto_converters_test.py",
+      "google/antigravity/connections/local/test_utils.py",
+      "google/antigravity/connections/local/test_utils_test.py",
+      "google/antigravity/connections/local/types.py",
+      "google/antigravity/connections/struct_converter.py",
+      "google/antigravity/connections/struct_converter_test.py",
+      "pyproject.toml"
+    ],
+    "sources": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "path": "README.md",
+          "url": "https://api.github.com/repos/google-antigravity/antigravity-sdk-python/contents/README.md?ref=97c5c53d0741c601ea8c2401497cad3b5ee8dc98",
+          "status": 200,
+          "bytes": 13179,
+          "sha256": "f0c78e4605c8fef3b84a6ea26f0be37df2deb436ed7a4923d804347f1578d14d"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "path": "pyproject.toml",
+          "url": "https://api.github.com/repos/google-antigravity/antigravity-sdk-python/contents/pyproject.toml?ref=97c5c53d0741c601ea8c2401497cad3b5ee8dc98",
+          "status": 200,
+          "bytes": 2141,
+          "sha256": "b81f1e8b0ce47ceb35e15c03b0e12f853a3ec7e4fb74b3cd26941ecabe6a4851"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "path": "google/antigravity/agent.py",
+          "url": "https://api.github.com/repos/google-antigravity/antigravity-sdk-python/contents/google/antigravity/agent.py?ref=97c5c53d0741c601ea8c2401497cad3b5ee8dc98",
+          "status": 200,
+          "bytes": 17376,
+          "sha256": "a8f7654a96fd9a4d698c519e78fdad135668b6c8938c8a69e9ae454c34867dde"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "path": "google/antigravity/connections/local/local_connection.py",
+          "url": "https://api.github.com/repos/google-antigravity/antigravity-sdk-python/contents/google/antigravity/connections/local/local_connection.py?ref=97c5c53d0741c601ea8c2401497cad3b5ee8dc98",
+          "status": 200,
+          "bytes": 65132,
+          "sha256": "f316ab0eeff4670ba37265f1ebf667f197f7fc60531995bd25eab24ade3c302a"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "path": "google/antigravity/connections/local/local_connection_config.py",
+          "url": "https://api.github.com/repos/google-antigravity/antigravity-sdk-python/contents/google/antigravity/connections/local/local_connection_config.py?ref=97c5c53d0741c601ea8c2401497cad3b5ee8dc98",
+          "status": 200,
+          "bytes": 14059,
+          "sha256": "5ab9b8154d9249af093564b2ff451d681c1a3677dc7c66e91d9866993a0be3aa"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "path": "google/antigravity/connections/connection.py",
+          "url": "https://api.github.com/repos/google-antigravity/antigravity-sdk-python/contents/google/antigravity/connections/connection.py?ref=97c5c53d0741c601ea8c2401497cad3b5ee8dc98",
+          "status": 200,
+          "bytes": 27646,
+          "sha256": "9f371c14e7b751d00402382256561e8f0babb803d678007411d544deaf8f6be8"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "path": "google/antigravity/connections/README.md",
+          "url": "https://api.github.com/repos/google-antigravity/antigravity-sdk-python/contents/google/antigravity/connections/README.md?ref=97c5c53d0741c601ea8c2401497cad3b5ee8dc98",
+          "status": 200,
+          "bytes": 4582,
+          "sha256": "f351e6c9829e34ba9042c0e8149879f61b748bdf7a8e35e3e1ab8905fdaa51e0"
+        }
+      }
+    ],
+    "source_downloads_execute_code": false,
+    "failed_raw_fetch": {
+      "exit_status": 0,
+      "promise_results": "21 rejected",
+      "error": "fetch failed",
+      "cause": "read ECONNRESET",
+      "correction": "Read pinned files using GitHub contents API"
+    }
+  },
+  "corrected_old_identifiers": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "url": "https://api.github.com/repos/google/antigravity-sdk-python",
+        "status": 404,
+        "body_bytes": 118,
+        "claim": "404 applies only to this identifier"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "url": "https://pypi.org/pypi/antigravity-sdk/json",
+        "status": 404,
+        "body_bytes": 24,
+        "claim": "404 applies only to this identifier"
+      }
+    }
+  ],
+  "source_interpretation": "The pinned Python SDK launches a Go localharness and connects by local WebSocket; it is not proven to wrap C3 CLI ACP or expose C3 internal OAuth/transport."
+}

@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "file": "dist/lsDefaults.js",
+      "before": {
+        "bytes": 1000,
+        "sha256": "a423ac7026b38c4e98d82217b50ead0d22ede92c62e752fdf1fd4c6d189e5af4"
+      },
+      "after": {
+        "bytes": 1035,
+        "sha256": "11bec4bac29bf86af6c5439812720a5cc9b781524fb4cee85b4b8864135deb96"
+      },
+      "equal": false
+    },
+    {
+      "file": "dist/remote/signInUrls.js",
+      "before": {
+        "bytes": 5684,
+        "sha256": "cc268b0bdef51f77e33b9452fffd2917b4389c133daea04f777dc9040e0de052"
+      },
+      "after": {
+        "bytes": 12234,
+        "sha256": "b1bf2c012f44e5570c965023f98b3e7cf421ebf26d16628c3bc137527beecf8c"
+      },
+      "equal": false
+    },
+    {
+      "file": "dist/remote/signInCallback.js",
+      "before": {
+        "bytes": 7372,
+        "sha256": "a9dfc8c72163d6354f6af675f93bef983a8f4b5da710ef21e15f1178ab28c085"
+      },
+      "after": {
+        "bytes": 11812,
+        "sha256": "d16d94dd034a64ac04a78a8ca36ab9e08110a1797d6a2140a310157fb88be055"
+      },
+      "equal": false
+    },
+    {
+      "file": "package.json",
+      "before": {
+        "bytes": 567,
+        "sha256": "300a88fe2aa47907d8765131080948bc3de765fc502ec1421a6bfe07bd889b7d"
+      },
+      "after": {
+        "bytes": 568,
+        "sha256": "d7bfcd9a758c48bdff856ffa244de7c90b8e94a94f5b37b70e45f659d183c8c4"
+      },
+      "equal": false
+    }
+  ],
+  "personal_business_wif_client_scope_block_identical": true,
+  "changes": [
+    "Optional --csrf_token when undefined",
+    "Additional consent/state validation and loopback relaying for remote plugin/MCP sign-ins"
+  ],
+  "secret_hash_inventory_equal": true
+}

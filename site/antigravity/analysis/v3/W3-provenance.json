@@ -1,0 +1,15 @@
+{
+  "id": "W3",
+  "version": "2.35.2",
+  "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/windows-x64/Antigravity-x64.exe",
+  "size": 170273968,
+  "expected_sha512": "4c4ad1d13d44db1b0bb8b811d0a568cce96045e1c7ac89790ba7b02abb38d086d181fa7caf258d1479a709033038b51ae66cbe64728cc77803aeba74ff09cffc",
+  "name": "Antigravity-App-2.35.2-windows-x64.exe",
+  "file": "../../installer/Antigravity-App-2.35.2-windows-x64.exe",
+  "build_dir_id": "4585983447007232",
+  "sha256": "1c66f68fa45e9ebc55aec5479617a9eeaa305ba8b16a1bee8327b8bad9d10258",
+  "sha512_hex": "4c4ad1d13d44db1b0bb8b811d0a568cce96045e1c7ac89790ba7b02abb38d086d181fa7caf258d1479a709033038b51ae66cbe64728cc77803aeba74ff09cffc",
+  "sha512_verified": true,
+  "observedAt": "2026-11-26T14:38:48.905Z",
+  "official_client_executed": false
+}

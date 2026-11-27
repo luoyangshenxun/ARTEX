@@ -1,64 +1,224 @@
-# Antigravity macOS 客户端指纹分析 · 第二轮
+# Antigravity 最新版变化分析 · 第三轮
 
-更新：2026-11-17。当前规格以 **M1：macOS App/Hub 2.32.1（darwin/arm64）**为主，M2：2.32.0 保留为版本配对基线。官方客户端没有执行。完整调用链、证据与条件见 [第二轮报告](../v2/antigravity-static-analysis-v2.md)；[机器 profile](../v2/antigravity-hub-profiles.json) 也包含本轮新取得的 Windows Hub。
+核验日期：2026-11-26。对照基线为项目第二轮的 Windows/macOS Hub **2.32.1**，本轮静态样本为 Windows x64、macOS arm64 Hub **2.35.2**，以及 Windows x64 `agy` **1.5.18**。官方客户端均未执行。
 
-当前静态重建的核心 UA：
+**结论：Hub 的生成链路发生了 codec/HTTP transport 拆分，但已对照的核心请求消息没有改变。兼容性上应特别关注 thinkingLevel 的枚举序列化条件、requestId 的会话 ID 归一化，以及 quota project 头的条件扩大。只更新版本和 CL 无法覆盖这些差异。**
+
+机器规格：[antigravity-hub-profiles.json](antigravity-hub-profiles.json)。完整证据：[evidence-catalog.json](evidence-catalog.json)；指令窗口：[evidence-excerpts.log](evidence-excerpts.log)。下文 `[ID]` 对应 catalog 条目，所有偏移都是十进制、零起始的文件字节偏移，不是虚拟地址。E2 为沿静态指令确认的实现，E3 为包内源码/描述符/精确字节，E4 为明确受限的跨平台推断，E5 为未解决的运行时状态；本轮无 E1 抓包。
+
+## 1. 最新版本与样本身份
+
+| 产品/样本 | 旧基线 | 本轮确认 | build 目录号 | 产品 CL |
+|---|---|---|---|---|
+| Windows Hub，W3 | 2.32.1 / 1021296516 | **2.35.2** | 4585983447007232 | **1029311855** |
+| macOS Hub，M3 | 2.32.1 / 1021296516 | **2.35.2** | 4585983447007232 | **1029311855** |
+| Windows `agy`，C3 | 1.5.9 | **1.5.18** | 6386224290725888 | **1030252320** |
+| IDE | 首轮样本 2.7.0 | 官网列出 **2.8.0**，11 月 19 日 | 本轮未取二进制 | 未分析 |
+
+Hub 官方 changelog 将 2.35.2 标为 **2026-11-25**；11 月 26 日取得的四个平台 channel 均为该版。CLI manifest 已返回 1.5.18，但下载页/changelog 仍列 1.5.16，不能把网页日期套给 1.5.18。两条发布渠道分别记录在 [update-sources.json](update-sources.json) 和 [changelog-summary.json](changelog-summary.json)。这里的“最新”指这些官方稳定分发源在本次采样时返回的版本，不涵盖内部/预览渠道。
+
+官方下载源：
 
 ```text
-antigravity/hub/2.32.1 (aidev_client; os_type=darwin; arch=arm64; cl=1021296516)
+https://antigravity.google/download
+https://antigravity.google/docs/changelog
+https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-win.yml
+https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-win.yml
+https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-mac.yml
+https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-mac.yml
 ```
 
-这是核心 UA；认证/上下文还可能添加 auth_method、purpose、host_path、proxy_client、datacollection_opt_in=false。未抓包，不把它标为固定的完整登录后 UA。
+manifest 请求使用 `x-app-version: 2.32.1`。W3、M3、C3 下载后均验证了各自 manifest 的 SHA-512，再计算 SHA-256；样本 URL、字节数和哈希见 [samples.json](samples.json)。未下载 Windows arm64 / macOS x64 安装包，四 channel 同版不等于已分析四个平台。
 
-| 样本 | app_version | build_dir_id | 产品 CL | native SHA-256 |
-|---|---|---|---|---|
-| M2 | 2.32.0 | 6141816156848128 | 1020486441 | 5084a59982e1ff3b6dc4cf2ca35680c72c23435450080c2921cd8996c8440aae |
-| M1 | 2.32.1 | 6001966350991360 | 1021296516 | f5377993d29bc1036ed9ddbfb2aec55bb37b8aaaf811df4a8c3ed5763dde2db0 |
-| W1 | 2.32.1 | 6001966350991360 | 1021296516 | 65cdb8d132fc61056625081be7d07d4d22f57eba485de7edf0d24d98e77c891f |
-
-CL-M2/CL-M1/CL-W1 为 E3。M1 CL 数据偏移 63329536、Go 字符串头 202760576；M2 对应 63328584/202760576。Windows 与 Mac 同构建 CL 相同。manifest 没有 CL；目前需校验样本并提取二进制，不能从版本号或 build 目录号计算。
-
-M1 ZIP：216300499 字节，SHA-256 `20dbf3f96f50aaaa83a2a9abcddb81ddb90ec073ea0e2776737126cf1cdb463a`；native：205328064 字节。M2 DMG：241278833 字节，SHA-256 `7ec0f204cf306506ecd77abbb7ba2a6e722471dbf908a86433dcb8efa6ed98f7`。完整官方 URL、SHA-512 与平台见 [samples.json](../v2/samples.json)。
-
-本轮对第一轮的补充与修正：
-
-| 项目 | M1 实际证据 / 结论 | 级别与定位 |
+| 样本 | 安装包 SHA-256 | 原生 language_server / CLI SHA-256 |
 |---|---|---|
-| 产品与进程 | Electron Hub 启动原生 Go language_server，subclient_type=hub | LAUNCH-M1 E3，UA-M1 E2 FILE 35569744 |
-| OS/arch | 编译目标字符串 darwin/arm64，非 metadata platform 映射结果 | OS-M1 E2 FILE 12206464 |
-| platform | schema 的 DARWIN_ARM64=2；load/onboard 构造未赋值，实际零值且省略 | SCHEMA-M1-onboarding E3 FILE 57941933；META-LOAD-M1 E2 FILE 35667664 |
-| load metadata | 默认 wire 只有 ideType: ANTIGRAVITY；无 ideVersion/ideName/platform | META-LOAD-M1 E2，写入 FILE 35668480/35668484 |
-| onboard metadata | 同样只发 ideType；pluginType 为零值省略，不是 GEMINI | META-ONBOARD-M1 E2，写入 FILE 35671896/35671900 |
-| models | project；location/entitlement 依获取结果填写；不加 metadata | MODELS-M1 E2 FILE 35593088 |
-| 命名与编码 | HTTP 为 JSON / protojson lowerCamelCase；内部 protobuf 不等于二进制 wire | POST-JSON E2 FILE 35751072；GENERATE-JSON E2 FILE 35542000 |
-| 生成 RPC | 已追到 StreamGenerateContent → CCPA 分支 streamGenerateContent?alt=sse；个人另可选 AICode | GENERATE-CALLER E2 FILE 35527728；GENERATE-SSE E2 FILE 35542240 |
-| body userAgent | provider 名称默认 antigravity，非整条 HTTP UA | GENERATE-ROUTE E2 FILE 35540896 |
-| userPromptId | 先用于 requestId，随后从 wrapper 清空；不应无条件补上 | GENERATE-ROUTE E2 FILE 35540952 |
-| enabledCreditTypes | 输入启用 AI credits 时为 GOOGLE_ONE_AI（enum 1），否则省略 | GENERATE-BUILD E2 FILE 35539176；SCHEMA-M1-credits E3 FILE 56399144 |
-| systemInstruction | 提取 1133 字节 identity 条件模板；最终 harness/实验渲染未全还原 | IDENTITY-TEMPLATE E3 FILE 56618566；IDENTITY-ASSEMBLY E2 FILE 29552000 |
-| thoughtSignature | per-message/per-call 字节保存；旧字符串 base64 解码后回注 Part | THOUGHT-SEND E2 FILE 35531680；THOUGHT-RECEIVE E2 FILE 35722736 |
-| X-Goog-Api-Client | 已追 Go CCPA common path 不设 gl-node 头；不外推到所有其它路径 | HEADERS E2 FILE 35572000；native-constants.json E3 |
-| 项目/原因头 | 账号模式、host、非空 context/project 条件决定；不是固定全集 | HEADERS-HUB E2 FILE 35448496；HEADERS-QUOTA E2 FILE 35378720 |
-| 端点 | bootstrap daily；个人 daily，业务/GCP ToS prod，覆盖配置有优先级 | ENDPOINTS E2 FILE 35449744；LAUNCH-M1 E3 |
-| 个人 OAuth | 六 scope（含 aicode）、PKCE S256、consent、offline | OAUTH-SOURCE-M1 E3；OAUTH-AUTHURL E2 FILE 39602288 |
-| 回调 | localhost 动态端口 /auth/callback，双栈监听；不是固定 8085 | OAUTH-CALLBACK E2 FILE 39593936；OAUTH-LOOPBACK E2 FILE 39591696 |
+| W3 | `1c66f68fa45e9ebc55aec5479617a9eeaa305ba8b16a1bee8327b8bad9d10258` | `fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02` |
+| M3 | `748ce2894e6a2651724606a1b917e9d695a037935f2fac666939abf7fd8c5a8d` | `8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575` |
+| C3 | `a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d` | 同左，独立原生可执行文件 |
 
-证据 ID 的完整文件/符号/偏移/哈希见 [catalog](../v2/evidence-catalog.json)。本轮五级标签在该文件显式定义；第一轮三类文字描述不冒称既有五级标准。没有运行时 E1。
+## 2. UA、版本与 CL
 
-与 Subway 生产 f314f5d7 摘录的差异：
+新版 Hub 的核心 UA：
 
-| Subway 源码实值（用户提交，未独立读取生产仓库） | macOS Hub 对照与处理 |
+```text
+antigravity/hub/2.35.2 (aidev_client; os_type=windows; arch=amd64; cl=1029311855)
+antigravity/hub/2.35.2 (aidev_client; os_type=darwin; arch=arm64; cl=1029311855)
+```
+
+格式沿用第二轮；变化是版本与 CL。认证方式、purpose、host_path 等附加 comment 仍依赖运行时上下文，上面不是声称抓获的完整 HTTP UA。[UA-W3：函数偏移 45292672；UA-M3：37727152，E2]
+
+CL 从 `build.ClientInfo` 中首个 `strconv.Atoi` 的实际输入定位，避免把相邻库的 CL 误认为产品 CL。M3 的 Go string header 位于 **194751888**，数据位于 **66482584**；W3 分别为 **203074096 / 74794656**。两平台产品 CL 相同，提供了新的同版跨平台证据。[CL-M3、CL-W3，E2]
+
+历史三元组：
+
+| app_version | build_dir_id | cl | 证据 |
+|---|---|---|---|
+| 2.32.0 | 6141816156848128 | 1020486441 | 第一轮 macOS |
+| 2.32.1 | 6001966350991360 | 1021296516 | 第二轮 Windows/macOS |
+| 2.35.2 | 4585983447007232 | 1029311855 | 本轮 Windows/macOS |
+
+**没有证据支持从版本字符串或 build 目录号算出 CL。** 自动发现版本可读 manifest；确定 CL 仍应读取对应、经过哈希固定的原生二进制。C3 的 1030252320 属于 CLI，不能代替 Hub CL。
+
+## 3. 生成链路：拆分实现，保留已确认的 CCPA 入口
+
+旧版 `codeassistclient.BuildGenerateContentRequest / computeRequestID / marshalCCPARequest` 等职责迁移至：
+
+```text
+codeassistclient.CodeAssistClient.GenerateStream
+  -> model_api/codecs/ccpa/ccpa.BuildRequest
+  -> codeassistclient.openStreamGenerateContent
+  -> codeassistclient.openCCPAContinuationStream
+  -> model_api/transports/ccpahttp.Transport.Stream
+  -> ccpahttp.MarshalRequest / newPostRequest
+```
+
+这不是只看符号名：M3 的 `GenerateStream` 在 **37704244** 直接调用 `ccpa.BuildRequest`，在 **37704400** 调用 dispatch；continuation 分支实际绑定新 HTTP transport。[GENERATE、BUILD、DISPATCH、CONTINUATION、HTTP-BRIDGE，E2；调用边见 generation-callers.json]
+
+该 CCPA 流式分支继续使用 `POST /v1internal:streamGenerateContent?alt=sse`、`application/json`、protojson 的 lowerCamelCase。新版 `Transport.Unary` 同时确认支持 `generateContent`，但不能据此断言普通聊天已经切到非流式，也不能将 descriptor 注册的 `streamGenerateChat` 当成主调用路径。[HTTP-STREAM：30919008，action 指令 30919572；HTTP-UNARY：30920576，action 指令 30920980，E2]
+
+个人 AICode/gateway、business 等分支仍存在；`USE_AICODE`/feature 状态/冷却条件保留。profile 限定为 personal CCPA 分支，没有把它扩大为每个账号、每次请求的唯一线路。[AICODE-FLOW：37713568，E2/E5]
+
+### 3.1 thinkingLevel 改变整个请求的枚举编码条件
+
+| 行为 | Hub 2.32.1 | Hub 2.35.2 |
+|---|---|---|
+| 触发 `UseEnumNumbers` 的条件 | thinkingLevel 是 5 或 6 | **thinkingLevel > 4**，有符号比较 |
+| 默认字段名 | lowerCamelCase | lowerCamelCase |
+| 影响范围 | 此次 protojson marshal 中的枚举字段 | 同左，不局限于 thinkingLevel 一个字段 |
+
+M3 `MarshalRequest` 在 **30909764 / 30909772** 检查 5、6，又在 **30909780** 比较 4，`b.le` 跳过；其余大于 4 的值在 **30909792** 启用该选项。旧实现位于 M1 **35542000**，只接受 5、6。[MARSHAL，E2；旧证据见第二轮 catalog]
+
+经 Go 运行时类型的真实指针逐层确认，字段为：
+
+```text
+GenerateContentRequest.Request                    +40
+  -> inner.GenerateContentRequest.GenerationConfig +168
+  -> GenerationConfig.ThinkingConfig               +272
+  -> ThinkingConfig.ThinkingLevel                   +24
+```
+
+类型定义偏移分别为 **153266008、154365328、154582256、152882224**，详见 [serialization-types.json](serialization-types.json)。这一步排除了同名 proto 类型的其他版本。[WIRE-TYPE-0..3，E3]
+
+因此新 thinking level 场景可能让 `enabledCreditTypes` 等枚举一起变为数字。不要把 `GOOGLE_ONE_AI` 总写成字符串或总写成数字；该字段本身仍由 `EnableAiCredits` 决定是否携带。[BUILD：开关 30862048、枚举值 1 写入 30862080、字段写入 30862120，E2]
+
+### 3.2 requestId 新增会话路径归一化
+
+新增 `ccpa.normalizeConversationID`：扫描最后一个 `/`，用 `uuid.Parse` 检查其后缀。有效 UUID 后缀取代完整输入；无分隔符或解析失败时保留原输入。[NORMALIZE-ID：30856928；扫描 30856984、解析 30857052、返回后缀 30857076，E2]
+
+例如，`workspace/<UUID>` 在后缀有效时归一为 `<UUID>`。requestId 保留斜杠分段形式：
+
+```text
+<REQUEST_TYPE>/<NORMALIZED_CONVERSATION_ID>/<TIMESTAMP_MS>/<USER_PROMPT_ID>/<REASON_ENUM>
+<REQUEST_TYPE>/<TIMESTAMP_MS>/<USER_PROMPT_ID>/<REASON_ENUM>
+<REQUEST_TYPE>/<UUID_V4>  （无 user prompt ID）
+```
+
+新 `ComputeRequestID` 起点 **30856304**，**30856364** 调用归一化。它不支持将 Subway 的 `agent-<uuid>` 直接视为同样的构造。[REQUEST-ID，E2]
+
+外层 `userPromptId` 在参与 requestId 计算后，仍被 dispatch 清空；新 transport clone/stamp 也排除该字段。不要因为 schema 中存在它而始终发送。`requestType` 来自上层调用方，本轮不声称它只有 `agent`/`web_search` 两值。[DISPATCH：37708520 / 37708548；STAMP：30909904，E2]
+
+## 4. schema 与 metadata：请求稳定，响应新增字段
+
+M3 和 W3 的五个 raw descriptor 逐个 SHA-256 相同。与 M1 对照，以下八个消息的归一化定义没有变化：`Credits`、`GenerateContentRequest`、`FetchAvailableModelsRequest`、`OnboardUserRequest`、`LoadCodeAssistRequest`、`ClientMetadata`、`GenerateChatRequest`、`InternalAtomicAgenticChatRequest`。这是所选消息的比较，不代表内嵌的所有 proto 都没变。[SCHEMA-M3-*、SCHEMA-W3-*，E3；完整差异见 schema-diff.json]
+
+已定位的响应新增项：
+
+| 位置 | 新增定义 | 对解析方的影响 |
+|---|---|---|
+| `FetchAvailableModelsResponse` | `groupedModels`、`ModelVariantList`、`SupportedThinkingLevel` | 可表达模型分组、显示名、thinking 选项/默认后缀 |
+| `GenerateContentResponse.Metadata.SafetySignals` | `introspectionScores` 及分类器/分数子消息 | 接收方应容忍并按需保留新响应字段 |
+| `cloudcode.proto` | raw descriptor 哈希改变，但规范化消息/枚举/service 定义相同 | 本轮不将元数据字节差异判成 wire 结构变化 |
+
+load/onboard 的实际构造仍然是：
+
+```json
+{"metadata":{"ideType":"ANTIGRAVITY"}}
+```
+
+可另有 project/tier 等调用参数，但该 metadata 构造中未设置 `ideVersion`、`ideName`、`platform`；`pluginType` 为零值，默认序列化时省略。M3 load 的 enum 9 / plugin 零值写入位于 **37847120 / 37847124**，onboard 位于 **37851048 / 37851052**。W3 相应构造也单独核对。[LOAD-M3、ONBOARD-M3、LOAD-W3、ONBOARD-W3，E2]
+
+`WINDOWS_AMD64=5` 和 macOS 对应平台仍是 schema 枚举定义，不能将它们误当成这些 metadata 已发送的值。`fetchAvailableModels` 转到新 transport，所选请求定义仍支持 project/requestId/entitlement/location；schema 支持不等于每个字段都会填写。
+
+## 5. 请求头与端点：quota context 的适用范围扩大
+
+新版 `CodeAssistClient.setHeaders` 保留旧 `/v1alpha/remote:` 路径分支，并新增 `isAICodeRequestURL` 条件，可进入 `maybeOverrideQuotaProject`。旧版仅有前一个路径分支。[HEADERS：37729408；新 predicate 调用 **37730200**、quota override **37730240**，E2；旧函数 M1 35572000]
+
+这只证明特定请求上下文的 quota project 覆盖扩大，**不等于每个 CCPA 请求都应加 `X-Goog-User-Project`**。另有 auth provider 自身的账号/host/project gate。`isAICodeRequestURL` 还检查非 AICode Google host，并读取 `AICODE_ENDPOINT_URL` / `JETSKI_SERVICE_ENDPOINT_URL` 等配置，不能仅以字符串含有 aicode 决定。[HEADERS-PROVIDER：37623200；AICODE-URL：37730288，E2]
+
+其它已对照部分：
+
+| 项目 | 本轮结果 |
 |---|---|
-| UA antigravity/hub/&lt;ver&gt; windows/amd64，配置空→env→2.23.0；无 CL | 如果选择 Mac 身份，应采用本报告 darwin/arm64 核心与配对 CL，并处理动态评论；若保留 Windows，采用 W1 profile |
-| 隐私接口 gl-node/22.21.1、固定 daily Host | 不移植到 Go common path；隐私 action 的独立例外本轮尚未证明 |
-| load: ideType、ideVersion、ideName | 保留 camelCase/ideType；该官方构造分支省略后两项 |
-| onboard: platform=PLATFORM_UNSPECIFIED、pluginType=GEMINI；无 version/name | 省略 platform 和默认 pluginType；保持无 version/name |
-| models 只有 project | 基础路径保持，按 entitlement 条件补业务字段 |
-| requestId=agent-uuid；userAgent=antigravity；无 userPromptId/credits | userAgent 保持，requestId 改为分支式斜杠格式；userPromptId 保持省略，credits 按输入开关 |
-| 固定 Manager identity + 剥离 Claude 身份句 | 官方有实验/自治状态模板；缺少 Subway 完整原文，不判逐字一致，不主张固定文本适用于所有模型 |
-| prod-first、daily fallback、5min TTL | 改账号模式/配置选路，不全局反转优先级 |
-| 五 scope（无 aicode）、S256、localhost:8085/callback | 个人官方为六 scope 和动态 /auth/callback；新增 scope 要交互授权，refresh 不能自行扩展 |
+| `X-Goog-Api-Client: gl-node/22.21.1` | 新 native 中无该常量，沿用的 Go CCPA 公共构造不设置它；仍不应作为 Hub 固定头 |
+| `X-Goog-Request-Reason` | 条件性上下文，未发现应始终发送的依据 |
+| Content-Type / Authorization | JSON 请求头；OAuth2 transport 的 Bearer 授权 |
+| Endpoint | bootstrap daily；个人/business/GCP ToS 与自定义配置分别选路 |
+| prod 优先 / 5 分钟 fallback | 仍未发现可据以复刻的官方统一策略 |
+| 完整头序、自动 transport 头 | 静态分析不能给出最终线上全集，仍为 E5 |
 
-更完整的源码位置与逐项结论见 [Subway diff](../subway-fingerprint-diff.md)。指纹差异未被证明导致 TOS 403，本轮不处理封禁恢复或账号轮换。
+端点判断函数 `AntigravityHubAuthProvider.UpdateEndpointURL` 位于 **37624448**，保留 `CLOUD_CODE_URL`/dev/custom guards；prod/daily 的关键分支见 **37624788 / 37624828**。[ENDPOINT，E2]
 
-第一轮报告原始字节保存在 transaction/BASELINE_FILE.md，SHA-256 `8e30933cc10c763aae28fa07eec7e1749248d819dd2d669f8c1b43a3001bd182`；用于本轮补丁/回滚校验，不作为当前规格。验证记录见 [VERIFICATION.txt](VERIFICATION.txt)。
+“无 gl-node 字符串”本身只是一项阴性证据，结论同时限定在已追踪的公共构造路径，未声称所有动态 header override 都已排除。
+
+## 6. OAuth 与 prompt/signature
+
+包内 `dist/remote/signInUrls.js` 从 5684 字节增至 12234 字节，但 **`LS_GOOGLE_SCOPES` 与 `SIGN_IN_CLIENTS` 配置块逐字节相同**。个人 client_id 仍为 `1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com`，六 scope 包含 `aicode`；PKCE S256、offline、consent、动态 loopback `/auth/callback` 保留。[OAUTH-SOURCE-M3/W3、OAUTH-CONFIG：41958992、OAUTH-URL：41917120，E2/E3；source-diff.json]
+
+新增的是远程插件/MCP 登录中转辅助与校验：state/consent 处理、loopback 地址分类、参数冲突与本地网络相关检查。不能将文件体积增加解释成个人 OAuth client 或 scope 已轮换。`lsDefaults.js` 另把未提供 CSRF token 时的 `--csrf_token` 参数改为条件传入，Hub subclient/version 启动参数保留。[LAUNCH-M3/W3，E3]
+
+三条嵌入 client_secret 候选的 SHA-256 inventory 与第二轮相同；不发布明文，也不据此建立每个 client_id 与 secret 的映射。没有 token 的有效性、撤销状态或重新授权实测结论。
+
+第二轮的 **1133 字节** identity 模板在 W3/M3/C3 均原样存在。M3 偏移 **59500955**，SHA-256：
+
+```text
+bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b
+```
+
+这证明该模板未被替换，不证明所有模型/实验/调用都会用同一最终 systemInstruction。[IDENTITY，E3/E5]
+
+thought signature 的工具调用关联路径迁入新 codec，`processToolCalls` / `ConvertResponse` 仍处理签名；运行时类型保留 `ChatToolCall.Id/ThoughtSignature/ThinkingSignature` 和 `ChatMessagePrompt.Signature/ThinkingSignature`。前者类型偏移 **153523456**，后者 **154406608**；字段分别见 serialization-types.json。[THOUGHT-SEND：30866880、THOUGHT-RECEIVE：30878224、SIGNATURE-TYPE-*，E2/E3]
+
+没有执行工具往返，故不声称新版本所有模型的签名回传行为已运行验证。
+
+## 7. 对 Subway 对照的实际影响
+
+仍以需求中 f314f5d7 的源码摘录为基线；本轮没有重新查询线上配置、账号或 Subway 源码。
+
+| Subway 摘录中的实现 | 本轮静态结论 |
+|---|---|
+| `antigravity/hub/2.23.0 windows/amd64`，无 CL | 与新版核心格式/值不符；新版版本与 CL 必须成对固定 |
+| `agent-<uuid>` requestId | 与已确认的斜杠分段格式不同；新增会话 UUID 后缀归一化 |
+| 将 JSON enum 当成固定字符串 | 新版在 thinkingLevel >4 时对整个请求启用数字枚举 |
+| onboard 带 `PLATFORM_UNSPECIFIED`、`pluginType:GEMINI` | 常规 Hub 构造只设置 `ideType`；零值省略 |
+| load 带 ideVersion/ideName | 本轮构造仍未设置这两项 |
+| 固定 Node API client 头、daily Host | 没有 Hub Go 公共路径依据；Host 由所选 URL 决定 |
+| prod 优先 | 官方按账号/配置分支选择，不能无条件一刀切 |
+| 五 scope，缺 `aicode` | 个人 Hub 配置仍是六 scope；本轮未授权/刷新真实账号 |
+| 所有生成都强塞 identity | 模板未变，但最终注入仍受上层条件控制 |
+
+新 profile 同时提供 Windows/macOS 规格，并明确 `ready_as_unconditional_constants:false`。其中 null、`<PORT>` 等项是条件/运行时槽位，不能原样发送。Windows 的 UA、CL、metadata 和五份 descriptor 独立核对；详细生成指令分析在 M3，跨平台推广部分按 E4 标明。
+
+agy 1.5.18 中存在相同新 codec/transport 符号，但其 CL、产品身份独立。本轮没有把 Hub profile 复制成 CLI profile，也没有证据支持直接把 geminicli 的 UA 改成 agy 就能完成协议迁移。
+
+## 8. 产品层面的更新
+
+以下为官方 changelog 的摘要，区别于前文二进制证据：
+
+| 日期 | Hub 版本 | 可见变化 |
+|---|---|---|
+| 2026-11-16 | 2.32.2 | 侧问支持多轮与只读工具，修复诊断日志截断 |
+| 2026-11-17 | 2.33.0 | SSH 远程 Linux、GitHub PR 集成及企业协作扩展 |
+| 2026-11-20 | 2.34.0 | Gemini 4 Neon、MCP Apps，企业/ADC 编排支持 |
+| 2026-11-23 | 2.35.0 | 默认无限本地会话历史、会话管理 API、HTML 产物搜索 |
+| 2026-11-24 | 2.35.1 | 重启恢复活跃会话、插件面板、诊断上传调整 |
+| 2026-11-25 | 2.35.2 | 运行中的对话可以切换模型 |
+
+日期来自本次取得的官方条目；旧轮的 manifest 返回值是当时的独立观测，不能用今天的 changelog 覆盖。来源页哈希、条目字节偏移与摘要在 changelog-summary.json / update-sources.json。
+
+## 9. 验证边界与交付
+
+本轮执行的是安装包哈希验证、静态解包、Go 类型/指令/descriptor 分析和报告事务验证；没有执行官方客户端、没有登录自有/他人账号、没有发起模型生成请求。不能从这些结果推断 TOS 403 的服务端原因或宣称改常量能恢复账号。
+
+原第二轮实际 macOS 报告保持原字节，新增本文件保存第三轮结果。沿用 macOS transaction 的四个角色：修改副本为本文件的精确副本，patch 可从第一轮完整基线重建它，ROLLBACK.sh 恢复同目录的 pristine baseline。BASELINE/MODIFIED/ROLLBACK probe 仅解析报告中的版本/CL，分别应读到 **2.32.0/1020486441 → 2.35.2/1029311855 → 2.32.0/1020486441**；实际 stdout、exit status 与哈希见 [verification-results.json](verification-results.json)。这些结果不是客户端网络行为测试。
+
+安装包、解出的二进制、ASAR 全文和批量反汇编均保持 Git 忽略；可发布的报告、JSON、脚本与精选指令单独检查 UTF-8、secret 明文与本地链接。

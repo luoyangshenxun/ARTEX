@@ -1,0 +1,86 @@
+{
+  "observed_date": "2026-11-26",
+  "source_file": "../tools/v3-downloads/docs-changelog.html",
+  "releases": [
+    {
+      "product": "hub",
+      "version": "2.35.2",
+      "date": "November 25, 2026",
+      "offset": 151153,
+      "bytes": 1811,
+      "summary_zh": "运行中的对话允许切换模型；修复此前锁定选择器的问题。",
+      "level": "E3",
+      "source_url": "https://antigravity.google/docs/changelog#rel-hub-2.35.2"
+    },
+    {
+      "product": "hub",
+      "version": "2.35.1",
+      "date": "November 24, 2026",
+      "offset": 152964,
+      "bytes": 2783,
+      "summary_zh": "重启后恢复活跃会话，自动打开插件面板，压缩诊断上传并限制批次。",
+      "level": "E3",
+      "source_url": "https://antigravity.google/docs/changelog#rel-hub-2.35.1"
+    },
+    {
+      "product": "hub",
+      "version": "2.35.0",
+      "date": "November 23, 2026",
+      "offset": 155747,
+      "bytes": 9806,
+      "summary_zh": "默认保留无限本地会话历史，新增会话管理 API 和 HTML 产物搜索，调整权限与界面。",
+      "level": "E3",
+      "source_url": "https://antigravity.google/docs/changelog#rel-hub-2.35.0"
+    },
+    {
+      "product": "hub",
+      "version": "2.34.0",
+      "date": "November 20, 2026",
+      "offset": 165553,
+      "bytes": 8525,
+      "summary_zh": "新增 Gemini 4 Neon、MCP Apps，并扩展企业和 ADC 的编排模型支持。",
+      "level": "E3",
+      "source_url": "https://antigravity.google/docs/changelog#rel-hub-2.34.0"
+    },
+    {
+      "product": "hub",
+      "version": "2.33.0",
+      "date": "November 17, 2026",
+      "offset": 176221,
+      "bytes": 11073,
+      "summary_zh": "新增 SSH 远程 Linux 环境与 GitHub PR 集成，并扩展企业协作入口。",
+      "level": "E3",
+      "source_url": "https://antigravity.google/docs/changelog#rel-hub-2.33.0"
+    },
+    {
+      "product": "hub",
+      "version": "2.32.2",
+      "date": "November 16, 2026",
+      "offset": 187294,
+      "bytes": 2535,
+      "summary_zh": "侧问支持多轮与只读工具，修复诊断日志截断。",
+      "level": "E3",
+      "source_url": "https://antigravity.google/docs/changelog#rel-hub-2.32.2"
+    },
+    {
+      "product": "cli",
+      "version": "1.5.16",
+      "date": "November 24, 2026",
+      "offset": 432990,
+      "bytes": 8208,
+      "summary_zh": "新增恢复会话参数、实时步骤清单和用户级 skills 发现；官网尚无 1.5.18 条目。",
+      "level": "E3",
+      "source_url": "https://antigravity.google/docs/changelog#rel-cli-1.5.16"
+    },
+    {
+      "product": "ide",
+      "version": "2.8.0",
+      "date": "November 19, 2026",
+      "offset": 1430052,
+      "bytes": 4158,
+      "summary_zh": "IDE 独立更新，与 Hub 单独计版；本轮未取得新版 IDE 二进制。",
+      "level": "E3",
+      "source_url": "https://antigravity.google/docs/changelog#rel-ide-2.8.0"
+    }
+  ]
+}

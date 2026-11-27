@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-26",
+  "sample": "C3 agy 1.5.18 windows-amd64",
+  "native_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+  "official_client_executed": false,
+  "authenticated_end_to_end_tested": false,
+  "documentation": [
+    "https://antigravity.google/docs/cli/acp",
+    "https://antigravity.google/docs/cli/headless"
+  ],
+  "findings": {
+    "machine_interfaces_present": true,
+    "preferred_driver": "ACP over stdin/stdout JSON-RPC",
+    "alternative": "Headless JSON/stream-json subprocess",
+    "binary_hook_required": false,
+    "compatibility": "Agent gateway adapter; not proven as a lossless general completion API"
+  },
+  "functions": [
+    {
+      "name": "google3/third_party/jetski/cli/acp/jsonrpc/jsonrpc.NewStream",
+      "address": 5416582432,
+      "offset": 47870752,
+      "size": 544,
+      "sha256": "b4f74ba7204e3c8eb5f5c0476d53df145094c4ca82e87d451122e9e7247e5a4c",
+      "level": "E3-symbol-and-bytes"
+    },
+    {
+      "name": "google3/third_party/jetski/cli/acp/jsonrpc/jsonrpc.(*Conn).Run",
+      "address": 5416585696,
+      "offset": 47874016,
+      "size": 1504,
+      "sha256": "e26c83ccb173b409461272bb31690c293153708fffd70330f6ec45c5c4846dcd",
+      "level": "E3-symbol-and-bytes"
+    },
+    {
+      "name": "google3/third_party/jetski/cli/acp/server/server.Serve",
+      "address": 5433759712,
+      "offset": 65048032,
+      "size": 2080,
+      "sha256": "3c7438375137fbf63076392d977da065f9f5377eb62a02e41b38ab76a6ba6d5f",
+      "level": "E3-symbol-and-bytes"
+    },
+    {
+      "name": "google3/third_party/jetski/cli/acp/server/server.(*Server).handleSessionNew",
+      "address": 5433768672,
+      "offset": 65056992,
+      "size": 1952,
+      "sha256": "5e917c145a8300e7b72bebc356eef866e802868c1cbdd83e77551b2fa9085ffc",
+      "level": "E3-symbol-and-bytes"
+    },
+    {
+      "name": "google3/third_party/jetski/cli/acp/server/server.(*Server).handleSessionPrompt",
+      "address": 5433733504,
+      "offset": 65021824,
+      "size": 2816,
+      "sha256": "14affa618da40a127fe4e66dfe1f2db3cfb7eb37b365c183cad68e60dfd3e760",
+      "level": "E3-symbol-and-bytes"
+    },
+    {
+      "name": "google3/third_party/jetski/cli/printmode/printmode.DecodeStreamInput",
+      "address": 5437176960,
+      "offset": 68465280,
+      "size": 256,
+      "sha256": "430365c26253efb5e19efcd008a8b078cd28e7d1eccc9eb9fb01c2f444c1d131",
+      "level": "E3-symbol-and-bytes"
+    },
+    {
+      "name": "google3/third_party/jetski/cli/printmode/printmode.runStreamInput",
+      "address": 5437177216,
+      "offset": 68465536,
+      "size": 1728,
+      "sha256": "9774d9871e16d339057d12626102749dac0cfcbc5dbcdcfce23b45fc02d26c5e",
+      "level": "E3-symbol-and-bytes"
+    }
+  ],
+  "report_probes": [
+    {
+      "label": "BASELINE",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "MODIFIED",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "ROLLBACK",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\tools\\v3-transaction\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ],
+  "roles_reopened": {
+    "MODIFIED_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 18045,
+      "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+    },
+    "DIFF_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 30031,
+      "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+    },
+    "VERIFICATION": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 66082,
+      "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+    },
+    "ROLLBACK": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+    }
+  },
+  "corrected_errors": [
+    {
+      "source": "Inline Node function listing",
+      "exit_status": 1,
+      "error": "Unexpected closing brace",
+      "correction": "Removed redundant brace and repeated static symbol enumeration successfully"
+    }
+  ]
+}

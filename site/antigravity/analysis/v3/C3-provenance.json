@@ -1,0 +1,15 @@
+{
+  "id": "C3",
+  "version": "1.5.18",
+  "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.18-6386224290725888/windows-x64/cli_windows_x64.exe",
+  "expected_sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+  "name": "Antigravity-CLI-1.5.18-windows-x64.exe",
+  "size": 245461240,
+  "file": "../../installer/Antigravity-CLI-1.5.18-windows-x64.exe",
+  "build_dir_id": "6386224290725888",
+  "sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+  "sha512_hex": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6",
+  "sha512_verified": true,
+  "observedAt": "2026-11-26T14:38:48.905Z",
+  "official_client_executed": false
+}

@@ -1,0 +1,354 @@
+{
+  "date": "2026-11-27",
+  "subway": {
+    "root": "H:/orca/waysub/subway",
+    "commit": "4dce3453f9bdb169eb5d05163ad048698050568b",
+    "branch_note": "waysub fork; production f314f5d7 not available",
+    "files": [
+      {
+        "file": "backend/internal/pkg/antigravity/gemini_types.go",
+        "bytes": 8216,
+        "sha256": "9cbf27347b517e8b1b205fde4cdb4828c06610a77ba5cbf2139308882dc897c7",
+        "git_blob": "599119618e44aae42c97142d0a168d6531f7b792"
+      },
+      {
+        "file": "backend/internal/pkg/antigravity/request_transformer.go",
+        "bytes": 30637,
+        "sha256": "fff27239552815d16bda056da491105c94e9957e2e680e63a9f4394c99df4907",
+        "git_blob": "2006c0061210e22c91e48de86b1ed7936ca34b3e"
+      },
+      {
+        "file": "backend/internal/pkg/antigravity/stream_transformer.go",
+        "bytes": 15061,
+        "sha256": "4f9bf1eea184bb9f1eb7da88bc06ae91dcf66958d9f27d93b53236de6c22f657",
+        "git_blob": "6b52ba882f93e56f26bd3939b3312047e33b1f2a"
+      },
+      {
+        "file": "backend/internal/pkg/antigravity/response_transformer.go",
+        "bytes": 10959,
+        "sha256": "6d5bb020995b8e72bcc3bcd1dcce65bed5eca63fe928c798f0d123a61c4987b2",
+        "git_blob": "712234043442cf2bddecd6c9d27a9e0049aa5050"
+      },
+      {
+        "file": "backend/internal/service/antigravity_gateway_retry.go",
+        "bytes": 54806,
+        "sha256": "e9a229c1344a7797d6b8d196eec38c2b9d3381a9b40ab95380a55ccec4a09746",
+        "git_blob": "e35a1339b511bec495926bb4c75c72b3f8e52d60"
+      },
+      {
+        "file": "backend/internal/service/antigravity_gateway_service.go",
+        "bytes": 26147,
+        "sha256": "b9c0c79e93ec811f258cbe7e6ded47a485b17d1ccbc477fc383710618b13373e",
+        "git_blob": "225960ffcb3e30cddbfed92ccd1ebe416126a9e8"
+      },
+      {
+        "file": "backend/internal/service/antigravity_gateway_streaming.go",
+        "bytes": 40116,
+        "sha256": "5ccb0bb37c77f084c9c81f181955244583d15f09e62acf980753d88750c7e62a",
+        "git_blob": "e02541ed0d1557ea71b83cdb8a80afea039d0e51"
+      },
+      {
+        "file": "backend/internal/service/antigravity_gateway_claude.go",
+        "bytes": 28517,
+        "sha256": "a58bd6ab2a5a29550e0983c91e9b6ac4c6313adbf4a89fab5ee32a6f8b842a11",
+        "git_blob": "94359303ae9b916dc8f343d157ea6d151f52eace"
+      }
+    ]
+  },
+  "official": {
+    "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+    "contracts": {
+      "codec": {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-contract.json",
+        "bytes": 34569,
+        "sha256": "c15f9da0d786886ab6f78bc492e636eee5be6391e77d1bd511fe91e753f6af94"
+      },
+      "retry": {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.json",
+        "bytes": 25557,
+        "sha256": "ead952d799aa1a2f5cbea89dc53dac3e635d93a0e9e8752a541373438bddcbfb"
+      }
+    }
+  },
+  "anchors": [
+    {
+      "id": "request_id_json",
+      "file": "backend/internal/pkg/antigravity/gemini_types.go",
+      "line": 8,
+      "text": "json:\"requestId\""
+    },
+    {
+      "id": "thought_signature_string",
+      "file": "backend/internal/pkg/antigravity/gemini_types.go",
+      "line": 36,
+      "text": "ThoughtSignature string"
+    },
+    {
+      "id": "include_thoughts_not_omitempty",
+      "file": "backend/internal/pkg/antigravity/gemini_types.go",
+      "line": 81,
+      "text": "json:\"includeThoughts\"`"
+    },
+    {
+      "id": "thinking_budget_only",
+      "file": "backend/internal/pkg/antigravity/gemini_types.go",
+      "line": 82,
+      "text": "json:\"thinkingBudget,omitempty\""
+    },
+    {
+      "id": "request_id_agent_uuid",
+      "file": "backend/internal/pkg/antigravity/request_transformer.go",
+      "line": 184,
+      "text": "\"agent-\" + uuid.New().String()"
+    },
+    {
+      "id": "user_agent_fixed",
+      "file": "backend/internal/pkg/antigravity/request_transformer.go",
+      "line": 185,
+      "text": "UserAgent:   \"antigravity\""
+    },
+    {
+      "id": "dummy_thought_signature",
+      "file": "backend/internal/pkg/antigravity/request_transformer.go",
+      "line": 483,
+      "text": "\"skip_thought_signature_validator\""
+    },
+    {
+      "id": "stream_usage_replace_input",
+      "file": "backend/internal/pkg/antigravity/stream_transformer.go",
+      "line": 116,
+      "text": "p.inputTokens = max(geminiResp.UsageMetadata.PromptTokenCount-cached, 0)"
+    },
+    {
+      "id": "stream_usage_replace_output",
+      "file": "backend/internal/pkg/antigravity/stream_transformer.go",
+      "line": 117,
+      "text": "p.outputTokens = geminiResp.UsageMetadata.CandidatesTokenCount + geminiResp.UsageMetadata.ThoughtsTokenCount"
+    },
+    {
+      "id": "nonstream_usage_input",
+      "file": "backend/internal/pkg/antigravity/response_transformer.go",
+      "line": 292,
+      "text": "usage.InputTokens = max(geminiResp.UsageMetadata.PromptTokenCount-cached, 0)"
+    },
+    {
+      "id": "stream_tool_id_fallback",
+      "file": "backend/internal/pkg/antigravity/stream_transformer.go",
+      "line": 379,
+      "text": "toolID = fmt.Sprintf(\"%s-%s\", fc.Name, generateRandomID())"
+    },
+    {
+      "id": "nonstream_tool_id_fallback",
+      "file": "backend/internal/pkg/antigravity/response_transformer.go",
+      "line": 134,
+      "text": "toolID = fmt.Sprintf(\"%s-%s\", part.FunctionCall.Name, generateRandomID())"
+    },
+    {
+      "id": "max_tokens_stop_reason",
+      "file": "backend/internal/pkg/antigravity/stream_transformer.go",
+      "line": 529,
+      "text": "finishReason == \"MAX_TOKENS\""
+    },
+    {
+      "id": "retry_status_codes",
+      "file": "backend/internal/service/antigravity_gateway_retry.go",
+      "line": 725,
+      "text": "case 429, 500, 502, 503, 504, 529:"
+    },
+    {
+      "id": "retry_backoff",
+      "file": "backend/internal/service/antigravity_gateway_retry.go",
+      "line": 834,
+      "text": "delay := antigravityRetryBaseDelay * time.Duration(1<<uint(attempt-1))"
+    },
+    {
+      "id": "retry_jitter",
+      "file": "backend/internal/service/antigravity_gateway_retry.go",
+      "line": 841,
+      "text": "0.2 * (r.Float64()*2 - 1)"
+    },
+    {
+      "id": "retry_max",
+      "file": "backend/internal/service/antigravity_gateway_service.go",
+      "line": 24,
+      "text": "antigravityMaxRetries       = 3"
+    },
+    {
+      "id": "retry_max_delay",
+      "file": "backend/internal/service/antigravity_gateway_service.go",
+      "line": 26,
+      "text": "antigravityRetryMaxDelay    = 16 * time.Second"
+    },
+    {
+      "id": "rate_limit_threshold",
+      "file": "backend/internal/service/antigravity_gateway_service.go",
+      "line": 32,
+      "text": "antigravityRateLimitThreshold       = 7 * time.Second"
+    },
+    {
+      "id": "gemini_stream_usage_replace",
+      "file": "backend/internal/service/antigravity_gateway_streaming.go",
+      "line": 268,
+      "text": "usage = u"
+    },
+    {
+      "id": "gemini_nonstream_usage_replace",
+      "file": "backend/internal/service/antigravity_gateway_streaming.go",
+      "line": 452,
+      "text": "usage = u"
+    },
+    {
+      "id": "mid_stream_error_terminates",
+      "file": "backend/internal/service/antigravity_gateway_streaming.go",
+      "line": 244,
+      "text": "sendErrorEvent(\"stream_read_error\")"
+    },
+    {
+      "id": "thinking_level_model_mapping",
+      "file": "backend/internal/service/antigravity_gateway_claude.go",
+      "line": 56,
+      "text": "geminiThinkingLevelFromClaudeThinking(claudeReq.Thinking)"
+    }
+  ],
+  "findings": [
+    {
+      "item": "usage_snapshot_semantics",
+      "verdict": "match",
+      "anchors": [
+        "stream_usage_replace_input",
+        "gemini_stream_usage_replace",
+        "gemini_nonstream_usage_replace"
+      ]
+    },
+    {
+      "item": "input_cache_accounting",
+      "verdict": "match_single_leg",
+      "anchors": [
+        "stream_usage_replace_input",
+        "nonstream_usage_input"
+      ]
+    },
+    {
+      "item": "output_accounting",
+      "verdict": "match_single_leg",
+      "anchors": [
+        "stream_usage_replace_output"
+      ]
+    },
+    {
+      "item": "continuation",
+      "verdict": "missing",
+      "anchors": [],
+      "evidence": "no continuation in antigravity package or antigravity service files"
+    },
+    {
+      "item": "max_tokens",
+      "verdict": "different",
+      "anchors": [
+        "max_tokens_stop_reason"
+      ]
+    },
+    {
+      "item": "mid_stream_error",
+      "verdict": "missing_resume_safe_terminate",
+      "anchors": [
+        "mid_stream_error_terminates"
+      ]
+    },
+    {
+      "item": "pre_stream_retry_statuses",
+      "verdict": "different",
+      "anchors": [
+        "retry_status_codes"
+      ],
+      "official": [
+        408,
+        429,
+        500,
+        502,
+        503,
+        504
+      ]
+    },
+    {
+      "item": "backoff",
+      "verdict": "different_layer",
+      "anchors": [
+        "retry_backoff",
+        "retry_jitter",
+        "retry_max",
+        "retry_max_delay"
+      ]
+    },
+    {
+      "item": "retry_info",
+      "verdict": "different_policy",
+      "anchors": [
+        "rate_limit_threshold"
+      ]
+    },
+    {
+      "item": "request_id",
+      "verdict": "different",
+      "anchors": [
+        "request_id_agent_uuid"
+      ]
+    },
+    {
+      "item": "user_agent",
+      "verdict": "unverified",
+      "anchors": [
+        "user_agent_fixed"
+      ]
+    },
+    {
+      "item": "json_naming",
+      "verdict": "match",
+      "anchors": [
+        "request_id_json",
+        "thought_signature_string"
+      ]
+    },
+    {
+      "item": "enum_encoding",
+      "verdict": "not_triggered_on_claude_path",
+      "anchors": [
+        "thinking_budget_only",
+        "thinking_level_model_mapping"
+      ]
+    },
+    {
+      "item": "default_fields",
+      "verdict": "minor_difference",
+      "anchors": [
+        "include_thoughts_not_omitempty"
+      ]
+    },
+    {
+      "item": "thought_signature",
+      "verdict": "wire_compatible_with_placeholder",
+      "anchors": [
+        "thought_signature_string",
+        "dummy_thought_signature"
+      ]
+    },
+    {
+      "item": "tool_id_fallback",
+      "verdict": "different",
+      "anchors": [
+        "stream_tool_id_fallback",
+        "nonstream_tool_id_fallback"
+      ]
+    }
+  ],
+  "subway_source_modified": false,
+  "subway_built_or_run": false,
+  "official_client_executed": false,
+  "open_items": [
+    "response-side continuation token wire field",
+    "official first-leg request retry loop",
+    "C3 userAgent value",
+    "Gemini native passthrough enum encoding",
+    "production f314f5d7 versus waysub 4dce345"
+  ]
+}

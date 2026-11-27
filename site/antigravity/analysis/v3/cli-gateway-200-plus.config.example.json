@@ -1,0 +1,147 @@
+{
+  "schema_version": "proposal.v1",
+  "status": "design_only_not_existing_subway_config",
+  "reviewed_at": "2026-11-27",
+  "enabled": false,
+  "targets": {
+    "online_connections": 200,
+    "simultaneous_generation_goal": 200,
+    "runtime_capacity_verified": false
+  },
+  "gateway": {
+    "replicas": 2,
+    "node_vcpu": 4,
+    "node_memory_gib": 8,
+    "max_request_body_bytes": 1048576,
+    "sse_heartbeat_seconds": 15,
+    "proxy_read_timeout_seconds": 75,
+    "proxy_buffering": false,
+    "proxy_automatic_request_retry": false,
+    "async_disconnect_policy": "continue",
+    "compat_disconnect_policy": "cancel_after_grace",
+    "disconnect_grace_seconds": 2
+  },
+  "scheduler": {
+    "embedded_in_gateway": true,
+    "authoritative_state": "postgresql",
+    "dispatch_notifications": "redis_streams",
+    "user_fairness": "weighted_round_robin",
+    "default_user_weight": 1,
+    "global_execution_slots": 32,
+    "global_queue_limit": 256,
+    "per_user_execution_limit": 1,
+    "per_user_queue_limit": 4,
+    "queue_timeout_seconds": 30,
+    "task_timeout_seconds": 300,
+    "lease_seconds": 60,
+    "lease_heartbeat_seconds": 10,
+    "supervisor_fail_closed_after_seconds": 20,
+    "idempotency_retention_hours": 24,
+    "retry_after_prompt_dispatch": false,
+    "unknown_outcome_requires_explicit_resolution": true,
+    "unknown_outcome_quarantines_execution_capacity": true
+  },
+  "accounts": {
+    "default_execution_limit": 1,
+    "authorization_and_quota_verified": false,
+    "credential_reference": "SECRET_REF",
+    "isolate_os_credential_store": true,
+    "switch_identity_in_running_worker": false,
+    "automatic_cross_account_conversation_failover": false,
+    "quota_policy": "verified_provider_entitlement",
+    "hard_budget_enforcement_verified": false
+  },
+  "workers": {
+    "pilot_nodes": 2,
+    "node_vcpu": 16,
+    "node_memory_gib": 64,
+    "execution_slots_per_node": 16,
+    "max_resident_workers_per_node": 20,
+    "max_idle_workers_global": 8,
+    "max_resident_workers_global": 40,
+    "execution_slots_per_worker": 1,
+    "runtime_os": "SUPPORTED_OS_TO_VERIFY",
+    "runtime_os_verified": false,
+    "cli": {
+      "analyzed_version": "1.5.18",
+      "analyzed_platform": "windows-amd64",
+      "analyzed_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+      "executable": "AGY_PATH",
+      "args": [
+        "acp"
+      ],
+      "production_artifact_verified": false,
+      "automatic_latest_upgrade": false
+    },
+    "lifetime_binding": [
+      "account_id",
+      "tenant_id",
+      "user_id",
+      "conversation_id"
+    ],
+    "internal_transport": "grpc_mtls",
+    "isolation_implementation": "OS_SANDBOX_TO_VERIFY",
+    "isolation_verified": false,
+    "kill_entire_process_tree": true,
+    "cancel_grace_seconds": 10,
+    "process_tree_termination_grace_seconds": 5,
+    "idle_eviction_requires_verified_resume_or_closed_conversation": true,
+    "multi_session_parallel_execution": false,
+    "cross_user_process_reuse": false,
+    "cross_version_session_resume": false,
+    "cpu_target_utilization": 0.65,
+    "memory_target_utilization": 0.75
+  },
+  "capabilities": {
+    "acp_handshake_verified": false,
+    "unattended_auth_and_refresh_verified": false,
+    "session_resume_verified": false,
+    "cross_node_resume_verified": false,
+    "cancel_verified": false,
+    "usage_verified": false,
+    "tool_isolation_verified": false,
+    "permission_policy": "deny_unapproved",
+    "openai_compatibility_enabled": false
+  },
+  "storage": {
+    "postgresql": {
+      "vcpu": 4,
+      "memory_gib": 16,
+      "initial_storage_gib": 100,
+      "credential_reference": "POSTGRES_SECRET_REF"
+    },
+    "redis": {
+      "deployment": "managed_high_availability",
+      "vcpu": 2,
+      "memory_gib": 4,
+      "credential_reference": "REDIS_SECRET_REF"
+    },
+    "workspace_root": "ISOLATED_WORKSPACE_ROOT",
+    "event_replay_seconds": 300,
+    "event_cache_bytes_per_task": 1048576,
+    "event_cache_bytes_global": 268435456,
+    "persist_authoritative_final_result": true
+  },
+  "billing": {
+    "reserve_before_dispatch": true,
+    "settle_terminal_state_idempotently": true,
+    "usage_source": "UNVERIFIED",
+    "headless_cumulative_usage_requires_turn_deltas": true,
+    "apply_headless_usage_semantics_to_acp_without_verification": false,
+    "unknown_outcome_accounting": "pending_reconciliation"
+  },
+  "conditional_capacity_example": {
+    "measured": false,
+    "node_vcpu": 32,
+    "node_memory_gib": 128,
+    "assumed_active_process_tree_memory_p95_gib": 1.5,
+    "assumed_idle_process_tree_memory_p95_gib": 0.5,
+    "assumed_active_process_tree_cpu_p95_cores": 0.3,
+    "assumed_verified_slots_per_node": 50,
+    "assumed_idle_workers_per_node": 8,
+    "active_nodes": 4,
+    "spare_capacity_nodes": 1,
+    "active_execution_slots": 200,
+    "session_failover_verified": false
+  }
+}

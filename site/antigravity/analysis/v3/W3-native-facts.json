@@ -1,0 +1,146 @@
+{
+  "file": "../unpacked/windows-app-2.35.2/resources/bin/language_server.exe",
+  "sha256": "fcdf7454007c6edc8162e601628c28cc1e6f575be849f329bb864c41ba6e6b02",
+  "bytes": 208390656,
+  "format": "PE",
+  "arch": "amd64",
+  "function_count": 230275,
+  "cl": {
+    "address": 5571792944,
+    "offset": 203074096,
+    "dataOffset": 74794656,
+    "length": 10,
+    "value": "1029311855",
+    "atoi_call_offset": 1766727
+  },
+  "cl_candidates": [
+    {
+      "address": 5571792944,
+      "offset": 203074096,
+      "dataOffset": 74794656,
+      "length": 10,
+      "value": "1029311855",
+      "atoi_call_offset": 1766727
+    },
+    {
+      "address": 5571793216,
+      "offset": 203074368,
+      "dataOffset": 74794640,
+      "length": 10,
+      "value": "1027784732",
+      "atoi_call_offset": 1766752
+    },
+    {
+      "address": 5571793216,
+      "offset": 203074368,
+      "dataOffset": 74794640,
+      "length": 10,
+      "value": "1027784732",
+      "atoi_call_offset": 1766787
+    },
+    {
+      "address": 5571792944,
+      "offset": 203074096,
+      "dataOffset": 74794656,
+      "length": 10,
+      "value": "1029311855",
+      "atoi_call_offset": 1766888
+    }
+  ],
+  "client_secrets_sha256_only": [
+    {
+      "offset": 66418180,
+      "bytes": 35,
+      "sha256": "a2ddedc84850a9c48b7e01d61700848083bf0e10fb8d6c99c496803e8b48ced0",
+      "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+    },
+    {
+      "offset": 66418320,
+      "bytes": 35,
+      "sha256": "1d2f041093fd95aa8995a038c711d50a7960da09a505381c09a745d6ad0ecc60",
+      "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+    },
+    {
+      "offset": 66421890,
+      "bytes": 35,
+      "sha256": "9a015b93b682ec7a547d239ebd42d15b05340615ee63c64f121517e523784918",
+      "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+    }
+  ],
+  "literals": {
+    "X-Goog-Api-Client": [],
+    "gl-node/22.21.1": [],
+    "streamGenerateContent": [
+      65738743,
+      66487595,
+      66761119,
+      68864408,
+      68941760,
+      70685834,
+      70685912,
+      70685951,
+      71271223,
+      71271298,
+      71769364,
+      71769446,
+      73588761,
+      73588823,
+      73588879,
+      73589228
+    ],
+    "streamGenerateChat": [
+      70798945
+    ],
+    "internalAtomicAgenticChat": [
+      70799209
+    ],
+    "auth_method=%s": [
+      65212862
+    ],
+    "os_type=%s": [
+      64813133
+    ],
+    "cl=%d": [
+      64402352
+    ],
+    "USE_AICODE": [
+      64813113
+    ],
+    "https://daily-cloudcode-pa.googleapis.com": [
+      66583024
+    ],
+    "https://cloudcode-pa.googleapis.com": [
+      66418215
+    ],
+    "http://localhost:%d/auth/callback": [
+      66354595
+    ],
+    "You are Antigravity": [
+      67252613,
+      67798509,
+      67798607
+    ],
+    "enabled_credit_types": [
+      68937317,
+      167846003,
+      167846124
+    ],
+    "user_prompt_id": [
+      65218630,
+      68937174,
+      70778194,
+      70778398,
+      161669588,
+      161669635,
+      162474029,
+      162474082
+    ]
+  },
+  "identity_v2_template": {
+    "bytes": 1133,
+    "sha256": "bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b",
+    "found_unchanged": true,
+    "offset": 67798410
+  },
+  "official_client_executed": false
+}

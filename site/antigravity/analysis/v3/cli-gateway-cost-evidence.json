@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-26",
+  "sample": "C3 agy 1.5.18 windows-amd64",
+  "official_client_executed": false,
+  "runtime_resource_benchmark_performed": false,
+  "measured": {
+    "idle_process_tree_memory_bytes": null,
+    "active_peak_memory_bytes": null,
+    "cold_start_ms": null,
+    "warm_first_event_ms": null,
+    "throughput": null
+  },
+  "architecture_assessment": {
+    "added_components": [
+      "Long-lived CLI worker",
+      "ACP or NDJSON framing",
+      "Session routing and lifecycle management"
+    ],
+    "memory_sizing": "Gateway memory plus worker process trees; include active session state; do not infer RSS from executable size",
+    "latency_sizing": "Queue wait plus optional cold startup plus local adaptation plus full agent task latency",
+    "quota_sizing": "Actual agent work, context, thinking and tool iterations; wrapper count does not establish a usage multiplier",
+    "billing_counters": "Streaming result usage and duration are cumulative over a session; use differences for per-turn accounting",
+    "implementation_preference": "Prototype with one persistent worker; measure before choosing worker pool size"
+  },
+  "official_references": [
+    {
+      "url": "https://antigravity.google/docs/cli/acp",
+      "supports": "Subprocess JSON-RPC interface and CLI-provided agent/auth/settings"
+    },
+    {
+      "url": "https://antigravity.google/docs/cli/headless",
+      "supports": "Single-process streaming input avoids repeated startup; usage and duration accumulate"
+    },
+    {
+      "url": "https://antigravity.google/docs/plans",
+      "supports": "Quota tracks agent work; complex tasks consume more; plan and overage controls"
+    },
+    {
+      "url": "https://antigravity.google/docs/cli/credits/",
+      "supports": "Quota and purchased credit tracking; optional credit fallback"
+    }
+  ],
+  "report_probes": [
+    {
+      "label": "BASELINE",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "MODIFIED",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "ROLLBACK",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\tools\\v3-transaction\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ],
+  "roles_reopened": {
+    "MODIFIED_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 18045,
+      "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+    },
+    "DIFF_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 30031,
+      "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+    },
+    "VERIFICATION": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 66082,
+      "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+    },
+    "ROLLBACK": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+    }
+  }
+}

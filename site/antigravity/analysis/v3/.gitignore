@@ -1,0 +1,6 @@
+# Reproducible bulk scans; the curated evidence remains tracked.
+*-native-index.json
+*.disasm.txt
+*-nm.txt
+*-functions.json
+*-runtime-types.json

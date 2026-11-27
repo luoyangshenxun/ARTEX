@@ -1,0 +1,995 @@
+{
+  "date": "2026-11-27",
+  "sample": {
+    "label": "C3",
+    "path": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+    "bytes": 245461240,
+    "sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+    "official_client_executed": false
+  },
+  "evidence": {
+    "level": "E2/E3",
+    "raw_byte_direct_call_count": 935,
+    "unresolved_indirect_call_sites": 68,
+    "disassembly": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\C3-codec-continuation.disasm.txt",
+      "bytes": 1464562,
+      "sha256": "3cf8a419260e31693e52cdb53a5319eb46fa8ee3d6d274b6dcffc8f8296c1516",
+      "omitted": "RIP-relative previews omitted to avoid credential disclosure"
+    }
+  },
+  "request_contract": {
+    "wrapper_type": {
+      "name": "*v1internal_prediction_service_go_proto.GenerateContentRequest",
+      "offset": 203704424,
+      "size": 152,
+      "fields": {
+        "Project": {
+          "offset": 8,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,1,opt,name=project,proto3\" json:\"project,omitempty\""
+        },
+        "RequestId": {
+          "offset": 24,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,2,opt,name=request_id,json=requestId,proto3\" json:\"request_id,omitempty\""
+        },
+        "Request": {
+          "offset": 40,
+          "type": "*prediction_service_go_proto.GenerateContentRequest",
+          "tag": "protobuf:\"bytes,3,opt,name=request,proto3\" json:\"request,omitempty\""
+        },
+        "Model": {
+          "offset": 48,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,4,opt,name=model,proto3\" json:\"model,omitempty\""
+        },
+        "UserPromptId": {
+          "offset": 64,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,5,opt,name=user_prompt_id,json=userPromptId,proto3\" json:\"user_prompt_id,omitempty\""
+        },
+        "UserAgent": {
+          "offset": 80,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,6,opt,name=user_agent,json=userAgent,proto3\" json:\"user_agent,omitempty\""
+        },
+        "RequestType": {
+          "offset": 96,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,7,opt,name=request_type,json=requestType,proto3\" json:\"request_type,omitempty\""
+        },
+        "EnabledCreditTypes": {
+          "offset": 112,
+          "type": "*[]credits_go_proto.Credits_CreditType",
+          "tag": "protobuf:\"varint,8,rep,packed,name=enabled_credit_types,json=enabledCreditTypes,proto3,enum=google.internal.cloud.code.v1internal.Credits_CreditType\" json:\"enabled_credit_types,omitempty\""
+        }
+      }
+    },
+    "inner_type": {
+      "name": "*prediction_service_go_proto.GenerateContentRequest",
+      "offset": 204841736,
+      "size": 320,
+      "fields": {
+        "Model": {
+          "offset": 24,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,5,opt,name=model,proto3\" json:\"model,omitempty\" reflect:\"unexport\""
+        },
+        "Contents": {
+          "offset": 40,
+          "type": "*[]*content_go_proto.Content",
+          "tag": "protobuf:\"bytes,2,rep,name=contents,proto3\" json:\"contents,omitempty\" reflect:\"unexport\""
+        },
+        "Tools": {
+          "offset": 96,
+          "type": "*[]*tool_go_proto.Tool",
+          "tag": "protobuf:\"bytes,6,rep,name=tools,proto3\" json:\"tools,omitempty\" reflect:\"unexport\""
+        },
+        "SystemInstruction": {
+          "offset": 64,
+          "type": "*content_go_proto.Content",
+          "tag": "protobuf:\"bytes,8,opt,name=system_instruction,json=systemInstruction,proto3,oneof\" json:\"system_instruction,omitempty\" reflect:\"unexport\""
+        },
+        "GenerationConfig": {
+          "offset": 168,
+          "type": "*content_go_proto.GenerationConfig",
+          "tag": "protobuf:\"bytes,4,opt,name=generation_config,json=generationConfig,proto3\" json:\"generation_config,omitempty\" reflect:\"unexport\""
+        },
+        "SessionId": {
+          "offset": 192,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,13,opt,name=session_id,json=sessionId,proto3\" json:\"session_id,omitempty\" reflect:\"unexport\""
+        },
+        "ContinuationToken": {
+          "offset": 272,
+          "type": "*[]uint8",
+          "tag": "protobuf:\"bytes,21,opt,name=continuation_token,json=continuationToken,proto3\" json:\"continuation_token,omitempty\" reflect:\"unexport\""
+        }
+      }
+    },
+    "type_pointer_chains": [
+      {
+        "field": "Request",
+        "pointer_type_offset": 185525400,
+        "pointer_type_address": 5554239128,
+        "struct_address": 5573555464,
+        "struct_offset": 204841736,
+        "struct_name": "*prediction_service_go_proto.GenerateContentRequest"
+      },
+      {
+        "field": "Response",
+        "pointer_type_offset": 185528640,
+        "pointer_type_address": 5554242368,
+        "struct_address": 5572690752,
+        "struct_offset": 203977024,
+        "struct_name": "*prediction_service_go_proto.GenerateContentResponse"
+      },
+      {
+        "field": "UsageMetadata",
+        "pointer_type_offset": 185531808,
+        "pointer_type_address": 5554245536,
+        "struct_address": 5572961752,
+        "struct_offset": 204248024,
+        "struct_name": "*prediction_service_go_proto.GenerateContentResponse_UsageMetadata"
+      }
+    ],
+    "serialization": {
+      "function": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+      "file_offset": 30482240,
+      "call_offset": 30482432,
+      "encoder": "protojson.MarshalOptions.marshal",
+      "options_type": {
+        "name": "*protojson.MarshalOptions",
+        "offset": 203817152,
+        "size": 48,
+        "fields": {
+          "UseProtoNames": {
+            "offset": 25,
+            "type": "*bool",
+            "tag": null
+          },
+          "UseEnumNumbers": {
+            "offset": 26,
+            "type": "*bool",
+            "tag": null
+          },
+          "EmitUnpopulated": {
+            "offset": 27,
+            "type": "*bool",
+            "tag": null
+          },
+          "EmitDefaultValues": {
+            "offset": 28,
+            "type": "*bool",
+            "tag": null
+          }
+        }
+      },
+      "use_proto_names": {
+        "value": false,
+        "level": "E2/E3",
+        "reason": "48-byte options struct zeroed at FILE 30482271/30482275/30482280; only UseEnumNumbers byte is conditionally set at FILE 30482380"
+      },
+      "use_enum_numbers": {
+        "condition": "thinkingLevel > 4",
+        "level": "E2/E3",
+        "compare_offsets": [
+          30482360,
+          30482368,
+          30482374
+        ],
+        "write_offset": 30482380
+      },
+      "wire_encoding_observed": false
+    }
+  },
+  "tool_contract": {
+    "tool_call_type": {
+      "name": "*codeium_common_go_proto.ChatToolCall",
+      "offset": 203973760,
+      "size": 200,
+      "fields": {
+        "Id": {
+          "offset": 8,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,1,opt,name=id,proto3\" json:\"id,omitempty\" reflect:\"unexport\""
+        },
+        "ArgumentsJson": {
+          "offset": 40,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,3,opt,name=arguments_json,json=argumentsJson,proto3\" json:\"arguments_json,omitempty\" reflect:\"unexport\""
+        },
+        "ThoughtSignature": {
+          "offset": 88,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,6,opt,name=thought_signature,json=thoughtSignature,proto3\" json:\"thought_signature,omitempty\" reflect:\"unexport\""
+        },
+        "ThinkingSignature": {
+          "offset": 104,
+          "type": "*[]uint8",
+          "tag": "protobuf:\"bytes,7,opt,name=thinking_signature,json=thinkingSignature,proto3\" json:\"thinking_signature,omitempty\" reflect:\"unexport\""
+        },
+        "OriginalArgumentsJson": {
+          "offset": 128,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,8,opt,name=original_arguments_json,json=originalArgumentsJson,proto3\" json:\"original_arguments_json,omitempty\" reflect:\"unexport\""
+        },
+        "OriginalName": {
+          "offset": 144,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,9,opt,name=original_name,json=originalName,proto3\" json:\"original_name,omitempty\" reflect:\"unexport\""
+        },
+        "FunctionCallParts": {
+          "offset": 160,
+          "type": "*[]*codeium_common_go_proto.Media",
+          "tag": "protobuf:\"bytes,10,rep,name=function_call_parts,json=functionCallParts,proto3\" json:\"function_call_parts,omitempty\" reflect:\"unexport\""
+        }
+      }
+    },
+    "message_prompt_type": {
+      "name": "*chat_go_proto.ChatMessagePrompt",
+      "offset": 204907192,
+      "size": 416,
+      "fields": {
+        "MessageId": {
+          "offset": 8,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,1,opt,name=message_id,json=messageId,proto3\" json:\"message_id,omitempty\" reflect:\"unexport\""
+        },
+        "ToolCalls": {
+          "offset": 88,
+          "type": "*[]*codeium_common_go_proto.ChatToolCall",
+          "tag": "protobuf:\"bytes,6,rep,name=tool_calls,json=toolCalls,proto3\" json:\"tool_calls,omitempty\" reflect:\"unexport\""
+        },
+        "ToolCallId": {
+          "offset": 112,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,7,opt,name=tool_call_id,json=toolCallId,proto3\" json:\"tool_call_id,omitempty\" reflect:\"unexport\""
+        },
+        "Signature": {
+          "offset": 224,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,12,opt,name=signature,proto3\" json:\"signature,omitempty\" reflect:\"unexport\""
+        },
+        "ThinkingSignature": {
+          "offset": 240,
+          "type": "*[]uint8",
+          "tag": "protobuf:\"bytes,20,opt,name=thinking_signature,json=thinkingSignature,proto3\" json:\"thinking_signature,omitempty\" reflect:\"unexport\""
+        },
+        "ProviderAssignedMessageId": {
+          "offset": 328,
+          "type": "*string",
+          "tag": "protobuf:\"bytes,21,opt,name=provider_assigned_message_id,json=providerAssignedMessageId,proto3\" json:\"provider_assigned_message_id,omitempty\" reflect:\"unexport\""
+        }
+      }
+    },
+    "wire_part_type": {
+      "name": "*content_go_proto.Part",
+      "offset": 204169896,
+      "size": 168,
+      "fields": {
+        "Thought": {
+          "offset": 40,
+          "type": "*bool",
+          "tag": "protobuf:\"varint,10,opt,name=thought,proto3\" json:\"thought,omitempty\""
+        },
+        "ThoughtSignature": {
+          "offset": 48,
+          "type": "*[]uint8",
+          "tag": "protobuf:\"bytes,11,opt,name=thought_signature,json=thoughtSignature,proto3\" json:\"thought_signature,omitempty\""
+        }
+      }
+    },
+    "signature_roundtrip": {
+      "request": {
+        "from": "ChatToolCall.ThinkingSignature []byte @104",
+        "to": "master Part.ThoughtSignature []byte @48",
+        "read_offset": 30433795,
+        "write_offset": 30433850
+      },
+      "response": {
+        "from": "master Part.ThoughtSignature []byte @48",
+        "to": "ChatToolCall.ThinkingSignature []byte @104",
+        "read_offset": 30448596,
+        "write_offset": 30448854
+      },
+      "message_signature_fallback": {
+        "symbol": "attachMasterMessageThoughtSignature",
+        "file_offset": 30434400,
+        "condition": "request config boolean and nonempty message signature slice",
+        "call_offset": 30428141,
+        "preserves_existing_part_signature": true,
+        "status": "conditional branch, not an unconditional identity prompt"
+      },
+      "absent_response_tool_id": {
+        "behavior": "generates a random UUID if the function call ID is empty",
+        "call_offset": 30448431
+      },
+      "tool_result_lookup": {
+        "key": "ChatMessagePrompt.ToolCallId",
+        "load_offset": 30435050,
+        "map_lookup_offset": 30435082
+      }
+    },
+    "build_symbols": [
+      {
+        "symbol": "ccpa.processToolCalls",
+        "file_offset": 30433088,
+        "behavior": "JSON-decodes function call arguments and creates a function-call part"
+      },
+      {
+        "symbol": "ccpa.processToolMessages",
+        "file_offset": 30434848,
+        "behavior": "looks up tool results and builds structured or string function-response parts"
+      },
+      {
+        "symbol": "ccpa.attachMasterMessageThoughtSignature",
+        "file_offset": 30434400,
+        "behavior": "dedicated signature attachment helper called by BuildRequest"
+      }
+    ]
+  },
+  "continuation_contract": {
+    "config": {
+      "name": "*continuation.Config",
+      "offset": 200066544,
+      "size": 32,
+      "fields": {
+        "InitialMaxOutputTokens": {
+          "offset": 0,
+          "type": "*int32",
+          "tag": null
+        },
+        "MaxContinuationAttempts": {
+          "offset": 8,
+          "type": "*int",
+          "tag": null
+        },
+        "MaxMidStreamRetries": {
+          "offset": 16,
+          "type": "*int",
+          "tag": null
+        },
+        "MidStreamRetryBaseBackoff": {
+          "offset": 24,
+          "type": "*time.Duration",
+          "tag": null
+        }
+      }
+    },
+    "orchestrator": {
+      "name": "*continuation.Orchestrator",
+      "offset": 204677824,
+      "size": 224,
+      "fields": {
+        "latestContinuationToken": {
+          "offset": 0,
+          "type": "*[]uint8",
+          "tag": null
+        },
+        "priorLegsThinkingTokens": {
+          "offset": 40,
+          "type": "*uint64",
+          "tag": null
+        },
+        "priorLegsResponseTokens": {
+          "offset": 48,
+          "type": "*uint64",
+          "tag": null
+        },
+        "lastUsage": {
+          "offset": 96,
+          "type": "*continuation.UsageSnapshot",
+          "tag": null
+        },
+        "maxContinuationAttempts": {
+          "offset": 152,
+          "type": "*int",
+          "tag": null
+        },
+        "continuationCount": {
+          "offset": 160,
+          "type": "*int",
+          "tag": null
+        },
+        "maxMidStreamRetries": {
+          "offset": 168,
+          "type": "*int",
+          "tag": null
+        },
+        "midStreamRetryCount": {
+          "offset": 176,
+          "type": "*int",
+          "tag": null
+        },
+        "hasUncheckpointedChunks": {
+          "offset": 220,
+          "type": "*bool",
+          "tag": null
+        },
+        "resumingFromMidStreamError": {
+          "offset": 221,
+          "type": "*bool",
+          "tag": null
+        }
+      }
+    },
+    "stream": {
+      "open_symbol": {
+        "name": "codeassistclient.(*CodeAssistClient).openCCPAContinuationStream",
+        "file_offset": 38880000
+      },
+      "new_stream_call": {
+        "file_offset": 38880684,
+        "target_offset": 30470208
+      },
+      "request_clone": {
+        "name": "ccpa.cloneCCPARequestWithContinuationToken",
+        "file_offset": 30463616,
+        "inner_continuation_field_offset": 272,
+        "outer_continuation_field": null,
+        "inner_reflection_exclusions": [
+          {
+            "offset": 74469366,
+            "bytes": 8,
+            "value": "contents"
+          },
+          {
+            "offset": 74240083,
+            "bytes": 5,
+            "value": "tools"
+          },
+          {
+            "offset": 75453833,
+            "bytes": 18,
+            "value": "system_instruction"
+          },
+          {
+            "offset": 75373690,
+            "bytes": 17,
+            "value": "generation_config"
+          },
+          {
+            "offset": 75453851,
+            "bytes": 18,
+            "value": "continuation_token"
+          }
+        ],
+        "outer_reflection_exclusions": [
+          {
+            "offset": 74671962,
+            "bytes": 10,
+            "value": "request_id"
+          },
+          {
+            "offset": 74373881,
+            "bytes": 7,
+            "value": "request"
+          }
+        ],
+        "token_slice_store_offset": 30463902,
+        "request_id_store_offset": 30464472,
+        "contents_tools_system_instruction_copy_offsets": [
+          30464204,
+          30464253,
+          30464286
+        ],
+        "generation_config_clone_call_offset": 30464309,
+        "preserves_original_contents_tools_and_system_instruction": true
+      },
+      "callback_bindings": [
+        {
+          "instruction_offset": 38880152,
+          "instruction_hex": "488d0d01db7fff",
+          "target_address": 5399193760,
+          "target_offset": 30482080,
+          "signed_disp32": -8398079
+        },
+        {
+          "instruction_offset": 38880231,
+          "instruction_hex": "488d1512db7fff",
+          "target_address": 5399193856,
+          "target_offset": 30482176,
+          "signed_disp32": -8398062
+        },
+        {
+          "instruction_offset": 38880468,
+          "instruction_hex": "488d1585b8f409",
+          "target_address": 5574625120,
+          "target_offset": 205911392,
+          "signed_disp32": 167032965,
+          "function_value": {
+            "offset": 30463616,
+            "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.cloneCCPARequestWithContinuationToken"
+          }
+        }
+      ],
+      "c3_constructor_config": {
+        "max_continuation_attempts": {
+          "value": 32,
+          "instruction_offset": 38880558
+        },
+        "max_mid_stream_retries": {
+          "value": 3,
+          "instruction_offset": 38880566
+        },
+        "hold_last_chunk_for_eof": {
+          "value": false,
+          "level": "E2/E4",
+          "reason": "StreamConfig.HoldLastChunkForEOF and both EOF hooks are zero-initialized and unassigned here; NewStream computes hold from their OR at FILE 30470513..30470554",
+          "generic_hold_condition": "HoldLastChunkForEOF || OnLegEndChunk != nil || OnTrailingEOF != nil"
+        }
+      },
+      "next_request_id_callback": {
+        "indirect_call_offset": 30472845,
+        "meaning": "new continuation leg requests a new ID from the configured callback; callback implementation unresolved"
+      },
+      "receive_dispatch": [
+        {
+          "file_offset": 30479462,
+          "target": "recvHoldLastChunk",
+          "meaning": "hold final chunk while a continuation leg is evaluated"
+        },
+        {
+          "file_offset": 30479473,
+          "target": "recvDirect",
+          "meaning": "direct receive when hold mode is disabled"
+        }
+      ],
+      "retry_policy_symbols": [
+        {
+          "name": "continuation.(*Stream).tryContinueStream",
+          "file_offset": 30474592
+        },
+        {
+          "name": "continuation.(*Stream).openNextContinuationLeg",
+          "file_offset": 30472736
+        },
+        {
+          "name": "continuation.(*Orchestrator).canResumeOnError",
+          "file_offset": 30378464
+        }
+      ]
+    }
+  },
+  "usage_contract": {
+    "response_stream": {
+      "name": "*ccpa.ResponseStream",
+      "offset": 203981512,
+      "size": 128,
+      "fields": {
+        "sentInitialUsage": {
+          "offset": 73,
+          "type": "*bool",
+          "tag": null
+        },
+        "lastResponseID": {
+          "offset": 80,
+          "type": "*string",
+          "tag": null
+        },
+        "msg": {
+          "offset": 96,
+          "type": "*agent.ModelResponseChunk",
+          "tag": null
+        },
+        "err": {
+          "offset": 104,
+          "type": "*error",
+          "tag": null
+        },
+        "done": {
+          "offset": 120,
+          "type": "*bool",
+          "tag": null
+        }
+      }
+    },
+    "adapter": {
+      "name": "*ccpa.ccpaWireAdapter",
+      "offset": 201869088,
+      "size": 128,
+      "fields": {
+        "lastPromptTokensDetails": {
+          "offset": 32,
+          "type": "*[]*content_go_proto.ModalityTokenCount",
+          "tag": null
+        },
+        "lastCacheTokensDetails": {
+          "offset": 56,
+          "type": "*[]*content_go_proto.ModalityTokenCount",
+          "tag": null
+        },
+        "lastToolUsePromptTokensDetails": {
+          "offset": 80,
+          "type": "*[]*content_go_proto.ModalityTokenCount",
+          "tag": null
+        },
+        "lastCandidatesTokensDetails": {
+          "offset": 104,
+          "type": "*[]*content_go_proto.ModalityTokenCount",
+          "tag": null
+        }
+      }
+    },
+    "usage_metadata": {
+      "name": "*prediction_service_go_proto.GenerateContentResponse_UsageMetadata",
+      "offset": 204248024,
+      "size": 168,
+      "fields": {
+        "PromptTokenCount": {
+          "offset": 8,
+          "type": "*int32",
+          "tag": "protobuf:\"varint,1,opt,name=prompt_token_count,json=promptTokenCount,proto3\" json:\"prompt_token_count,omitempty\" reflect:\"unexport\""
+        },
+        "CandidatesTokenCount": {
+          "offset": 12,
+          "type": "*int32",
+          "tag": "protobuf:\"varint,2,opt,name=candidates_token_count,json=candidatesTokenCount,proto3\" json:\"candidates_token_count,omitempty\" reflect:\"unexport\""
+        },
+        "TotalTokenCount": {
+          "offset": 16,
+          "type": "*int32",
+          "tag": "protobuf:\"varint,3,opt,name=total_token_count,json=totalTokenCount,proto3\" json:\"total_token_count,omitempty\" reflect:\"unexport\""
+        },
+        "ToolUsePromptTokenCount": {
+          "offset": 20,
+          "type": "*int32",
+          "tag": "protobuf:\"varint,13,opt,name=tool_use_prompt_token_count,json=toolUsePromptTokenCount,proto3\" json:\"tool_use_prompt_token_count,omitempty\" reflect:\"unexport\""
+        },
+        "ThoughtsTokenCount": {
+          "offset": 24,
+          "type": "*int32",
+          "tag": "protobuf:\"varint,14,opt,name=thoughts_token_count,json=thoughtsTokenCount,proto3\" json:\"thoughts_token_count,omitempty\" reflect:\"unexport\""
+        },
+        "CachedContentTokenCount": {
+          "offset": 28,
+          "type": "*int32",
+          "tag": "protobuf:\"varint,5,opt,name=cached_content_token_count,json=cachedContentTokenCount,proto3\" json:\"cached_content_token_count,omitempty\" reflect:\"unexport\""
+        }
+      }
+    },
+    "usage_snapshot": {
+      "name": "*continuation.UsageSnapshot",
+      "offset": 203556320,
+      "size": 56,
+      "fields": {
+        "InputTokens": {
+          "offset": 0,
+          "type": "*uint64",
+          "tag": null
+        },
+        "CacheReadTokens": {
+          "offset": 8,
+          "type": "*uint64",
+          "tag": null
+        },
+        "PinnedPromptTokenCount": {
+          "offset": 16,
+          "type": "*int32",
+          "tag": null
+        },
+        "PinnedCachedContentTokenCount": {
+          "offset": 20,
+          "type": "*int32",
+          "tag": null
+        },
+        "ThinkingOutputTokens": {
+          "offset": 24,
+          "type": "*uint64",
+          "tag": null
+        },
+        "ResponseOutputTokens": {
+          "offset": 32,
+          "type": "*uint64",
+          "tag": null
+        },
+        "OutputTokens": {
+          "offset": 40,
+          "type": "*uint64",
+          "tag": null
+        },
+        "TotalTokenCount": {
+          "offset": 48,
+          "type": "*int32",
+          "tag": null
+        },
+        "CapturedInitialDetails": {
+          "offset": 52,
+          "type": "*bool",
+          "tag": null
+        },
+        "ReuseInitialDetails": {
+          "offset": 53,
+          "type": "*bool",
+          "tag": null
+        }
+      }
+    },
+    "accounting_rules": {
+      "level": "E2/E3",
+      "function": {
+        "name": "continuation.(*Orchestrator).RecordCandidate",
+        "file_offset": 30377280
+      },
+      "first_leg_prompt": "InputTokens=max(PromptTokenCount-CachedContentTokenCount,0); CacheReadTokens=max(CachedContentTokenCount,0)",
+      "later_legs": "Pin initial input/cache counts when available; add current leg thinking/response counts to completed-leg counts",
+      "snapshot_updates": [
+        30378053,
+        30378060,
+        30378111,
+        30378124,
+        30378145,
+        30378193
+      ],
+      "limitation": "These are normalized stream snapshots, not additive per-event billing deltas; int32 overflow behavior and all abnormal branches are not modeled"
+    },
+    "response_symbols": [
+      {
+        "name": "ccpa.(*ccpaWireAdapter).processResponse",
+        "file_offset": 30464736,
+        "behavior": "records candidate, applies usage outcome and can replay a usage snapshot"
+      },
+      {
+        "name": "ccpa.(*ccpaWireAdapter).applyUsageOutcome",
+        "file_offset": 30466208
+      },
+      {
+        "name": "ccpa.(*ccpaWireAdapter).replayUsageSnapshot",
+        "file_offset": 30467968
+      },
+      {
+        "name": "ccpa.(*ResponseStream).receiveLocked",
+        "file_offset": 30418464,
+        "behavior": "converts the protocol response before exposing a response chunk"
+      }
+    ]
+  },
+  "anchors": [
+    {
+      "instruction_offset": 30423575,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolCalls",
+      "target_offset": 30433088,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30424075,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolMessages",
+      "target_offset": 30434848,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30428141,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.attachMasterMessageThoughtSignature",
+      "target_offset": 30434400,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30433433,
+      "target": "encoding/json/v2.Unmarshal",
+      "target_offset": 2311328,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30435140,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildStructuredFunctionResponsePart",
+      "target_offset": 30443712,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30435158,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildStringFunctionResponsePart",
+      "target_offset": 30438784,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30464309,
+      "target": "google3/third_party/golang/protobuf/v2/proto/proto.Clone",
+      "target_offset": 2800544,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30464139,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.CopyReflectFieldsExcept",
+      "target_offset": 30376768,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30464626,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.CopyReflectFieldsExcept",
+      "target_offset": 30376768,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30465184,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "target_offset": 30377280,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30465317,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).applyUsageOutcome",
+      "target_offset": 30466208,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30465480,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).replayUsageSnapshot",
+      "target_offset": 30467968,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30418633,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ConvertResponse",
+      "target_offset": 30445440,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30482432,
+      "target": "google3/third_party/golang/protobuf/v2/encoding/protojson/protojson.MarshalOptions.marshal",
+      "target_offset": 3042784,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 38880077,
+      "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).newCCPAHTTPTransport",
+      "target_offset": 38874752,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 38880684,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.NewStream[go.shape.*uint8,go.shape.*uint8]",
+      "target_offset": 30470208,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30479462,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).recvHoldLastChunk",
+      "target_offset": 30475744,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30479473,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).recvDirect",
+      "target_offset": 30478496,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30475649,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg",
+      "target_offset": 30472736,
+      "opcode": "E8"
+    },
+    {
+      "instruction_offset": 30448431,
+      "target": "google3/third_party/golang/googleuuid/uuid.NewRandom",
+      "target_offset": 10467968,
+      "opcode": "E8"
+    }
+  ],
+  "instructions": [
+    {
+      "offset": 30463902,
+      "function": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.cloneCCPARequestWithContinuationToken",
+      "instruction": "mov qword ptr [rax+0x110], rcx",
+      "hex": "48898810010000",
+      "meaning": "store inner continuation token bytes"
+    },
+    {
+      "offset": 30464472,
+      "function": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.cloneCCPARequestWithContinuationToken",
+      "instruction": "mov qword ptr [rax+0x18], rcx",
+      "hex": "48894818",
+      "meaning": "store the next outer request ID"
+    },
+    {
+      "offset": 30435050,
+      "function": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolMessages",
+      "instruction": "mov r8, qword ptr [r11+0x70]",
+      "hex": "4d8b4370",
+      "meaning": "lookup tool result by ChatMessagePrompt.ToolCallId"
+    },
+    {
+      "offset": 30433795,
+      "function": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolCalls",
+      "instruction": "mov r8, qword ptr [rdx+0x68]",
+      "hex": "4c8b4268",
+      "meaning": "read ChatToolCall.ThinkingSignature bytes"
+    },
+    {
+      "offset": 30433850,
+      "function": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolCalls",
+      "instruction": "mov qword ptr [rax+0x30], r8",
+      "hex": "4c894030",
+      "meaning": "write master Part.ThoughtSignature bytes"
+    },
+    {
+      "offset": 30448596,
+      "function": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ConvertResponse",
+      "instruction": "mov rsi, qword ptr [r12+0x30]",
+      "hex": "498b742430",
+      "meaning": "read response Part.ThoughtSignature"
+    },
+    {
+      "offset": 30448854,
+      "function": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ConvertResponse",
+      "instruction": "mov qword ptr [rax+0x68], r10",
+      "hex": "4c895068",
+      "meaning": "write ChatToolCall.ThinkingSignature"
+    },
+    {
+      "offset": 30482380,
+      "function": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+      "instruction": "mov byte ptr [rsp+0x72], 0x1",
+      "hex": "c644247201",
+      "meaning": "set MarshalOptions.UseEnumNumbers"
+    },
+    {
+      "offset": 38880558,
+      "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openCCPAContinuationStream",
+      "instruction": "mov qword ptr [rax+0x8], 0x20",
+      "hex": "48c7400820000000",
+      "meaning": "set max continuation attempts to 32 in this constructor"
+    },
+    {
+      "offset": 38880566,
+      "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openCCPAContinuationStream",
+      "instruction": "mov qword ptr [rax+0x10], 0x3",
+      "hex": "48c7401003000000",
+      "meaning": "set max mid-stream retries to 3 in this constructor"
+    },
+    {
+      "offset": 30472845,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg",
+      "instruction": "call rax",
+      "hex": "ffd0",
+      "meaning": "invoke configured next-request-ID callback"
+    },
+    {
+      "offset": 30473456,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg",
+      "instruction": "call r10",
+      "hex": "41ffd2",
+      "meaning": "invoke clone request with continuation token callback"
+    },
+    {
+      "offset": 30378053,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "instruction": "mov qword ptr [rax+0x18], rbx",
+      "hex": "48895818",
+      "meaning": "pin first-leg input token count"
+    },
+    {
+      "offset": 30378060,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "instruction": "mov qword ptr [rax+0x20], rdx",
+      "hex": "48895020",
+      "meaning": "pin first-leg cache count"
+    },
+    {
+      "offset": 30378111,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "instruction": "add rdx, qword ptr [rax+0x28]",
+      "hex": "48035028",
+      "meaning": "combine current and previous thinking tokens"
+    },
+    {
+      "offset": 30378124,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "instruction": "add rbx, qword ptr [rax+0x30]",
+      "hex": "48035830",
+      "meaning": "combine current and previous response tokens"
+    }
+  ],
+  "implementation_status": {
+    "new_official_codec_implemented": false,
+    "local_fixture_added_for_new_official_transform": false
+  },
+  "limitations": [
+    "Static type and direct-call evidence is not a runtime capture.",
+    "The wrapper and inner message type offsets come from the bound C3 binary; no official request body was sent.",
+    "Continuation retry predicates and callback targets include unresolved indirect calls; only direct edges are claimed.",
+    "No new official codec or continuation transform was implemented in this round, so no fixture is presented as official compatibility evidence."
+  ]
+}

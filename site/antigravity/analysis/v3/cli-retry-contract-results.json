@@ -1,0 +1,328 @@
+{
+  "date": "2026-11-27",
+  "task": "Resolve C3 continuation error-classifier bindings and test recovered token/usage boundary rules in an isolated fixture",
+  "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+  "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+  "previous_verification_sha256": "6399184fca5e2b65d06cb0af2c4c8ad89af99d77798158f9b23b6aee352af206",
+  "commands": [
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\trace-cli-retry-contract.mjs"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\n  \"functions\": 74,\n  \"calls\": 555,\n  \"indirect\": 73,\n  \"transport_table\": {\n    \"offset\": 205650872,\n    \"interface\": \"*transports.ProtoTransport[*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentRequest,*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentResponse]\",\n    \"concrete\": \"*codeassistclient.ccpaHTTPTransport\",\n    \"methods\": [\n      {\n        \"name\": \"ClassifyTransportError\",\n        \"slot\": 24,\n        \"address\": 5407588192,\n        \"function\": \"google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).ClassifyTransportError\",\n        \"offset\": 38876512\n      },\n      {\n        \"name\": \"Stream\",\n        \"slot\": 32,\n        \"address\": 5407587072,\n        \"function\": \"google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).Stream\",\n        \"offset\": 38875392\n      },\n      {\n        \"name\": \"Unary\",\n        \"slot\": 40,\n        \"address\": 5407587680,\n        \"function\": \"google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).Unary\",\n        \"offset\": 38876000\n      }\n    ]\n  },\n  \"function_values\": [\n    {\n      \"offset\": 205911224,\n      \"address\": 5379179520,\n      \"function\": \"google3/third_party/golang/googleuuid/uuid.NewString\",\n      \"function_offset\": 10467840\n    }\n  ],\n  \"budget_error_literals\": [\n    {\n      \"offset\": 75368165,\n      \"bytes\": 17,\n      \"value\": \"max_output_tokens\"\n    },\n    {\n      \"offset\": 76033534,\n      \"bytes\": 26,\n      \"value\": \"has already been exhausted\"\n    },\n    {\n      \"offset\": 77119445,\n      \"bytes\": 66,\n      \"value\": \"the input token count exceeds the maximum number of tokens allowed\"\n    },\n    {\n      \"offset\": 76524369,\n      \"bytes\": 38,\n      \"value\": \"more than the max tokens limit allowed\"\n    }\n  ],\n  \"error_primitives\": [\n    {\n      \"interface_value_offset\": 221052896,\n      \"error_data_offset\": 221053056,\n      \"string_offset\": 74165010,\n      \"value\": \"EOF\"\n    },\n    {\n      \"interface_value_offset\": 221052032,\n      \"error_data_offset\": 221052064,\n      \"string_offset\": 75282810,\n      \"value\": \"context canceled\"\n    },\n    {\n      \"interface_value_offset\": 221052912,\n      \"error_data_offset\": 221053072,\n      \"string_offset\": 75103153,\n      \"value\": \"unexpected EOF\"\n    }\n  ]\n}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "go",
+        "version"
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "stdout": "go version go1.20.6 windows/amd64\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "gofmt",
+        "-l",
+        "."
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-json",
+        "-count=1",
+        "-timeout=45s",
+        "./..."
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "stdout": "{\"Time\":\"2026-11-27T11:08:41.5361704+08:00\",\"Action\":\"start\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\"}\n{\"Time\":\"2026-11-27T11:08:41.6030661+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\"}\n{\"Time\":\"2026-11-27T11:08:41.6030661+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\",\"Output\":\"=== RUN   TestConcurrentRefreshRoutesAndSSE\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6115644+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\",\"Output\":\"    chain_test.go:353: OBSERVED local_concurrency=32 generated=32 refresh_A=1 refresh_B=1 persisted_rotation=2 proxy_requests=34 signatures_preserved=32\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6128657+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\",\"Output\":\"--- PASS: TestConcurrentRefreshRoutesAndSSE (0.01s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6128657+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestConcurrentRefreshRoutesAndSSE\",\"Elapsed\":0.01}\n{\"Time\":\"2026-11-27T11:08:41.6128657+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\"}\n{\"Time\":\"2026-11-27T11:08:41.6128657+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\",\"Output\":\"=== RUN   TestExpiredCredentialsReloadAfterProviderRestart\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6144232+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\",\"Output\":\"    chain_test.go:378: OBSERVED provider_restart_reloaded_saved_refresh=true refresh_calls=2 revision=2\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6149399+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\",\"Output\":\"--- PASS: TestExpiredCredentialsReloadAfterProviderRestart (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6149399+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestExpiredCredentialsReloadAfterProviderRestart\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.6149399+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable\"}\n{\"Time\":\"2026-11-27T11:08:41.6149399+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable\",\"Output\":\"=== RUN   Test401RetryIsBoundedAndBodyStable\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6149399+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\"}\n{\"Time\":\"2026-11-27T11:08:41.6149399+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\",\"Output\":\"=== RUN   Test401RetryIsBoundedAndBodyStable/retry\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6159693+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\",\"Output\":\"    chain_test.go:400: OBSERVED model=retry generation_attempts=2 refresh_calls=1 stable_request_id=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6159693+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\",\"Output\":\"--- PASS: Test401RetryIsBoundedAndBodyStable/retry (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6159693+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/retry\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.6159693+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\"}\n{\"Time\":\"2026-11-27T11:08:41.6159693+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\",\"Output\":\"=== RUN   Test401RetryIsBoundedAndBodyStable/always-401\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6170087+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\",\"Output\":\"    chain_test.go:400: OBSERVED model=always-401 generation_attempts=2 refresh_calls=1 stable_request_id=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6170087+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\",\"Output\":\"--- PASS: Test401RetryIsBoundedAndBodyStable/always-401 (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6175269+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable/always-401\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.6175269+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable\",\"Output\":\"--- PASS: Test401RetryIsBoundedAndBodyStable (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6175269+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test401RetryIsBoundedAndBodyStable\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.6175269+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test403DoesNotRefreshOrReplay\"}\n{\"Time\":\"2026-11-27T11:08:41.6175269+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test403DoesNotRefreshOrReplay\",\"Output\":\"=== RUN   Test403DoesNotRefreshOrReplay\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.618048+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test403DoesNotRefreshOrReplay\",\"Output\":\"    chain_test.go:414: OBSERVED status=403 code=TOS_VIOLATION refresh_calls=0 generation_attempts=1\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.618048+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test403DoesNotRefreshOrReplay\",\"Output\":\"--- PASS: Test403DoesNotRefreshOrReplay (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.618048+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"Test403DoesNotRefreshOrReplay\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.618048+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestStreamCancellationReachesUpstream\"}\n{\"Time\":\"2026-11-27T11:08:41.618048+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestStreamCancellationReachesUpstream\",\"Output\":\"=== RUN   TestStreamCancellationReachesUpstream\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6190773+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestStreamCancellationReachesUpstream\",\"Output\":\"    chain_test.go:438: OBSERVED first_event_received=true canceled_reader=true upstream_context_canceled=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6190773+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestStreamCancellationReachesUpstream\",\"Output\":\"--- PASS: TestStreamCancellationReachesUpstream (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6190773+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestStreamCancellationReachesUpstream\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.6190773+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestPartialStreamIsNotReplayed\"}\n{\"Time\":\"2026-11-27T11:08:41.6190773+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestPartialStreamIsNotReplayed\",\"Output\":\"=== RUN   TestPartialStreamIsNotReplayed\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6196016+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestPartialStreamIsNotReplayed\",\"Output\":\"    chain_test.go:455: OBSERVED partial_event=unexpected_EOF generation_attempts=1\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6196016+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestPartialStreamIsNotReplayed\",\"Output\":\"--- PASS: TestPartialStreamIsNotReplayed (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.6196016+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestPartialStreamIsNotReplayed\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.6196016+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\"}\n{\"Time\":\"2026-11-27T11:08:41.6196016+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\",\"Output\":\"=== RUN   TestRefreshWaitIsCancelableAndAccountsIndependent\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7047621+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\",\"Output\":\"    chain_test.go:485: OBSERVED refresh_wait_deadline=true other_account_completed_while_first_blocked=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7047621+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\",\"Output\":\"--- PASS: TestRefreshWaitIsCancelableAndAccountsIndependent (0.09s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7047621+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRefreshWaitIsCancelableAndAccountsIndependent\",\"Elapsed\":0.09}\n{\"Time\":\"2026-11-27T11:08:41.7047621+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch\"}\n{\"Time\":\"2026-11-27T11:08:41.7047621+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch\",\"Output\":\"=== RUN   TestCredentialFailureStopsDispatch\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7047621+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\"}\n{\"Time\":\"2026-11-27T11:08:41.7047621+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\",\"Output\":\"=== RUN   TestCredentialFailureStopsDispatch/revoked\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7057897+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\",\"Output\":\"    chain_test.go:512: OBSERVED scenario=revoked generation_attempts=0 credential_error_returned=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7057897+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\",\"Output\":\"--- PASS: TestCredentialFailureStopsDispatch/revoked (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7057897+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/revoked\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7057897+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\"}\n{\"Time\":\"2026-11-27T11:08:41.7057897+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\",\"Output\":\"=== RUN   TestCredentialFailureStopsDispatch/store-failure\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7063086+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\",\"Output\":\"    chain_test.go:512: OBSERVED scenario=store-failure generation_attempts=0 credential_error_returned=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7068237+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\",\"Output\":\"--- PASS: TestCredentialFailureStopsDispatch/store-failure (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7068237+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-failure\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7068237+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\"}\n{\"Time\":\"2026-11-27T11:08:41.7068237+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\",\"Output\":\"=== RUN   TestCredentialFailureStopsDispatch/store-conflict\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7073463+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\",\"Output\":\"    chain_test.go:512: OBSERVED scenario=store-conflict generation_attempts=0 credential_error_returned=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7073463+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\",\"Output\":\"--- PASS: TestCredentialFailureStopsDispatch/store-conflict (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7073463+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch/store-conflict\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7073463+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch\",\"Output\":\"--- PASS: TestCredentialFailureStopsDispatch (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7073463+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCredentialFailureStopsDispatch\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7073463+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\"}\n{\"Time\":\"2026-11-27T11:08:41.7073463+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\",\"Output\":\"=== RUN   TestRedirectsDoNotReceiveCredentials\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\",\"Output\":\"    chain_test.go:552: OBSERVED redirect_status=307 redirected_requests=0\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\",\"Output\":\"--- PASS: TestRedirectsDoNotReceiveCredentials (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestRedirectsDoNotReceiveCredentials\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\"}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\",\"Output\":\"=== RUN   TestOnlyLiteralLoopbackEndpointsAreAccepted\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\",\"Output\":\"    chain_test.go:571: OBSERVED rejected_endpoints=6 accepted_literal_loopback_endpoints=2\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\",\"Output\":\"--- PASS: TestOnlyLiteralLoopbackEndpointsAreAccepted (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestOnlyLiteralLoopbackEndpointsAreAccepted\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\"}\n{\"Time\":\"2026-11-27T11:08:41.7078661+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\",\"Output\":\"=== RUN   TestLate401UsesAlreadyRefreshedToken\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7088983+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\",\"Output\":\"    chain_test.go:603: OBSERVED delayed_401_callers=16 additional_refresh_calls=0\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7088983+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\",\"Output\":\"--- PASS: TestLate401UsesAlreadyRefreshedToken (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7088983+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestLate401UsesAlreadyRefreshedToken\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7088983+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\"}\n{\"Time\":\"2026-11-27T11:08:41.7088983+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\",\"Output\":\"=== RUN   TestCanceledRefreshDoesNotPersistAndReleasesAccount\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7104487+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\",\"Output\":\"    chain_test.go:639: OBSERVED canceled_refresh_persisted=false next_refresh_completed=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7104487+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\",\"Output\":\"--- PASS: TestCanceledRefreshDoesNotPersistAndReleasesAccount (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7104487+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestCanceledRefreshDoesNotPersistAndReleasesAccount\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7104487+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState\"}\n{\"Time\":\"2026-11-27T11:08:41.7104487+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState\",\"Output\":\"=== RUN   TestSSEUTF8BoundAndTerminalState\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7104487+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\"}\n{\"Time\":\"2026-11-27T11:08:41.7104487+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\",\"Output\":\"=== RUN   TestSSEUTF8BoundAndTerminalState/utf8-split\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7109645+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\",\"Output\":\"    chain_test.go:694: OBSERVED sse_scenario=utf8-split passed=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7109645+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\",\"Output\":\"--- PASS: TestSSEUTF8BoundAndTerminalState/utf8-split (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7109645+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/utf8-split\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7109645+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\"}\n{\"Time\":\"2026-11-27T11:08:41.7109645+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\",\"Output\":\"=== RUN   TestSSEUTF8BoundAndTerminalState/oversize-event\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\",\"Output\":\"    chain_test.go:694: OBSERVED sse_scenario=oversize-event passed=true\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\",\"Output\":\"--- PASS: TestSSEUTF8BoundAndTerminalState/oversize-event (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState/oversize-event\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState\",\"Output\":\"--- PASS: TestSSEUTF8BoundAndTerminalState (0.01s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestSSEUTF8BoundAndTerminalState\",\"Elapsed\":0.01}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestHTTPStatusCanonicalCodes\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestHTTPStatusCanonicalCodes\",\"Output\":\"=== RUN   TestHTTPStatusCanonicalCodes\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestHTTPStatusCanonicalCodes\",\"Output\":\"--- PASS: TestHTTPStatusCanonicalCodes (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestHTTPStatusCanonicalCodes\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestTransportStatusClassification\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestTransportStatusClassification\",\"Output\":\"=== RUN   TestTransportStatusClassification\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestTransportStatusClassification\",\"Output\":\"--- PASS: TestTransportStatusClassification (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestTransportStatusClassification\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestQuotaAndBudgetMessages\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestQuotaAndBudgetMessages\",\"Output\":\"=== RUN   TestQuotaAndBudgetMessages\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestQuotaAndBudgetMessages\",\"Output\":\"--- PASS: TestQuotaAndBudgetMessages (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestQuotaAndBudgetMessages\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7156027+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestStreamRetryClassifierRejectsQuotaAndTakesLargestDelay\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestStreamRetryClassifierRejectsQuotaAndTakesLargestDelay\",\"Output\":\"=== RUN   TestStreamRetryClassifierRejectsQuotaAndTakesLargestDelay\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestStreamRetryClassifierRejectsQuotaAndTakesLargestDelay\",\"Output\":\"--- PASS: TestStreamRetryClassifierRejectsQuotaAndTakesLargestDelay (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestStreamRetryClassifierRejectsQuotaAndTakesLargestDelay\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMidStreamBackoffBounds\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMidStreamBackoffBounds\",\"Output\":\"=== RUN   TestMidStreamBackoffBounds\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMidStreamBackoffBounds\",\"Output\":\"--- PASS: TestMidStreamBackoffBounds (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMidStreamBackoffBounds\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMidStreamResumeCountsOnlyCheckpointedUsage\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMidStreamResumeCountsOnlyCheckpointedUsage\",\"Output\":\"=== RUN   TestMidStreamResumeCountsOnlyCheckpointedUsage\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMidStreamResumeCountsOnlyCheckpointedUsage\",\"Output\":\"--- PASS: TestMidStreamResumeCountsOnlyCheckpointedUsage (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMidStreamResumeCountsOnlyCheckpointedUsage\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestUncheckpointedOutputIsNotResumed\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestUncheckpointedOutputIsNotResumed\",\"Output\":\"=== RUN   TestUncheckpointedOutputIsNotResumed\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestUncheckpointedOutputIsNotResumed\",\"Output\":\"--- PASS: TestUncheckpointedOutputIsNotResumed (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestUncheckpointedOutputIsNotResumed\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestResumeRejections\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestResumeRejections\",\"Output\":\"=== RUN   TestResumeRejections\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestResumeRejections\",\"Output\":\"--- PASS: TestResumeRejections (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestResumeRejections\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestEOFOnResumedLegWithoutCandidateResurfacesError\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestEOFOnResumedLegWithoutCandidateResurfacesError\",\"Output\":\"=== RUN   TestEOFOnResumedLegWithoutCandidateResurfacesError\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestEOFOnResumedLegWithoutCandidateResurfacesError\",\"Output\":\"--- PASS: TestEOFOnResumedLegWithoutCandidateResurfacesError (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestEOFOnResumedLegWithoutCandidateResurfacesError\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMaxTokensContinuationAndSuppression\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMaxTokensContinuationAndSuppression\",\"Output\":\"=== RUN   TestMaxTokensContinuationAndSuppression\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMaxTokensContinuationAndSuppression\",\"Output\":\"--- PASS: TestMaxTokensContinuationAndSuppression (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestMaxTokensContinuationAndSuppression\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestOutputBudgetStopsContinuation\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestOutputBudgetStopsContinuation\",\"Output\":\"=== RUN   TestOutputBudgetStopsContinuation\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestOutputBudgetStopsContinuation\",\"Output\":\"--- PASS: TestOutputBudgetStopsContinuation (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestOutputBudgetStopsContinuation\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"run\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestBudgetExhaustedAfterContinuationEmitsSyntheticMaxTokens\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestBudgetExhaustedAfterContinuationEmitsSyntheticMaxTokens\",\"Output\":\"=== RUN   TestBudgetExhaustedAfterContinuationEmitsSyntheticMaxTokens\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestBudgetExhaustedAfterContinuationEmitsSyntheticMaxTokens\",\"Output\":\"--- PASS: TestBudgetExhaustedAfterContinuationEmitsSyntheticMaxTokens (0.00s)\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Test\":\"TestBudgetExhaustedAfterContinuationEmitsSyntheticMaxTokens\",\"Elapsed\":0}\n{\"Time\":\"2026-11-27T11:08:41.7161203+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Output\":\"PASS\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7341893+08:00\",\"Action\":\"output\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Output\":\"ok  \\t_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\\t0.172s\\n\"}\n{\"Time\":\"2026-11-27T11:08:41.7341893+08:00\",\"Action\":\"pass\",\"Package\":\"_/H_/orca/rea/site/antigravity/analysis/v3/auth-transport-poc\",\"Elapsed\":0.198}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-count=1",
+        "-timeout=45s",
+        "./..."
+      ],
+      "cwd": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc",
+      "stdout": "",
+      "stderr": "go: -race requires cgo; enable cgo by setting CGO_ENABLED=1\n",
+      "exit_status": 2,
+      "error": null
+    },
+    {
+      "command": [
+        "C:/Program Files/Git/bin/bash.exe",
+        "H:/orca/rea/site/antigravity/analysis/macos/transaction/ROLLBACK.sh",
+        "C:/WINDOWS/TEMP/artex-retry-rollback-NWX0H0/rollback-copy.md"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "C:\\WINDOWS\\TEMP\\artex-retry-rollback-NWX0H0\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "historical_four_roles_reopened_and_unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "bound_c3_sample_reopened",
+      "status": "passed",
+      "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d"
+    },
+    {
+      "name": "retry_trace_rebuilt_from_raw_bytes",
+      "status": "passed",
+      "functions": 74,
+      "verified_direct_calls": 555,
+      "indirect_sites": 73
+    },
+    {
+      "name": "direct_call_anchors_rechecked",
+      "status": "passed",
+      "count": 22
+    },
+    {
+      "name": "proto_transport_interface_table",
+      "status": "passed",
+      "offset": 205650872
+    },
+    {
+      "name": "selected_instruction_operands_and_raw_bytes_recorded",
+      "status": "passed",
+      "count": 20
+    },
+    {
+      "name": "reason_and_marker_strings_read_from_sample",
+      "status": "passed",
+      "reasons": 6
+    },
+    {
+      "name": "orchestrator_field_offsets_match_instruction_operands",
+      "status": "passed"
+    },
+    {
+      "name": "isolated_retry_usage_fixture_tests",
+      "status": "passed",
+      "passed": 25,
+      "retry_tests": 12,
+      "race_exit_status": 2
+    },
+    {
+      "name": "machine_readable_retry_contract_written",
+      "status": "passed",
+      "anchors": 22,
+      "instructions": 20
+    },
+    {
+      "name": "report_utf8_fences_links_and_offsets",
+      "status": "passed",
+      "local_links": 8
+    },
+    {
+      "name": "historical_rollback_executed_on_separate_copy",
+      "status": "passed"
+    },
+    {
+      "name": "historical_baseline_modified_rollback_outputs_repeated",
+      "status": "passed"
+    },
+    {
+      "name": "git_diff_check",
+      "status": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract-evidence.json",
+      "bytes": 151042,
+      "sha256": "8485a2c41add25c55a94675259ac9db63b375651095bd207e30d116d772bebf6"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.json",
+      "bytes": 25557,
+      "sha256": "ead952d799aa1a2f5cbea89dc53dac3e635d93a0e9e8752a541373438bddcbfb"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.md",
+      "bytes": 10019,
+      "sha256": "f124f47e110e3e9c1ae4390f5b0ec5659c8fc537af984c9419cc07af93c2fd82"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\C3-retry-contract.disasm.txt",
+      "bytes": 957840,
+      "sha256": "126f96209c989317a16d4f817e0b6dd8df256cf44029e1e903836dfd7d252e7a"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\trace-cli-retry-contract.mjs",
+      "bytes": 6999,
+      "sha256": "a00fb47d20806aa0b621bf823ec90c52ef4846a5255d1e991dcde76dde6f1ba3"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-retry-contract-delivery.mjs",
+      "bytes": 22762,
+      "sha256": "4ad6cccb37e8573a9d165d01b68e037bfd2cfdd90bc88a7c5e7f9c917ea3193f"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\retry.go",
+      "bytes": 17158,
+      "sha256": "f6fda3a840373d348bd2117f362139bf0a0bba0290627c70c70859328020b54b"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\retry_test.go",
+      "bytes": 13070,
+      "sha256": "021a7bc3cadda7d9494a7dd9aa431919950e56891c80e1f988b44409d0462462"
+    }
+  ],
+  "probes": [
+    {
+      "label": "BASELINE",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "MODIFIED",
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "ROLLBACK",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ],
+  "roles_reopened": {
+    "MODIFIED_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 18045,
+      "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+    },
+    "DIFF_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 30031,
+      "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+    },
+    "VERIFICATION": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 66082,
+      "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+    },
+    "ROLLBACK": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+    }
+  },
+  "contract": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.json",
+    "bytes": 25557,
+    "sha256": "ead952d799aa1a2f5cbea89dc53dac3e635d93a0e9e8752a541373438bddcbfb"
+  },
+  "official_client_executed": false,
+  "authenticated_end_to_end_tested": false,
+  "local_fixture_tested": true,
+  "runtime_hook_or_bridge_invoked": false,
+  "subway_source_refactored": false,
+  "runtime_resource_benchmark_performed": false,
+  "git_commit_or_push_performed": false,
+  "result": "C3 retry classifier chain bound through 22 direct-call anchors in 74 functions (555 direct CALLs); 12 isolated retry/usage fixture tests pass; no official runtime compatibility claim",
+  "next_executable_action": "Bind actual Subway source root and compare its request transformer, retry loop and usage accounting field by field against cli-codec-continuation-contract.json and cli-retry-contract.json; reconstruct cortex utils.isRetryableAPIError branch order only if the adapter needs it",
+  "corrected_errors": [
+    {
+      "exit_status": 0,
+      "source": "Fixture first named the second ClassifyTransportStatus flag byCodeOnly",
+      "correction": "Traced the caller: ClassifyAPIErrorStrictMidStream passes constant 1 (FILE 25556861); renamed to strictMidStream and bound tests to the production argument order"
+    }
+  ]
+}

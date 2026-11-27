@@ -1,0 +1,332 @@
+{
+  "date": "2026-11-27",
+  "task": "Bind Subway source and compare request transformer, retry loop and usage accounting against the C3 codec and retry contracts",
+  "active_object": "H:/orca/waysub/subway",
+  "subway_commit": "4dce3453f9bdb169eb5d05163ad048698050568b",
+  "previous_verification_sha256": "29fc8a9e082aa6458783d54d5e6c8501e70694303dcb9300f8d891207746559b",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "4dce3453f9bdb169eb5d05163ad048698050568b\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "4dce3453f9bdb169eb5d05163ad048698050568b:backend/internal/pkg/antigravity/gemini_types.go"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "599119618e44aae42c97142d0a168d6531f7b792\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "4dce3453f9bdb169eb5d05163ad048698050568b:backend/internal/pkg/antigravity/request_transformer.go"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "2006c0061210e22c91e48de86b1ed7936ca34b3e\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "4dce3453f9bdb169eb5d05163ad048698050568b:backend/internal/pkg/antigravity/stream_transformer.go"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "6b52ba882f93e56f26bd3939b3312047e33b1f2a\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "4dce3453f9bdb169eb5d05163ad048698050568b:backend/internal/pkg/antigravity/response_transformer.go"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "712234043442cf2bddecd6c9d27a9e0049aa5050\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "4dce3453f9bdb169eb5d05163ad048698050568b:backend/internal/service/antigravity_gateway_retry.go"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "e35a1339b511bec495926bb4c75c72b3f8e52d60\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "4dce3453f9bdb169eb5d05163ad048698050568b:backend/internal/service/antigravity_gateway_service.go"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "225960ffcb3e30cddbfed92ccd1ebe416126a9e8\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "4dce3453f9bdb169eb5d05163ad048698050568b:backend/internal/service/antigravity_gateway_streaming.go"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "e02541ed0d1557ea71b83cdb8a80afea039d0e51\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "4dce3453f9bdb169eb5d05163ad048698050568b:backend/internal/service/antigravity_gateway_claude.go"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "94359303ae9b916dc8f343d157ea6d151f52eace\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "C:/Program Files/Git/bin/bash.exe",
+        "H:/orca/rea/site/antigravity/analysis/macos/transaction/ROLLBACK.sh",
+        "C:/WINDOWS/TEMP/artex-subway-rollback-XWeFo1/rollback-copy.md"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "F:\\Program Files\\nodejs\\node.exe",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "C:\\WINDOWS\\TEMP\\artex-subway-rollback-XWeFo1\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "H:/orca/waysub/subway",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "H:\\orca\\rea",
+      "stdout": "",
+      "stderr": "",
+      "exit_status": 0,
+      "error": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "historical_four_roles_reopened_and_unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "subway_source_bound_clean",
+      "status": "passed",
+      "root": "H:/orca/waysub/subway",
+      "commit": "4dce3453f9bdb169eb5d05163ad048698050568b"
+    },
+    {
+      "name": "official_contracts_reopened",
+      "status": "passed",
+      "codec": {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-contract.json",
+        "bytes": 34569,
+        "sha256": "c15f9da0d786886ab6f78bc492e636eee5be6391e77d1bd511fe91e753f6af94"
+      },
+      "retry": {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.json",
+        "bytes": 25557,
+        "sha256": "ead952d799aa1a2f5cbea89dc53dac3e635d93a0e9e8752a541373438bddcbfb"
+      }
+    },
+    {
+      "name": "subway_line_anchors_rechecked",
+      "status": "passed",
+      "anchors": 23,
+      "files": 8
+    },
+    {
+      "name": "no_antigravity_continuation_in_subway",
+      "status": "passed",
+      "files_scanned": 31
+    },
+    {
+      "name": "machine_readable_diff_written",
+      "status": "passed",
+      "findings": 16
+    },
+    {
+      "name": "report_utf8_links_and_anchor_citations",
+      "status": "passed",
+      "local_links": 8
+    },
+    {
+      "name": "historical_rollback_executed_on_separate_copy",
+      "status": "passed"
+    },
+    {
+      "name": "historical_baseline_modified_rollback_outputs_repeated",
+      "status": "passed"
+    },
+    {
+      "name": "subway_still_clean_and_git_diff_check",
+      "status": "passed"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\subway-contract-diff.json",
+      "bytes": 10682,
+      "sha256": "5a726e3132e5053d8048ff1a7d8e3ca06e0be0241f8ef0ef6944b5b23d736711"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\subway-contract-diff.md",
+      "bytes": 6361,
+      "sha256": "178d0f5b79d1724cc20ac0decf60caaf95c35ef142044610963a2919e127469a"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-subway-contract-diff.mjs",
+      "bytes": 13849,
+      "sha256": "b5351df0ae982bc99b2538f5029272edeacea354b9debe2f0deb19af2360d4a2"
+    }
+  ],
+  "probes": [
+    {
+      "label": "BASELINE",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "MODIFIED",
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "ROLLBACK",
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ],
+  "roles_reopened": {
+    "MODIFIED_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 18045,
+      "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+    },
+    "DIFF_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 30031,
+      "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+    },
+    "VERIFICATION": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 66082,
+      "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+    },
+    "ROLLBACK": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+    }
+  },
+  "official_client_executed": false,
+  "authenticated_end_to_end_tested": false,
+  "subway_source_refactored": false,
+  "subway_built_or_run": false,
+  "git_commit_or_push_performed": false,
+  "result": "Subway 4dce345 compared with C3 contracts through 23 line anchors in 8 files: usage snapshot semantics match; continuation and mid-stream resume missing; requestId, retry statuses and tool-ID fallback differ",
+  "next_executable_action": "Recover the response-side continuation token wire field in C3, then add continuationToken request/response support and a per-generation orchestrator to the CCPAClient prototype behind the existing usage snapshot path"
+}

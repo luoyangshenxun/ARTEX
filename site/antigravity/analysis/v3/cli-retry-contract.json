@@ -1,0 +1,684 @@
+{
+  "date": "2026-11-27",
+  "sample": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+    "sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d"
+  },
+  "evidence": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract-evidence.json",
+    "bytes": 151042,
+    "sha256": "8485a2c41add25c55a94675259ac9db63b375651095bd207e30d116d772bebf6"
+  },
+  "classifier_chain": [
+    "continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream -> continuation.(*Orchestrator).evaluateLegEnd",
+    "continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream -> continuation.sleepForMidStreamRetry",
+    "continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg -> continuation.(*Orchestrator).evaluateDialError",
+    "continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg -> continuation.sleepForMidStreamRetry",
+    "continuation.(*Orchestrator).evaluateLegEnd -> continuation.isContinuationBudgetExhaustedError",
+    "continuation.(*Orchestrator).evaluateLegEnd -> continuation.(*Orchestrator).canResumeOnError",
+    "continuation.(*Orchestrator).canResumeOnError -> transports.IsResourceExhaustedError",
+    "continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream.func1 -> continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError",
+    "continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg.func1 -> continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError",
+    "continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError -> transports.IsResourceExhaustedError",
+    "continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError -> transports.ExtractRetryDelay",
+    "codeassistclient.(*ccpaHTTPTransport).ClassifyTransportError -> transports.WithCapacityRetryAllowed",
+    "codeassistclient.(*ccpaHTTPTransport).ClassifyTransportError -> ccpahttp.(*Transport).ClassifyTransportError",
+    "ccpahttp.(*Transport).ClassifyTransportError -> utils.ClassifyAPIErrorStrictMidStream",
+    "utils.ClassifyAPIErrorStrictMidStream -> utils.isRetryableAPIError",
+    "utils.isRetryableAPIError -> utils.isMidStreamError",
+    "utils.isRetryableAPIError -> transports.ClassifyTransportStatus",
+    "transports.ClassifyTransportStatus -> transports.classifyTransportStatus",
+    "transports.ClassifyTransportStatus -> transports.applyRetryDelay",
+    "transports.classifyTransportStatus -> transports.AllowsRateLimitExceededHTTPStatus",
+    "transports.classifyTransportStatus -> transports.hasErrorInfoReason",
+    "transports.applyRetryDelay -> transports.ExtractRetryDelay"
+  ],
+  "classifier_arguments": {
+    "strict": "ccpahttp transport config byte +0x78 (0 when config is nil), FILE 30500590",
+    "strict_mid_stream": "constant 1 from ClassifyAPIErrorStrictMidStream, FILE 25556861",
+    "assume_mid_stream": "cortex utils.isMidStreamError(err) result, CALL 25566136",
+    "naming": "inferred from caller symbols and branch use"
+  },
+  "http_status_codes": {
+    "400": 3,
+    "401": 16,
+    "403": 7,
+    "404": 5,
+    "408": 4,
+    "409": 10,
+    "412": 9,
+    "429": 8,
+    "499": 1,
+    "500": 13,
+    "501": 12,
+    "502": 14,
+    "503": 14,
+    "504": 4,
+    "other": 2
+  },
+  "transport_status": {
+    "terminal_http_4xx_except": [
+      408,
+      429
+    ],
+    "rate_limit_allowed_codes": [
+      4,
+      8,
+      14
+    ],
+    "rate_limit_allowed_non_strict_only": [
+      13
+    ],
+    "by_code": {
+      "4": "deadline",
+      "8": "overloaded",
+      "13": "internal unless strict",
+      "14": "unreachable"
+    },
+    "mid_stream_codes": [
+      4,
+      8,
+      13,
+      14
+    ],
+    "reasons": {
+      "stream_interrupted": {
+        "offset": 77203562,
+        "bytes": 73,
+        "value": "The stream was interrupted. Please continue the task you were working on."
+      },
+      "deadline": {
+        "offset": 77478488,
+        "bytes": 138,
+        "value": "Shorten your output to avoid hitting the context deadline timeout again. If you've failed multiple times, generate an even shorter output."
+      },
+      "overloaded": {
+        "offset": 77242963,
+        "bytes": 77,
+        "value": "The model API is currently overloaded and may experience intermittent errors."
+      },
+      "internal": {
+        "offset": 76581225,
+        "bytes": 40,
+        "value": "The model encountered an internal error."
+      },
+      "unreachable": {
+        "offset": 76423366,
+        "bytes": 35,
+        "value": "The model is currently unreachable."
+      },
+      "rate_limit_reason": {
+        "offset": 75531183,
+        "bytes": 19,
+        "value": "RATE_LIMIT_EXCEEDED"
+      }
+    },
+    "retry_info_ceiling_seconds": 240
+  },
+  "resume": {
+    "requires": [
+      "!hasUncheckpointedChunks",
+      "len(latestContinuationToken) > 0",
+      "no finish reason or suppressedMaxTokensReason",
+      "maxContinuationAttempts > 0",
+      "continuationCount <= maxContinuationAttempts",
+      "midStreamRetryCount < maxMidStreamRetries",
+      "ctx.Err() == nil",
+      "err is not io.EOF or context.Canceled",
+      "not ResourceExhausted",
+      "classifier retryable",
+      "delay <= 60s"
+    ],
+    "delay": "max(transport classification delay, RetryInfo delay)",
+    "backoff": "d = min(base << clamp(attempt-1, 0, 6), 5s); d = d/2 + rand[0, d/2); wait = max(d, classifier delay)",
+    "token_carry_on_mid_stream_resume": "checkpointThinkingTokens / checkpointResponseTokens",
+    "token_carry_on_max_tokens_continuation": "leg thinkingTokens / responseTokens",
+    "retry_count_reset": "new continuation token different from latestContinuationToken",
+    "empty_resumed_leg_eof": "returns lastMidStreamErr or io.ErrUnexpectedEOF",
+    "budget_exhausted": {
+      "codes": [
+        3,
+        11
+      ],
+      "markers": [
+        {
+          "offset": 75368165,
+          "bytes": 17,
+          "value": "max_output_tokens"
+        },
+        {
+          "offset": 76033534,
+          "bytes": 26,
+          "value": "has already been exhausted"
+        },
+        {
+          "offset": 77119445,
+          "bytes": 66,
+          "value": "the input token count exceeds the maximum number of tokens allowed"
+        },
+        {
+          "offset": 76524369,
+          "bytes": 38,
+          "value": "more than the max tokens limit allowed"
+        }
+      ],
+      "applies_after": "continuationCount > 0 or resumingFromMidStreamError",
+      "result": "synthetic MAX_TOKENS end"
+    }
+  },
+  "usage": {
+    "snapshot_is_cumulative": true,
+    "input": "max(prompt - cached, 0) from the first leg, reused by later legs",
+    "output": "prior legs + current leg thinking/response tokens",
+    "total": "output + input + cache",
+    "suppress_finish_reason": "continuable finish kind 1 or 2 below initialMaxOutputTokens"
+  },
+  "markers": {
+    "hard_quota": [
+      {
+        "offset": 74373888,
+        "bytes": 7,
+        "value": "per day"
+      },
+      {
+        "offset": 74241118,
+        "bytes": 5,
+        "value": "daily"
+      },
+      {
+        "offset": 75198624,
+        "bytes": 15,
+        "value": "billing account"
+      },
+      {
+        "offset": 75917473,
+        "bytes": 24,
+        "value": "individual quota reached"
+      }
+    ],
+    "plain_text_502": [
+      "502 bad gateway",
+      "502: bad gateway",
+      "http 502",
+      "status 502",
+      "code 502)",
+      "code: 502"
+    ],
+    "budget_exhausted": [
+      {
+        "offset": 75368165,
+        "bytes": 17,
+        "value": "max_output_tokens"
+      },
+      {
+        "offset": 76033534,
+        "bytes": 26,
+        "value": "has already been exhausted"
+      },
+      {
+        "offset": 77119445,
+        "bytes": 66,
+        "value": "the input token count exceeds the maximum number of tokens allowed"
+      },
+      {
+        "offset": 76524369,
+        "bytes": 38,
+        "value": "more than the max tokens limit allowed"
+      }
+    ],
+    "gemini_quota": [
+      "resource_exhausted",
+      "resourceexhausted"
+    ]
+  },
+  "orchestrator_fields": {
+    "latestContinuationToken": {
+      "offset": 0,
+      "type": "*[]uint8"
+    },
+    "initialInputTokens": {
+      "offset": 24,
+      "type": "*uint64"
+    },
+    "initialCacheReadTokens": {
+      "offset": 32,
+      "type": "*uint64"
+    },
+    "priorLegsThinkingTokens": {
+      "offset": 40,
+      "type": "*uint64"
+    },
+    "priorLegsResponseTokens": {
+      "offset": 48,
+      "type": "*uint64"
+    },
+    "leg": {
+      "offset": 56,
+      "type": "*continuation.legState"
+    },
+    "lastUsage": {
+      "offset": 96,
+      "type": "*continuation.UsageSnapshot"
+    },
+    "maxContinuationAttempts": {
+      "offset": 152,
+      "type": "*int"
+    },
+    "continuationCount": {
+      "offset": 160,
+      "type": "*int"
+    },
+    "maxMidStreamRetries": {
+      "offset": 168,
+      "type": "*int"
+    },
+    "midStreamRetryCount": {
+      "offset": 176,
+      "type": "*int"
+    },
+    "midStreamRetryBaseBackoff": {
+      "offset": 184,
+      "type": "*time.Duration"
+    },
+    "initialMaxOutputTokens": {
+      "offset": 192,
+      "type": "*int32"
+    },
+    "lastMidStreamErr": {
+      "offset": 200,
+      "type": "*error"
+    },
+    "hasPriorLeg": {
+      "offset": 216,
+      "type": "*bool"
+    },
+    "hasInitialInputTokens": {
+      "offset": 217,
+      "type": "*bool"
+    },
+    "hasLastUsage": {
+      "offset": 218,
+      "type": "*bool"
+    },
+    "suppressedMaxTokensReason": {
+      "offset": 219,
+      "type": "*bool"
+    },
+    "hasUncheckpointedChunks": {
+      "offset": 220,
+      "type": "*bool"
+    },
+    "resumingFromMidStreamError": {
+      "offset": 221,
+      "type": "*bool"
+    }
+  },
+  "leg_fields": {
+    "thinkingTokens": {
+      "offset": 0,
+      "type": "*uint64"
+    },
+    "responseTokens": {
+      "offset": 8,
+      "type": "*uint64"
+    },
+    "checkpointThinkingTokens": {
+      "offset": 16,
+      "type": "*uint64"
+    },
+    "checkpointResponseTokens": {
+      "offset": 24,
+      "type": "*uint64"
+    },
+    "lastFinishReason": {
+      "offset": 32,
+      "type": "*continuation.FinishReasonKind"
+    },
+    "hasCheckpoint": {
+      "offset": 33,
+      "type": "*bool"
+    },
+    "sawCandidate": {
+      "offset": 34,
+      "type": "*bool"
+    }
+  },
+  "anchors": [
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream",
+      "instruction_offset": 30474755,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+      "target_offset": 30378912,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream",
+      "instruction_offset": 30475374,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.sleepForMidStreamRetry",
+      "target_offset": 30380736,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg",
+      "instruction_offset": 30473754,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateDialError",
+      "target_offset": 30380160,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg",
+      "instruction_offset": 30474257,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.sleepForMidStreamRetry",
+      "target_offset": 30380736,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+      "instruction_offset": 30379620,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.isContinuationBudgetExhaustedError",
+      "target_offset": 30381376,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+      "instruction_offset": 30379766,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+      "target_offset": 30378464,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+      "instruction_offset": 30378729,
+      "target": "google3/third_party/jetski/model_api/transports/transports.IsResourceExhaustedError",
+      "target_offset": 22165984,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream.func1",
+      "instruction_offset": 30470028,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError",
+      "target_offset": 30472448,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg.func1",
+      "instruction_offset": 30469932,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError",
+      "target_offset": 30472448,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError",
+      "instruction_offset": 30472521,
+      "target": "google3/third_party/jetski/model_api/transports/transports.IsResourceExhaustedError",
+      "target_offset": 22165984,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError",
+      "instruction_offset": 30472619,
+      "target": "google3/third_party/jetski/model_api/transports/transports.ExtractRetryDelay",
+      "target_offset": 22166400,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).ClassifyTransportError",
+      "instruction_offset": 38876585,
+      "target": "google3/third_party/jetski/model_api/transports/transports.WithCapacityRetryAllowed",
+      "target_offset": 22165728,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).ClassifyTransportError",
+      "instruction_offset": 38876608,
+      "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).ClassifyTransportError",
+      "target_offset": 30500512,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).ClassifyTransportError",
+      "instruction_offset": 30500622,
+      "target": "google3/third_party/jetski/cortex/utils/utils.ClassifyAPIErrorStrictMidStream",
+      "target_offset": 25556800,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/cortex/utils/utils.ClassifyAPIErrorStrictMidStream",
+      "instruction_offset": 25556866,
+      "target": "google3/third_party/jetski/cortex/utils/utils.isRetryableAPIError",
+      "target_offset": 25557888,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/cortex/utils/utils.isRetryableAPIError",
+      "instruction_offset": 25566136,
+      "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+      "target_offset": 25549120,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/cortex/utils/utils.isRetryableAPIError",
+      "instruction_offset": 25566176,
+      "target": "google3/third_party/jetski/model_api/transports/transports.ClassifyTransportStatus",
+      "target_offset": 22166976,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/transports/transports.ClassifyTransportStatus",
+      "instruction_offset": 22167042,
+      "target": "google3/third_party/jetski/model_api/transports/transports.classifyTransportStatus",
+      "target_offset": 22167776,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/transports/transports.ClassifyTransportStatus",
+      "instruction_offset": 22167266,
+      "target": "google3/third_party/jetski/model_api/transports/transports.applyRetryDelay",
+      "target_offset": 22168832,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/transports/transports.classifyTransportStatus",
+      "instruction_offset": 22168111,
+      "target": "google3/third_party/jetski/model_api/transports/transports.AllowsRateLimitExceededHTTPStatus",
+      "target_offset": 22166624,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/transports/transports.classifyTransportStatus",
+      "instruction_offset": 22168160,
+      "target": "google3/third_party/jetski/model_api/transports/transports.hasErrorInfoReason",
+      "target_offset": 22171008,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/transports/transports.applyRetryDelay",
+      "instruction_offset": 22168914,
+      "target": "google3/third_party/jetski/model_api/transports/transports.ExtractRetryDelay",
+      "target_offset": 22166400,
+      "opcode": "E8"
+    }
+  ],
+  "instructions": [
+    {
+      "offset": 30378502,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+      "instruction": "cmp byte ptr [rax+0xdc], 0x0",
+      "hex": "80b8dc00000000",
+      "meaning": "reject resume with hasUncheckpointedChunks"
+    },
+    {
+      "offset": 30378511,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+      "instruction": "cmp qword ptr [rax+0x8], 0x0",
+      "hex": "4883780800",
+      "meaning": "reject resume without latestContinuationToken"
+    },
+    {
+      "offset": 30378560,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+      "instruction": "cmp qword ptr [rax+0xa0], rdx",
+      "hex": "483990a0000000",
+      "meaning": "continuationCount against maxContinuationAttempts"
+    },
+    {
+      "offset": 30378576,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+      "instruction": "cmp qword ptr [rax+0xa8], rdx",
+      "hex": "483990a8000000",
+      "meaning": "maxMidStreamRetries against midStreamRetryCount"
+    },
+    {
+      "offset": 30378767,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+      "instruction": "mov rcx, 0xdf8475800",
+      "hex": "48b9005847f80d000000",
+      "meaning": "60 second resume delay ceiling"
+    },
+    {
+      "offset": 30379296,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+      "instruction": "cmp r9, r10",
+      "hex": "4d39d1",
+      "meaning": "initialMaxOutputTokens against used output tokens"
+    },
+    {
+      "offset": 30379309,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+      "instruction": "add r9, qword ptr [rax+0x38]",
+      "hex": "4c034838",
+      "meaning": "MAX_TOKENS continuation carries full leg thinking tokens"
+    },
+    {
+      "offset": 30379790,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+      "instruction": "inc qword ptr [rdx+0xb0]",
+      "hex": "48ff82b0000000",
+      "meaning": "increment midStreamRetryCount on resume"
+    },
+    {
+      "offset": 30379877,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+      "instruction": "mov r9, qword ptr [rdx+0x48]",
+      "hex": "4c8b4a48",
+      "meaning": "mid-stream resume carries checkpoint thinking tokens"
+    },
+    {
+      "offset": 30381575,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.isContinuationBudgetExhaustedError",
+      "instruction": "cmp ecx, 0xb",
+      "hex": "83f90b",
+      "meaning": "budget error requires InvalidArgument or OutOfRange"
+    },
+    {
+      "offset": 30377752,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "instruction": "movq qword ptr [rax+0xb0], xmm15",
+      "hex": "66440fd6b8b0000000",
+      "meaning": "new checkpoint token resets midStreamRetryCount"
+    },
+    {
+      "offset": 30378053,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "instruction": "mov qword ptr [rax+0x18], rbx",
+      "hex": "48895818",
+      "meaning": "pin first-leg input tokens"
+    },
+    {
+      "offset": 30378396,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "instruction": "mov byte ptr [rax+0xdb], 0x1",
+      "hex": "c680db00000001",
+      "meaning": "suppress continuable MAX_TOKENS finish reason"
+    },
+    {
+      "offset": 30380879,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.sleepForMidStreamRetry",
+      "instruction": "cmp rcx, 0x6",
+      "hex": "4883f906",
+      "meaning": "backoff shift ceiling"
+    },
+    {
+      "offset": 30380895,
+      "function": "google3/third_party/jetski/model_api/common/continuation/continuation.sleepForMidStreamRetry",
+      "instruction": "mov rdx, 0x12a05f200",
+      "hex": "48ba00f2052a01000000",
+      "meaning": "5 second backoff ceiling"
+    },
+    {
+      "offset": 22166930,
+      "function": "google3/third_party/jetski/model_api/transports/transports.AllowsRateLimitExceededHTTPStatus",
+      "instruction": "cmp eax, 0xd",
+      "hex": "83f80d",
+      "meaning": "strict mode excludes Internal from rate-limit statuses"
+    },
+    {
+      "offset": 22167953,
+      "function": "google3/third_party/jetski/model_api/transports/transports.classifyTransportStatus",
+      "instruction": "cmp rcx, 0x64",
+      "hex": "4883f964",
+      "meaning": "HTTP 4xx window"
+    },
+    {
+      "offset": 22168923,
+      "function": "google3/third_party/jetski/model_api/transports/transports.applyRetryDelay",
+      "instruction": "mov rdx, 0x37e11d6000",
+      "hex": "48ba00601de137000000",
+      "meaning": "240 second RetryInfo ceiling"
+    },
+    {
+      "offset": 30500590,
+      "function": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).ClassifyTransportError",
+      "instruction": "movzx edx, byte ptr [rax+0x78]",
+      "hex": "0fb65078",
+      "meaning": "transport config flag passed as strict"
+    },
+    {
+      "offset": 25556861,
+      "function": "google3/third_party/jetski/cortex/utils/utils.ClassifyAPIErrorStrictMidStream",
+      "instruction": "mov edi, 0x1",
+      "hex": "bf01000000",
+      "meaning": "ClassifyAPIErrorStrictMidStream fixes strictMidStream"
+    }
+  ],
+  "fixture": {
+    "path": [
+      {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\retry.go",
+        "bytes": 17158,
+        "sha256": "f6fda3a840373d348bd2117f362139bf0a0bba0290627c70c70859328020b54b"
+      },
+      {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\retry_test.go",
+        "bytes": 13070,
+        "sha256": "021a7bc3cadda7d9494a7dd9aa431919950e56891c80e1f988b44409d0462462"
+      }
+    ],
+    "tests": [
+      "TestHTTPStatusCanonicalCodes",
+      "TestTransportStatusClassification",
+      "TestQuotaAndBudgetMessages",
+      "TestStreamRetryClassifierRejectsQuotaAndTakesLargestDelay",
+      "TestMidStreamBackoffBounds",
+      "TestMidStreamResumeCountsOnlyCheckpointedUsage",
+      "TestUncheckpointedOutputIsNotResumed",
+      "TestResumeRejections",
+      "TestEOFOnResumedLegWithoutCandidateResurfacesError",
+      "TestMaxTokensContinuationAndSuppression",
+      "TestOutputBudgetStopsContinuation",
+      "TestBudgetExhaustedAfterContinuationEmitsSyntheticMaxTokens"
+    ]
+  },
+  "implementation_status": {
+    "isolated_fixture_added": true,
+    "official_client_executed": false,
+    "subway_source_refactored": false
+  },
+  "limitations": [
+    "Static machine-code reconstruction, not a runtime capture.",
+    "cortex utils.isRetryableAPIError (10080 bytes) is recorded by direct calls and literals only; its branch order is not reconstructed or implemented.",
+    "Fixture parameter names for ClassifyTransportStatus are inferred.",
+    "FinishReasonKind values 1 and 2 are not mapped to proto enum names in this round.",
+    "Fixture tests prove agreement with these recorded rules, not official runtime compatibility."
+  ]
+}

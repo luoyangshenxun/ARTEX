@@ -1,0 +1,4484 @@
+{
+  "date": "2026-11-27",
+  "sample": "C3",
+  "file": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+  "sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+  "official_client_executed": false,
+  "authenticated_end_to_end_tested": false,
+  "functions": [
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.CallMetadata.Clone",
+      "address": 5390876672,
+      "offset": 22164992,
+      "size": 352,
+      "sha256": "48433ea969e90d54ca05651f487fb4991a7aa36a69c3e79572f624321de87195",
+      "calls": [
+        {
+          "instruction_offset": 22165142,
+          "target": "maps.clone",
+          "target_address": 5369290784,
+          "target_offset": 579104
+        },
+        {
+          "instruction_offset": 22165205,
+          "target": "maps.clone",
+          "target_address": 5369290784,
+          "target_offset": 579104
+        },
+        {
+          "instruction_offset": 22165312,
+          "target": "runtime.panicdottypeE",
+          "target_address": 5368843136,
+          "target_offset": 131456
+        },
+        {
+          "instruction_offset": 22165327,
+          "target": "runtime.panicdottypeE",
+          "target_address": 5368843136,
+          "target_offset": 131456
+        },
+        {
+          "instruction_offset": 22165333,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.CallMetadata.ReportUsage",
+      "address": 5390877024,
+      "offset": 22165344,
+      "size": 256,
+      "sha256": "90d9a7e285966f398f2b6d3266093d297a6c7344bf7d9f9e62e7f900644ec849",
+      "calls": [
+        {
+          "instruction_offset": 22165529,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 22165472,
+          "instruction": "call r11"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*capacityRetryAllowedError).Error",
+      "address": 5390877280,
+      "offset": 22165600,
+      "size": 64,
+      "sha256": "bbdd9dbf58a98c893b289f79867721ae41e346389feb8c1ef605ea70c2bd9db1",
+      "calls": [
+        {
+          "instruction_offset": 22165634,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 22165625,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*capacityRetryAllowedError).Unwrap",
+      "address": 5390877344,
+      "offset": 22165664,
+      "size": 32,
+      "sha256": "9c4d9a34ce768fe1e74048ca18f54ab39c71f5dd3b0a0a4f4c3fba2db20ee492",
+      "calls": [],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*capacityRetryAllowedError).ShouldRetryModelCapacityExhausted",
+      "address": 5390877376,
+      "offset": 22165696,
+      "size": 32,
+      "sha256": "f28fdfa287faf5c8b71316916506104435197ae2b40ed8f32b0bddc1c4e7002d",
+      "calls": [],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.WithCapacityRetryAllowed",
+      "address": 5390877408,
+      "offset": 22165728,
+      "size": 256,
+      "sha256": "eb5edbafd7a4f46a0e40602efc93d2cc1aed6124984070f629206ada1b94af0f",
+      "calls": [
+        {
+          "instruction_offset": 22165796,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 22165824,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22165850,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 22165879,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 22165937,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.IsResourceExhaustedError",
+      "address": 5390877664,
+      "offset": 22165984,
+      "size": 416,
+      "sha256": "82bb2d7e875a86eef14a55169f6d2a706ae3d0d99be4766c9dd3fd819ecbaae3",
+      "calls": [
+        {
+          "instruction_offset": 22166048,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22166080,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22166144,
+          "target": "google3/third_party/golang/grpc/status/status.FromError",
+          "target_address": 5374263840,
+          "target_offset": 5552160
+        },
+        {
+          "instruction_offset": 22166250,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22166280,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22166318,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).CanonicalCode",
+          "target_address": 5390884704,
+          "target_offset": 22173024
+        },
+        {
+          "instruction_offset": 22166349,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.ExtractRetryDelay",
+      "address": 5390878080,
+      "offset": 22166400,
+      "size": 224,
+      "sha256": "b4be93bb25f82929c70c79af182521c24f8c65781fdb0b8fb081000dc078711c",
+      "calls": [
+        {
+          "instruction_offset": 22166469,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22166499,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22166521,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).RetryDelay",
+          "target_address": 5390885376,
+          "target_offset": 22173696
+        },
+        {
+          "instruction_offset": 22166539,
+          "target": "google3/third_party/jetski/model_api/transports/transports.extractStatusDetails",
+          "target_address": 5390886656,
+          "target_offset": 22174976
+        },
+        {
+          "instruction_offset": 22166560,
+          "target": "google3/google/protobuf/duration_go_proto.(*Duration).AsDuration",
+          "target_address": 5372375904,
+          "target_offset": 3664224
+        },
+        {
+          "instruction_offset": 22166594,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.AllowsRateLimitExceededHTTPStatus",
+      "address": 5390878304,
+      "offset": 22166624,
+      "size": 352,
+      "sha256": "4dbad8fc4b2f1b5924edc8f06a20db67abc8e5e56948568f2aa78dad1df88a59",
+      "calls": [],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.ClassifyTransportStatus",
+      "address": 5390878656,
+      "offset": 22166976,
+      "size": 800,
+      "sha256": "b9d292826d9367f05c371a220a3cb7ff4873ee2cdc5fdf164d19e950e1577de6",
+      "calls": [
+        {
+          "instruction_offset": 22167042,
+          "target": "google3/third_party/jetski/model_api/transports/transports.classifyTransportStatus",
+          "target_address": 5390879456,
+          "target_offset": 22167776
+        },
+        {
+          "instruction_offset": 22167188,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsMidStreamError",
+          "target_address": 5390886208,
+          "target_offset": 22174528
+        },
+        {
+          "instruction_offset": 22167266,
+          "target": "google3/third_party/jetski/model_api/transports/transports.applyRetryDelay",
+          "target_address": 5390880512,
+          "target_offset": 22168832
+        },
+        {
+          "instruction_offset": 22167467,
+          "target": "google3/third_party/jetski/model_api/transports/transports.applyRetryDelay",
+          "target_address": 5390880512,
+          "target_offset": 22168832
+        },
+        {
+          "instruction_offset": 22167714,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.classifyTransportStatus",
+      "address": 5390879456,
+      "offset": 22167776,
+      "size": 1056,
+      "sha256": "0c5c565cf69dfcee4d064bc92c393a6b173497ef5f5c3fab3e4eb0a8cbc334da",
+      "calls": [
+        {
+          "instruction_offset": 22167861,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22167897,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22167936,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).HTTPStatusCode",
+          "target_address": 5390885888,
+          "target_offset": 22174208
+        },
+        {
+          "instruction_offset": 22168032,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).CanonicalCode",
+          "target_address": 5390884704,
+          "target_offset": 22173024
+        },
+        {
+          "instruction_offset": 22168111,
+          "target": "google3/third_party/jetski/model_api/transports/transports.AllowsRateLimitExceededHTTPStatus",
+          "target_address": 5390878304,
+          "target_offset": 22166624
+        },
+        {
+          "instruction_offset": 22168160,
+          "target": "google3/third_party/jetski/model_api/transports/transports.hasErrorInfoReason",
+          "target_address": 5390882688,
+          "target_offset": 22171008
+        },
+        {
+          "instruction_offset": 22168263,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsMidStreamError",
+          "target_address": 5390886208,
+          "target_offset": 22174528
+        },
+        {
+          "instruction_offset": 22168786,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.applyRetryDelay",
+      "address": 5390880512,
+      "offset": 22168832,
+      "size": 352,
+      "sha256": "1e56241e27c0ff269b60c34e847df0eb1f118e63784376d3cdb2a633f2016bd7",
+      "calls": [
+        {
+          "instruction_offset": 22168914,
+          "target": "google3/third_party/jetski/model_api/transports/transports.ExtractRetryDelay",
+          "target_address": 5390878080,
+          "target_offset": 22166400
+        },
+        {
+          "instruction_offset": 22169108,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.IsHardQuotaExhaustedMessage",
+      "address": 5390880864,
+      "offset": 22169184,
+      "size": 224,
+      "sha256": "5c154e5c716899b271afcc026d72b5309578fd5353a4a0e778b86b66157a9380",
+      "calls": [
+        {
+          "instruction_offset": 22169207,
+          "target": "strings.ToLower",
+          "target_address": 5370159040,
+          "target_offset": 1447360
+        },
+        {
+          "instruction_offset": 22169234,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22169273,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22169317,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22169357,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22169380,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.HasTransportHardQuotaStatus",
+      "address": 5390881088,
+      "offset": 22169408,
+      "size": 416,
+      "sha256": "ba6619ecb47a3d0c9411eda46751e5bbe06712ac346046421de4e2b39d652c89",
+      "calls": [
+        {
+          "instruction_offset": 22169454,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22169484,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22169625,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsHardQuotaExhaustedMessage",
+          "target_address": 5390880864,
+          "target_offset": 22169184
+        },
+        {
+          "instruction_offset": 22169700,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22169730,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22169793,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 22169601,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.isGeminiAPIQuotaError",
+      "address": 5390881504,
+      "offset": 22169824,
+      "size": 256,
+      "sha256": "917074c57321a2426968b4ad878931adac00a09c90524de3dd9ea234fc34dd85",
+      "calls": [
+        {
+          "instruction_offset": 22169890,
+          "target": "strings.ToLower",
+          "target_address": 5370159040,
+          "target_offset": 1447360
+        },
+        {
+          "instruction_offset": 22169910,
+          "target": "google3/third_party/jetski/model_api/transports/transports.hasGeminiAPIQuotaMarker",
+          "target_address": 5390881760,
+          "target_offset": 22170080
+        },
+        {
+          "instruction_offset": 22169941,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22169973,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170000,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsResourceExhaustedError",
+          "target_address": 5390877664,
+          "target_offset": 22165984
+        },
+        {
+          "instruction_offset": 22170029,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 22169888,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.hasGeminiAPIQuotaMarker",
+      "address": 5390881760,
+      "offset": 22170080,
+      "size": 256,
+      "sha256": "dec402f3c826a37841433bb81c0d6686ff2fb1b2492a747e65f36b0bd3379533",
+      "calls": [
+        {
+          "instruction_offset": 22170177,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170215,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170254,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170294,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.IsPlainText502Error",
+      "address": 5390882016,
+      "offset": 22170336,
+      "size": 352,
+      "sha256": "f2e5f34bbe5ddb49d98880020071cda2426bb7599d64c5baf92e4ce9b897cad6",
+      "calls": [
+        {
+          "instruction_offset": 22170386,
+          "target": "strings.ToLower",
+          "target_address": 5370159040,
+          "target_offset": 1447360
+        },
+        {
+          "instruction_offset": 22170413,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170452,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170497,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170536,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170580,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170624,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170656,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 22170384,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.IsIncompleteEnvelopeUnexpectedEOF",
+      "address": 5390882368,
+      "offset": 22170688,
+      "size": 320,
+      "sha256": "887a89db66be9159943fa9bf8d56af90a82b905c75582884cb656eb29a0ee12d",
+      "calls": [
+        {
+          "instruction_offset": 22170756,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 22170787,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22170817,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22170866,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).HTTPStatusCode",
+          "target_address": 5390885888,
+          "target_offset": 22174208
+        },
+        {
+          "instruction_offset": 22170897,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).CanonicalCode",
+          "target_address": 5390884704,
+          "target_offset": 22173024
+        },
+        {
+          "instruction_offset": 22170920,
+          "target": "google3/third_party/golang/grpc/status/status.FromError",
+          "target_address": 5374263840,
+          "target_offset": 5552160
+        },
+        {
+          "instruction_offset": 22170982,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 22170742,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.hasErrorInfoReason",
+      "address": 5390882688,
+      "offset": 22171008,
+      "size": 544,
+      "sha256": "75a2a5ae54deb353859652c1435059f646388c42bf6c46fe322b71ba554d72d0",
+      "calls": [
+        {
+          "instruction_offset": 22171072,
+          "target": "google3/third_party/golang/grpc/status/status.FromError",
+          "target_address": 5374263840,
+          "target_offset": 5552160
+        },
+        {
+          "instruction_offset": 22171085,
+          "target": "google3/third_party/golang/grpc/internal/status/status.(*Status).Details",
+          "target_address": 5374262176,
+          "target_offset": 5550496
+        },
+        {
+          "instruction_offset": 22171191,
+          "target": "runtime.memequal",
+          "target_address": 5368763328,
+          "target_offset": 51648
+        },
+        {
+          "instruction_offset": 22171252,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22171282,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22171377,
+          "target": "runtime.memequal",
+          "target_address": 5368763328,
+          "target_offset": 51648
+        },
+        {
+          "instruction_offset": 22171426,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22171456,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22171520,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).Error",
+      "address": 5390883232,
+      "offset": 22171552,
+      "size": 1440,
+      "sha256": "5062714a4d75115fa0454465bd4f68c7010fc97f5fe8b7ee8e5a9171f2a0b003",
+      "calls": [
+        {
+          "instruction_offset": 22172000,
+          "target": "runtime.convT32",
+          "target_address": 5368844000,
+          "target_offset": 132320
+        },
+        {
+          "instruction_offset": 22172034,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 22172072,
+          "target": "runtime.convTstring",
+          "target_address": 5369287808,
+          "target_offset": 576128
+        },
+        {
+          "instruction_offset": 22172118,
+          "target": "fmt.Sprintf",
+          "target_address": 5370049760,
+          "target_offset": 1338080
+        },
+        {
+          "instruction_offset": 22172185,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 22172229,
+          "target": "runtime.convTstring",
+          "target_address": 5369287808,
+          "target_offset": 576128
+        },
+        {
+          "instruction_offset": 22172288,
+          "target": "fmt.Sprintf",
+          "target_address": 5370049760,
+          "target_offset": 1338080
+        },
+        {
+          "instruction_offset": 22172328,
+          "target": "runtime.convT32",
+          "target_address": 5368844000,
+          "target_offset": 132320
+        },
+        {
+          "instruction_offset": 22172372,
+          "target": "runtime.convTstring",
+          "target_address": 5369287808,
+          "target_offset": 576128
+        },
+        {
+          "instruction_offset": 22172427,
+          "target": "fmt.Sprintf",
+          "target_address": 5370049760,
+          "target_offset": 1338080
+        },
+        {
+          "instruction_offset": 22172528,
+          "target": "runtime.memequal",
+          "target_address": 5368763328,
+          "target_offset": 51648
+        },
+        {
+          "instruction_offset": 22172585,
+          "target": "runtime.concatstring3",
+          "target_address": 5369170816,
+          "target_offset": 459136
+        },
+        {
+          "instruction_offset": 22172672,
+          "target": "runtime.convT32",
+          "target_address": 5368844000,
+          "target_offset": 132320
+        },
+        {
+          "instruction_offset": 22172712,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 22172768,
+          "target": "fmt.Sprintf",
+          "target_address": 5370049760,
+          "target_offset": 1338080
+        },
+        {
+          "instruction_offset": 22172800,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 22172855,
+          "target": "fmt.Sprintf",
+          "target_address": 5370049760,
+          "target_offset": 1338080
+        },
+        {
+          "instruction_offset": 22172887,
+          "target": "runtime.convT32",
+          "target_address": 5368844000,
+          "target_offset": 132320
+        },
+        {
+          "instruction_offset": 22172942,
+          "target": "fmt.Sprintf",
+          "target_address": 5370049760,
+          "target_offset": 1338080
+        },
+        {
+          "instruction_offset": 22172972,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 22172480,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 22172957,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).Unwrap",
+      "address": 5390884672,
+      "offset": 22172992,
+      "size": 32,
+      "sha256": "d2569d4198898ec28218dc2ffb561d91be85dd65731fa46d0885c14bebff0a15",
+      "calls": [],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).CanonicalCode",
+      "address": 5390884704,
+      "offset": 22173024,
+      "size": 672,
+      "sha256": "9c9df4fb8755e830a7803e4cae648f76fda205d68d3e9ca9b3da9d75666ae3c8",
+      "calls": [
+        {
+          "instruction_offset": 22173134,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22173164,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22173549,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 22173585,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 22173607,
+          "target": "google3/third_party/golang/grpc/status/status.FromError",
+          "target_address": 5374263840,
+          "target_offset": 5552160
+        },
+        {
+          "instruction_offset": 22173664,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).RetryDelay",
+      "address": 5390885376,
+      "offset": 22173696,
+      "size": 256,
+      "sha256": "8680f9aa54649173f4ae1480b08b229d97f597bb1a60f5eac8b41b202c075fc7",
+      "calls": [
+        {
+          "instruction_offset": 22173797,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22173827,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22173857,
+          "target": "google3/google/protobuf/duration_go_proto.(*Duration).AsDuration",
+          "target_address": 5372375904,
+          "target_offset": 3664224
+        },
+        {
+          "instruction_offset": 22173882,
+          "target": "google3/third_party/jetski/model_api/transports/transports.extractStatusDetails",
+          "target_address": 5390886656,
+          "target_offset": 22174976
+        },
+        {
+          "instruction_offset": 22173904,
+          "target": "google3/google/protobuf/duration_go_proto.(*Duration).AsDuration",
+          "target_address": 5372375904,
+          "target_offset": 3664224
+        },
+        {
+          "instruction_offset": 22173927,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).ErrorInfoReason",
+      "address": 5390885632,
+      "offset": 22173952,
+      "size": 256,
+      "sha256": "f32fa6f81026c3aa56211c38343932fa1ad39758aa502955d5cb64b3642ce09d",
+      "calls": [
+        {
+          "instruction_offset": 22174048,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22174080,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22174129,
+          "target": "google3/third_party/jetski/model_api/transports/transports.extractStatusDetails",
+          "target_address": 5390886656,
+          "target_offset": 22174976
+        },
+        {
+          "instruction_offset": 22174163,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).HTTPStatusCode",
+      "address": 5390885888,
+      "offset": 22174208,
+      "size": 224,
+      "sha256": "0aa124324bee75f75ba25d739783d4910b24a56960a26c1f423d6ef6b22ebc8a",
+      "calls": [
+        {
+          "instruction_offset": 22174293,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22174323,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22174368,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).HTTPStatusCode",
+          "target_address": 5390885888,
+          "target_offset": 22174208
+        },
+        {
+          "instruction_offset": 22174406,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).IsMidStreamError",
+      "address": 5390886112,
+      "offset": 22174432,
+      "size": 96,
+      "sha256": "52813662a2e9feded58b3df68e3ca7ee90569401c9a885f1665225cfcfc2b51f",
+      "calls": [
+        {
+          "instruction_offset": 22174477,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsMidStreamError",
+          "target_address": 5390886208,
+          "target_offset": 22174528
+        },
+        {
+          "instruction_offset": 22174496,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.IsMidStreamError",
+      "address": 5390886208,
+      "offset": 22174528,
+      "size": 192,
+      "sha256": "33106875081c12bed3a35ce9dd0165d5470bd526dfb0ff2a8d61d3de7dacf629",
+      "calls": [
+        {
+          "instruction_offset": 22174573,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 22174603,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 22174670,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsMidStreamError",
+          "target_address": 5390886208,
+          "target_offset": 22174528
+        },
+        {
+          "instruction_offset": 22174695,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.MarkMidStream",
+      "address": 5390886400,
+      "offset": 22174720,
+      "size": 256,
+      "sha256": "16b809b38e0f44be3966290f75dd6e15ec3adcb1903d5844d4da5cbc081d2750",
+      "calls": [
+        {
+          "instruction_offset": 22174816,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsMidStreamError",
+          "target_address": 5390886208,
+          "target_offset": 22174528
+        },
+        {
+          "instruction_offset": 22174842,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC7",
+          "target_address": 5368865472,
+          "target_offset": 153792
+        },
+        {
+          "instruction_offset": 22174880,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 22174937,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.extractStatusDetails",
+      "address": 5390886656,
+      "offset": 22174976,
+      "size": 288,
+      "sha256": "0a11e79bba0e344eb6eac50cf8c15a96cf06408ddff59230fd84bf79b707f879",
+      "calls": [
+        {
+          "instruction_offset": 22175013,
+          "target": "google3/third_party/golang/grpc/status/status.FromError",
+          "target_address": 5374263840,
+          "target_offset": 5552160
+        },
+        {
+          "instruction_offset": 22175022,
+          "target": "google3/third_party/golang/grpc/internal/status/status.(*Status).Details",
+          "target_address": 5374262176,
+          "target_offset": 5550496
+        },
+        {
+          "instruction_offset": 22175238,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*CallMetadata).Clone",
+      "address": 5390887136,
+      "offset": 22175456,
+      "size": 384,
+      "sha256": "8e75b6a750e38557e1426971e4c293c31437748626dd23fc3a16acf9dfadc579",
+      "calls": [
+        {
+          "instruction_offset": 22175658,
+          "target": "google3/third_party/jetski/model_api/transports/transports.CallMetadata.Clone",
+          "target_address": 5390876672,
+          "target_offset": 22164992
+        },
+        {
+          "instruction_offset": 22175802,
+          "target": "runtime.panicwrap",
+          "target_address": 5368835744,
+          "target_offset": 124064
+        },
+        {
+          "instruction_offset": 22175813,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/transports.(*CallMetadata).ReportUsage",
+      "address": 5390887520,
+      "offset": 22175840,
+      "size": 384,
+      "sha256": "f222d3fc0a1f0392e0741760395207c7a1da289ff86672ffa3a9b6a3c98b6518",
+      "calls": [
+        {
+          "instruction_offset": 22176096,
+          "target": "runtime.panicwrap",
+          "target_address": 5368835744,
+          "target_offset": 124064
+        },
+        {
+          "instruction_offset": 22176147,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 22176088,
+          "instruction": "call r11"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+      "address": 5394260800,
+      "offset": 25549120,
+      "size": 288,
+      "sha256": "146be16d7b6aeb2d59592f34bac1db78849bcbf5a7a62fea3ac0e25231b375ba",
+      "calls": [
+        {
+          "instruction_offset": 25549165,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 25549190,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/errutil/errutil.As",
+          "target_address": 5379141632,
+          "target_offset": 10429952
+        },
+        {
+          "instruction_offset": 25549220,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 25549248,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC7",
+          "target_address": 5368865472,
+          "target_offset": 153792
+        },
+        {
+          "instruction_offset": 25549280,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 25549312,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/errutil/errutil.As",
+          "target_address": 5379141632,
+          "target_offset": 10429952
+        },
+        {
+          "instruction_offset": 25549352,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsMidStreamError",
+          "target_address": 5390886208,
+          "target_offset": 22174528
+        },
+        {
+          "instruction_offset": 25549376,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+      "address": 5394261088,
+      "offset": 25549408,
+      "size": 384,
+      "sha256": "cacd7946e00dfd2bd8308049ea8e96ebbd806f8e3ca2aa1d00cceac3d011aa6f",
+      "calls": [
+        {
+          "instruction_offset": 25549506,
+          "target": "google3/third_party/jetski/cortex/utils/utils.ExtractRetryDelayFromError",
+          "target_address": 5394265504,
+          "target_offset": 25553824
+        },
+        {
+          "instruction_offset": 25549743,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/cortex/utils/utils.ExtractRetryDelayFromError",
+      "address": 5394265504,
+      "offset": 25553824,
+      "size": 864,
+      "sha256": "8dc20f8997109539ad9f3fea9073d78d672c1d0aaa3ce2c7af2d946d449ed807",
+      "calls": [
+        {
+          "instruction_offset": 25553891,
+          "target": "google3/third_party/jetski/cortex/utils/utils.extractGenAIAPIError",
+          "target_address": 5394259456,
+          "target_offset": 25547776
+        },
+        {
+          "instruction_offset": 25553984,
+          "target": "google3/third_party/jetski/cortex/utils/utils.extractRetryDelayFromGenAIError",
+          "target_address": 5394260512,
+          "target_offset": 25548832
+        },
+        {
+          "instruction_offset": 25554016,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 25554048,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC7",
+          "target_address": 5368865472,
+          "target_offset": 153792
+        },
+        {
+          "instruction_offset": 25554083,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 25554121,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/errutil/errutil.As",
+          "target_address": 5379141632,
+          "target_offset": 10429952
+        },
+        {
+          "instruction_offset": 25554153,
+          "target": "google3/third_party/jetski/cortex/utils/utils.extractRetryInfoFromHTTPError",
+          "target_address": 5394257280,
+          "target_offset": 25545600
+        },
+        {
+          "instruction_offset": 25554187,
+          "target": "google3/third_party/jetski/cortex/utils/utils.extractRetryAfterFromHTTPResponse",
+          "target_address": 5394266368,
+          "target_offset": 25554688
+        },
+        {
+          "instruction_offset": 25554217,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 25554247,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC6",
+          "target_address": 5368864640,
+          "target_offset": 152960
+        },
+        {
+          "instruction_offset": 25554282,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 25554320,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/errutil/errutil.As",
+          "target_address": 5379141632,
+          "target_offset": 10429952
+        },
+        {
+          "instruction_offset": 25554349,
+          "target": "google3/third_party/jetski/cortex/utils/utils.extractRetryDelayFromConnectError",
+          "target_address": 5394266848,
+          "target_offset": 25555168
+        },
+        {
+          "instruction_offset": 25554383,
+          "target": "google3/third_party/golang/grpc/status/status.FromError",
+          "target_address": 5374263840,
+          "target_offset": 5552160
+        },
+        {
+          "instruction_offset": 25554392,
+          "target": "google3/third_party/golang/grpc/internal/status/status.(*Status).Details",
+          "target_address": 5374262176,
+          "target_offset": 5550496
+        },
+        {
+          "instruction_offset": 25554423,
+          "target": "google3/google/protobuf/duration_go_proto.(*Duration).AsDuration",
+          "target_address": 5372375904,
+          "target_offset": 3664224
+        },
+        {
+          "instruction_offset": 25554465,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 25554504,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 25554554,
+          "target": "google3/third_party/jetski/cortex/utils/utils.transportRetryDelay",
+          "target_address": 5394264000,
+          "target_offset": 25552320
+        },
+        {
+          "instruction_offset": 25554642,
+          "target": "google3/google/protobuf/duration_go_proto.(*Duration).AsDuration",
+          "target_address": 5372375904,
+          "target_offset": 3664224
+        },
+        {
+          "instruction_offset": 25554664,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/cortex/utils/utils.ClassifyAPIErrorStrictMidStream",
+      "address": 5394268480,
+      "offset": 25556800,
+      "size": 704,
+      "sha256": "bfd7c5c63d867d2d7383d8f2753f4cc1a6707e61951e3400e09cba6e548d5beb",
+      "calls": [
+        {
+          "instruction_offset": 25556866,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isRetryableAPIError",
+          "target_address": 5394269568,
+          "target_offset": 25557888
+        },
+        {
+          "instruction_offset": 25556982,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25557016,
+          "target": "google3/third_party/jetski/cortex/utils/utils.ExtractRetryDelayFromError",
+          "target_address": 5394265504,
+          "target_offset": 25553824
+        },
+        {
+          "instruction_offset": 25557265,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+          "target_address": 5394261088,
+          "target_offset": 25549408
+        },
+        {
+          "instruction_offset": 25557466,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/cortex/utils/utils.isRetryableAPIError",
+      "address": 5394269568,
+      "offset": 25557888,
+      "size": 10080,
+      "sha256": "4d9c29afa92941b7ab57d3fcce5774235a68bc8f1a3d3f4c4add0fc22bbada89",
+      "calls": [
+        {
+          "instruction_offset": 25558016,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 25558048,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/errutil/errutil.As",
+          "target_address": 5379141632,
+          "target_offset": 10429952
+        },
+        {
+          "instruction_offset": 25558091,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/markers/markers.Is",
+          "target_address": 5378821952,
+          "target_offset": 10110272
+        },
+        {
+          "instruction_offset": 25558122,
+          "target": "google3/base/go/log.(*verboseFlags).enabled",
+          "target_address": 5378011104,
+          "target_offset": 9299424
+        },
+        {
+          "instruction_offset": 25558148,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 25558192,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 25558276,
+          "target": "google3/base/go/log.ctxlogf",
+          "target_address": 5377992224,
+          "target_offset": 9280544
+        },
+        {
+          "instruction_offset": 25558360,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/markers/markers.Is",
+          "target_address": 5378821952,
+          "target_offset": 10110272
+        },
+        {
+          "instruction_offset": 25558406,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/markers/markers.Is",
+          "target_address": 5378821952,
+          "target_offset": 10110272
+        },
+        {
+          "instruction_offset": 25558432,
+          "target": "google3/third_party/jetski/go_utils/neterr/neterr.IsTLSCertError",
+          "target_address": 5379548064,
+          "target_offset": 10836384
+        },
+        {
+          "instruction_offset": 25558541,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isPonyAddressResolutionHTTPError",
+          "target_address": 5394240416,
+          "target_offset": 25528736
+        },
+        {
+          "instruction_offset": 25558579,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25558624,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25558666,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25558720,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25558762,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25558803,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25558920,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25558956,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25559073,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25559108,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25559226,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25559264,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25559381,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25559424,
+          "target": "google3/third_party/jetski/cortex/utils/utils.hasErrorInfoReasonMatching",
+          "target_address": 5394264192,
+          "target_offset": 25552512
+        },
+        {
+          "instruction_offset": 25559456,
+          "target": "google3/third_party/jetski/model_api/transports/transports.isGeminiAPIQuotaError",
+          "target_address": 5390881504,
+          "target_offset": 22169824
+        },
+        {
+          "instruction_offset": 25559530,
+          "target": "google3/third_party/jetski/cortex/utils/utils.extractGenAIAPIError",
+          "target_address": 5394259456,
+          "target_offset": 25547776
+        },
+        {
+          "instruction_offset": 25559661,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsHardQuotaExhaustedMessage",
+          "target_address": 5390880864,
+          "target_offset": 22169184
+        },
+        {
+          "instruction_offset": 25559736,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 25559766,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC7",
+          "target_address": 5368865472,
+          "target_offset": 153792
+        },
+        {
+          "instruction_offset": 25559801,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 25559840,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/errutil/errutil.As",
+          "target_address": 5379141632,
+          "target_offset": 10429952
+        },
+        {
+          "instruction_offset": 25559909,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsHardQuotaExhaustedMessage",
+          "target_address": 5390880864,
+          "target_offset": 22169184
+        },
+        {
+          "instruction_offset": 25559943,
+          "target": "google3/third_party/jetski/cortex/utils/utils.hasErrorInfoReasonMatching",
+          "target_address": 5394264192,
+          "target_offset": 25552512
+        },
+        {
+          "instruction_offset": 25560018,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 25560057,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 25560121,
+          "target": "google3/third_party/jetski/model_api/transports/transports.HasTransportHardQuotaStatus",
+          "target_address": 5390881088,
+          "target_offset": 22169408
+        },
+        {
+          "instruction_offset": 25560150,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).HTTPStatusCode",
+          "target_address": 5390885888,
+          "target_offset": 22174208
+        },
+        {
+          "instruction_offset": 25560192,
+          "target": "google3/third_party/jetski/cortex/utils/utils.hasErrorInfoReasonMatching",
+          "target_address": 5394264192,
+          "target_offset": 25552512
+        },
+        {
+          "instruction_offset": 25560230,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 25560260,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isIncompleteEnvelopeUnexpectedEOF",
+          "target_address": 5394269184,
+          "target_offset": 25557504
+        },
+        {
+          "instruction_offset": 25560291,
+          "target": "google3/base/go/log.(*verboseFlags).enabled",
+          "target_address": 5378011104,
+          "target_offset": 9299424
+        },
+        {
+          "instruction_offset": 25560320,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 25560364,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 25560448,
+          "target": "google3/base/go/log.ctxlogf",
+          "target_address": 5377992224,
+          "target_offset": 9280544
+        },
+        {
+          "instruction_offset": 25560530,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 25560569,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 25560626,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).HTTPStatusCode",
+          "target_address": 5390885888,
+          "target_offset": 22174208
+        },
+        {
+          "instruction_offset": 25560672,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).CanonicalCode",
+          "target_address": 5390884704,
+          "target_offset": 22173024
+        },
+        {
+          "instruction_offset": 25560785,
+          "target": "google3/third_party/jetski/go_utils/neterr/neterr.IsNetworkErrno",
+          "target_address": 5379549056,
+          "target_offset": 10837376
+        },
+        {
+          "instruction_offset": 25560832,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/markers/markers.Is",
+          "target_address": 5378821952,
+          "target_offset": 10110272
+        },
+        {
+          "instruction_offset": 25560878,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/markers/markers.Is",
+          "target_address": 5378821952,
+          "target_offset": 10110272
+        },
+        {
+          "instruction_offset": 25560907,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25560936,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+          "target_address": 5394261088,
+          "target_offset": 25549408
+        },
+        {
+          "instruction_offset": 25561172,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/markers/markers.Is",
+          "target_address": 5378821952,
+          "target_offset": 10110272
+        },
+        {
+          "instruction_offset": 25561208,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25561240,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+          "target_address": 5394261088,
+          "target_offset": 25549408
+        },
+        {
+          "instruction_offset": 25561536,
+          "target": "google3/third_party/jetski/cortex/utils/utils.hasErrorInfoReasonMatching",
+          "target_address": 5394264192,
+          "target_offset": 25552512
+        },
+        {
+          "instruction_offset": 25561568,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 25561600,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25561640,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/errutil/errutil.As",
+          "target_address": 5379141632,
+          "target_offset": 10429952
+        },
+        {
+          "instruction_offset": 25561797,
+          "target": "google3/third_party/jetski/cortex/utils/utils.ExtractRetryDelayFromError",
+          "target_address": 5394265504,
+          "target_offset": 25553824
+        },
+        {
+          "instruction_offset": 25562080,
+          "target": "google3/third_party/jetski/cortex/utils/utils.ExtractRetryDelayFromError",
+          "target_address": 5394265504,
+          "target_offset": 25553824
+        },
+        {
+          "instruction_offset": 25562247,
+          "target": "google3/third_party/jetski/cortex/utils/utils.hasExplicitErrorStatus",
+          "target_address": 5394280160,
+          "target_offset": 25568480
+        },
+        {
+          "instruction_offset": 25562276,
+          "target": "google3/third_party/jetski/go_utils/errorreport/errorreport.GetErrorCode",
+          "target_address": 5379431168,
+          "target_offset": 10719488
+        },
+        {
+          "instruction_offset": 25562325,
+          "target": "google3/util/task/go/status.FromError",
+          "target_address": 5374249792,
+          "target_offset": 5538112
+        },
+        {
+          "instruction_offset": 25562341,
+          "target": "google3/util/task/go/status.(*Status).SpaceName",
+          "target_address": 5374248832,
+          "target_offset": 5537152
+        },
+        {
+          "instruction_offset": 25562432,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25562521,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+          "target_address": 5394261088,
+          "target_offset": 25549408
+        },
+        {
+          "instruction_offset": 25562833,
+          "target": "google3/third_party/jetski/cortex/utils/utils.hasErrorInfoReasonMatching",
+          "target_address": 5394264192,
+          "target_offset": 25552512
+        },
+        {
+          "instruction_offset": 25563065,
+          "target": "google3/third_party/jetski/cortex/utils/utils.ExtractRetryDelayFromError",
+          "target_address": 5394265504,
+          "target_offset": 25553824
+        },
+        {
+          "instruction_offset": 25563346,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyRateLimitExceededRetry",
+          "target_address": 5394279648,
+          "target_offset": 25567968
+        },
+        {
+          "instruction_offset": 25563508,
+          "target": "google3/third_party/jetski/cortex/utils/utils.extractGenAIAPIError",
+          "target_address": 5394259456,
+          "target_offset": 25547776
+        },
+        {
+          "instruction_offset": 25563610,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 25563640,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC7",
+          "target_address": 5368865472,
+          "target_offset": 153792
+        },
+        {
+          "instruction_offset": 25563680,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 25563718,
+          "target": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/errutil/errutil.As",
+          "target_address": 5379141632,
+          "target_offset": 10429952
+        },
+        {
+          "instruction_offset": 25563831,
+          "target": "google3/third_party/jetski/model_api/transports/transports.AllowsRateLimitExceededHTTPStatus",
+          "target_address": 5390878304,
+          "target_offset": 22166624
+        },
+        {
+          "instruction_offset": 25563911,
+          "target": "google3/third_party/jetski/cortex/utils/utils.hasErrorInfoReasonMatching",
+          "target_address": 5394264192,
+          "target_offset": 25552512
+        },
+        {
+          "instruction_offset": 25563940,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25563992,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+          "target_address": 5394261088,
+          "target_offset": 25549408
+        },
+        {
+          "instruction_offset": 25564170,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25564224,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+          "target_address": 5394261088,
+          "target_offset": 25549408
+        },
+        {
+          "instruction_offset": 25564631,
+          "target": "google3/third_party/jetski/cortex/utils/utils.ExtractRetryDelayFromError",
+          "target_address": 5394265504,
+          "target_offset": 25553824
+        },
+        {
+          "instruction_offset": 25564914,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyRateLimitExceededRetry",
+          "target_address": 5394279648,
+          "target_offset": 25567968
+        },
+        {
+          "instruction_offset": 25565076,
+          "target": "google3/third_party/golang/grpc/status/status.FromError",
+          "target_address": 5374263840,
+          "target_offset": 5552160
+        },
+        {
+          "instruction_offset": 25565306,
+          "target": "google3/third_party/jetski/cortex/utils/utils.hasErrorInfoReasonMatching",
+          "target_address": 5394264192,
+          "target_offset": 25552512
+        },
+        {
+          "instruction_offset": 25565600,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyRateLimitExceededRetry",
+          "target_address": 5394279648,
+          "target_offset": 25567968
+        },
+        {
+          "instruction_offset": 25565762,
+          "target": "google3/util/task/go/status.FromError",
+          "target_address": 5374249792,
+          "target_offset": 5538112
+        },
+        {
+          "instruction_offset": 25565783,
+          "target": "google3/util/task/go/status.(*Status).CanonicalCode",
+          "target_address": 5374252000,
+          "target_offset": 5540320
+        },
+        {
+          "instruction_offset": 25565813,
+          "target": "google3/util/task/go/status.(*Status).SpaceName",
+          "target_address": 5374248832,
+          "target_offset": 5537152
+        },
+        {
+          "instruction_offset": 25566136,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25566176,
+          "target": "google3/third_party/jetski/model_api/transports/transports.ClassifyTransportStatus",
+          "target_address": 5390878656,
+          "target_offset": 22166976
+        },
+        {
+          "instruction_offset": 25566253,
+          "target": "google3/third_party/jetski/go_utils/neterr/neterr.IsNetworkError",
+          "target_address": 5379551616,
+          "target_offset": 10839936
+        },
+        {
+          "instruction_offset": 25566285,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsPlainText502Error",
+          "target_address": 5390882016,
+          "target_offset": 22170336
+        },
+        {
+          "instruction_offset": 25566314,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25566343,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+          "target_address": 5394261088,
+          "target_offset": 25549408
+        },
+        {
+          "instruction_offset": 25566565,
+          "target": "google3/third_party/jetski/cortex/utils/utils.isMidStreamError",
+          "target_address": 5394260800,
+          "target_offset": 25549120
+        },
+        {
+          "instruction_offset": 25566594,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+          "target_address": 5394261088,
+          "target_offset": 25549408
+        },
+        {
+          "instruction_offset": 25566964,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyGenAIAPIErrorWithMode",
+          "target_address": 5394261792,
+          "target_offset": 25550112
+        },
+        {
+          "instruction_offset": 25567169,
+          "target": "google3/third_party/jetski/cortex/utils/utils.ExtractRetryDelayFromError",
+          "target_address": 5394265504,
+          "target_offset": 25553824
+        },
+        {
+          "instruction_offset": 25567301,
+          "target": "google3/third_party/jetski/cortex/utils/utils.classifyMidStreamRetry",
+          "target_address": 5394261088,
+          "target_offset": 25549408
+        },
+        {
+          "instruction_offset": 25567925,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 25558510,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 25561672,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.CopyReflectFieldsExcept",
+      "address": 5399088448,
+      "offset": 30376768,
+      "size": 512,
+      "sha256": "99826226b27a82bf08969ccf4b488c4721688e69a4e4548ab06c3ce5cee8ab79",
+      "calls": [
+        {
+          "instruction_offset": 30376919,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC5",
+          "target_address": 5368863648,
+          "target_offset": 151968
+        },
+        {
+          "instruction_offset": 30376982,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30377106,
+          "target": "runtime.growslice",
+          "target_address": 5369308352,
+          "target_offset": 596672
+        },
+        {
+          "instruction_offset": 30377136,
+          "target": "runtime.memmove",
+          "target_address": 5369334240,
+          "target_offset": 622560
+        },
+        {
+          "instruction_offset": 30377223,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30376856,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30376891,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30377041,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30377057,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30377184,
+          "instruction": "call rsi"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "address": 5399088960,
+      "offset": 30377280,
+      "size": 1184,
+      "sha256": "e22559b2b219b973255636b8b18cba9b119708c6fc4b82dcfa4b7f46295e37b0",
+      "calls": [
+        {
+          "instruction_offset": 30377376,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30377474,
+          "target": "runtime.memequal",
+          "target_address": 5368763328,
+          "target_offset": 51648
+        },
+        {
+          "instruction_offset": 30377587,
+          "target": "runtime.growslice",
+          "target_address": 5369308352,
+          "target_offset": 596672
+        },
+        {
+          "instruction_offset": 30377641,
+          "target": "runtime.memmove",
+          "target_address": 5369334240,
+          "target_offset": 622560
+        },
+        {
+          "instruction_offset": 30377722,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30378421,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+      "address": 5399090144,
+      "offset": 30378464,
+      "size": 448,
+      "sha256": "ced97a04df2c982cb2b93d1ec03d853ba195efbf3fc335d41062c92d52cda0fe",
+      "calls": [
+        {
+          "instruction_offset": 30378669,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30378704,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30378729,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsResourceExhaustedError",
+          "target_address": 5390877664,
+          "target_offset": 22165984
+        },
+        {
+          "instruction_offset": 30378849,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30378613,
+          "instruction": "call rdx"
+        },
+        {
+          "instruction_offset": 30378761,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+      "address": 5399090592,
+      "offset": 30378912,
+      "size": 1248,
+      "sha256": "32aa3412cc3f4f380e840121e6faddbf784aab58196f8fbb2d58ebf19e22110f",
+      "calls": [
+        {
+          "instruction_offset": 30379040,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30379372,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30379491,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30379620,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.isContinuationBudgetExhaustedError",
+          "target_address": 5399093056,
+          "target_offset": 30381376
+        },
+        {
+          "instruction_offset": 30379674,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30379766,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+          "target_address": 5399090144,
+          "target_offset": 30378464
+        },
+        {
+          "instruction_offset": 30379841,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30379938,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30380107,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateDialError",
+      "address": 5399091840,
+      "offset": 30380160,
+      "size": 416,
+      "sha256": "42a114d2bb55d920033044aa0e47b9f458ff4aeaf958df93351eaa0ff262b8ae",
+      "calls": [
+        {
+          "instruction_offset": 30380243,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.isContinuationBudgetExhaustedError",
+          "target_address": 5399093056,
+          "target_offset": 30381376
+        },
+        {
+          "instruction_offset": 30380297,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30380359,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+          "target_address": 5399090144,
+          "target_offset": 30378464
+        },
+        {
+          "instruction_offset": 30380425,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30380521,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).HasPriorLeg",
+      "address": 5399092256,
+      "offset": 30380576,
+      "size": 32,
+      "sha256": "e7aff5872db1a4d680df3d3fe55d8f6511efe1ea7944d178344109523b0ccc6b",
+      "calls": [],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).LegSawCandidate",
+      "address": 5399092288,
+      "offset": 30380608,
+      "size": 32,
+      "sha256": "0fe82d4d25610878506f07890a45212789e6a8183f2b5ee1fb124bce9d73e4df",
+      "calls": [],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).LastUsage",
+      "address": 5399092320,
+      "offset": 30380640,
+      "size": 96,
+      "sha256": "cf817a7dc24788fd501440b55855f0406ac1b34fa9feb482836f08d160b68601",
+      "calls": [],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.sleepForMidStreamRetry",
+      "address": 5399092416,
+      "offset": 30380736,
+      "size": 640,
+      "sha256": "6b9a52c8556e5bfb549d02c118addb2351aa77acf7df9a3117c51620778dbb26",
+      "calls": [
+        {
+          "instruction_offset": 30380945,
+          "target": "math/rand/v2.(*Rand).uint64n",
+          "target_address": 5373288544,
+          "target_offset": 4576864
+        },
+        {
+          "instruction_offset": 30380992,
+          "target": "time.NewTimer",
+          "target_address": 5369524448,
+          "target_offset": 812768
+        },
+        {
+          "instruction_offset": 30381125,
+          "target": "runtime.selectgo",
+          "target_address": 5369140000,
+          "target_offset": 428320
+        },
+        {
+          "instruction_offset": 30381280,
+          "target": "runtime.deferreturn",
+          "target_address": 5369051872,
+          "target_offset": 340192
+        },
+        {
+          "instruction_offset": 30381322,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30380832,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30381066,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30381157,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30381191,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30381219,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30381265,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.isContinuationBudgetExhaustedError",
+      "address": 5399093056,
+      "offset": 30381376,
+      "size": 448,
+      "sha256": "a41a09177beba878e99b03e3b0401c0758575009a8c95ff48faa116cd7de9d4e",
+      "calls": [
+        {
+          "instruction_offset": 30381444,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 30381474,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 30381517,
+          "target": "google3/third_party/jetski/model_api/transports/transports.(*TransportError).CanonicalCode",
+          "target_address": 5390884704,
+          "target_offset": 22173024
+        },
+        {
+          "instruction_offset": 30381536,
+          "target": "google3/third_party/golang/grpc/status/status.FromError",
+          "target_address": 5374263840,
+          "target_offset": 5552160
+        },
+        {
+          "instruction_offset": 30381602,
+          "target": "strings.ToLower",
+          "target_address": 5370159040,
+          "target_offset": 1447360
+        },
+        {
+          "instruction_offset": 30381632,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 30381668,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 30381712,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 30381753,
+          "target": "internal/stringslite.Index",
+          "target_address": 5368795648,
+          "target_offset": 83968
+        },
+        {
+          "instruction_offset": 30381784,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30381600,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.CopyReflectFieldsExcept.func1",
+      "address": 5399093504,
+      "offset": 30381824,
+      "size": 384,
+      "sha256": "a5d6a10e1e6465bdb19d3e5c536fd4feaae5bd02f15b62b280bb84143734b7ad",
+      "calls": [
+        {
+          "instruction_offset": 30382007,
+          "target": "runtime.memequal",
+          "target_address": 5368763328,
+          "target_offset": 51648
+        },
+        {
+          "instruction_offset": 30382152,
+          "target": "runtime.morestack",
+          "target_address": 5369324992,
+          "target_offset": 613312
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30381940,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30382118,
+          "instruction": "call rdx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.sleepForMidStreamRetry.deferwrap1",
+      "address": 5399093888,
+      "offset": 30382208,
+      "size": 64,
+      "sha256": "3367ed7f5ecbd55299a268dbf7ed4928c536a52a93cd48ad6fb80237c2d9806b",
+      "calls": [
+        {
+          "instruction_offset": 30382226,
+          "target": "time.(*Timer).Stop",
+          "target_address": 5369524224,
+          "target_offset": 812544
+        },
+        {
+          "instruction_offset": 30382233,
+          "target": "runtime.morestack",
+          "target_address": 5369324992,
+          "target_offset": 613312
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg.func1",
+      "address": 5399181568,
+      "offset": 30469888,
+      "size": 96,
+      "sha256": "b91dcf90063a42ed8cc475095caf3af5d7720102a9975094a31a54d36a6e9a6c",
+      "calls": [
+        {
+          "instruction_offset": 30469932,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError",
+          "target_address": 5399184128,
+          "target_offset": 30472448
+        },
+        {
+          "instruction_offset": 30469952,
+          "target": "runtime.morestack",
+          "target_address": 5369324992,
+          "target_offset": 613312
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream.func1",
+      "address": 5399181664,
+      "offset": 30469984,
+      "size": 96,
+      "sha256": "1d07a062e27d4e788ad66f7ebacee15e5fc7843a4823c83e85166936b2b836fb",
+      "calls": [
+        {
+          "instruction_offset": 30470028,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError",
+          "target_address": 5399184128,
+          "target_offset": 30472448
+        },
+        {
+          "instruction_offset": 30470048,
+          "target": "runtime.morestack",
+          "target_address": 5369324992,
+          "target_offset": 613312
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState.deferwrap1",
+      "address": 5399181760,
+      "offset": 30470080,
+      "size": 64,
+      "sha256": "2e99369cb88c7acbbcdc3abe17a66977463931f3453ed8fac9cd43819aa06144",
+      "calls": [
+        {
+          "instruction_offset": 30470112,
+          "target": "internal/sync.(*Mutex).unlockSlow",
+          "target_address": 5369378816,
+          "target_offset": 667136
+        },
+        {
+          "instruction_offset": 30470119,
+          "target": "runtime.morestack",
+          "target_address": 5369324992,
+          "target_offset": 613312
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).activeLeg.deferwrap1",
+      "address": 5399181824,
+      "offset": 30470144,
+      "size": 64,
+      "sha256": "8b8089d478ba19abdce964ab933233e62b2eda43841d898de5700a5a8d4d0c0d",
+      "calls": [
+        {
+          "instruction_offset": 30470176,
+          "target": "internal/sync.(*Mutex).unlockSlow",
+          "target_address": 5369378816,
+          "target_offset": 667136
+        },
+        {
+          "instruction_offset": 30470183,
+          "target": "runtime.morestack",
+          "target_address": 5369324992,
+          "target_offset": 613312
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.NewStream[go.shape.*uint8,go.shape.*uint8]",
+      "address": 5399181888,
+      "offset": 30470208,
+      "size": 2240,
+      "sha256": "77fa05523e1e51ab5a730a7ba5052a73f1c33b36f4d401ff60db8b97276b29a2",
+      "calls": [
+        {
+          "instruction_offset": 30470298,
+          "target": "context.WithCancel",
+          "target_address": 5369580832,
+          "target_offset": 869152
+        },
+        {
+          "instruction_offset": 30470631,
+          "target": "google3/third_party/jetski/model_api/transports/transports.CallMetadata.Clone",
+          "target_address": 5390876672,
+          "target_offset": 22164992
+        },
+        {
+          "instruction_offset": 30470861,
+          "target": "runtime.newobject",
+          "target_address": 5368858784,
+          "target_offset": 147104
+        },
+        {
+          "instruction_offset": 30470904,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30470997,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30471023,
+          "target": "runtime.wbMove",
+          "target_address": 5368874368,
+          "target_offset": 162688
+        },
+        {
+          "instruction_offset": 30471162,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30471288,
+          "target": "runtime.gcWriteBarrier8",
+          "target_address": 5369332576,
+          "target_offset": 620896
+        },
+        {
+          "instruction_offset": 30471350,
+          "target": "runtime.wbMove",
+          "target_address": 5368874368,
+          "target_offset": 162688
+        },
+        {
+          "instruction_offset": 30471569,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30471616,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30471659,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30471722,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30471750,
+          "target": "context.WithCancel",
+          "target_address": 5369580832,
+          "target_offset": 869152
+        },
+        {
+          "instruction_offset": 30471914,
+          "target": "google3/third_party/jetski/model_api/transports/transports.CallMetadata.Clone",
+          "target_address": 5390876672,
+          "target_offset": 22164992
+        },
+        {
+          "instruction_offset": 30472160,
+          "target": "runtime.gcWriteBarrier4",
+          "target_address": 5369332448,
+          "target_offset": 620768
+        },
+        {
+          "instruction_offset": 30472256,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 30472372,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 30472409,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30472096,
+          "instruction": "call rdx"
+        },
+        {
+          "instruction_offset": 30472224,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30472237,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30472320,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30472333,
+          "instruction": "call rax"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).classifyTransportRetryError",
+      "address": 5399184128,
+      "offset": 30472448,
+      "size": 288,
+      "sha256": "9f4a4439e5094b1aa48079c3c1b931ce809af6cd5c9a14f17c1d5b4c2b17a8c6",
+      "calls": [
+        {
+          "instruction_offset": 30472521,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsResourceExhaustedError",
+          "target_address": 5390877664,
+          "target_offset": 22165984
+        },
+        {
+          "instruction_offset": 30472619,
+          "target": "google3/third_party/jetski/model_api/transports/transports.ExtractRetryDelay",
+          "target_address": 5390878080,
+          "target_offset": 22166400
+        },
+        {
+          "instruction_offset": 30472695,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30472561,
+          "instruction": "call rdx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg",
+      "address": 5399184416,
+      "offset": 30472736,
+      "size": 1856,
+      "sha256": "6745c07523eeef28a63ec2f2bda4ac03cf01088e60a293ee7a43eb55601b53fe",
+      "calls": [
+        {
+          "instruction_offset": 30472785,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).releaseLeg",
+          "target_address": 5399191584,
+          "target_offset": 30479904
+        },
+        {
+          "instruction_offset": 30472813,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState",
+          "target_address": 5399192576,
+          "target_offset": 30480896
+        },
+        {
+          "instruction_offset": 30473002,
+          "target": "google3/third_party/jetski/model_api/transports/transports.CallMetadata.Clone",
+          "target_address": 5390876672,
+          "target_offset": 22164992
+        },
+        {
+          "instruction_offset": 30473312,
+          "target": "runtime.growslice",
+          "target_address": 5369308352,
+          "target_offset": 596672
+        },
+        {
+          "instruction_offset": 30473366,
+          "target": "runtime.memmove",
+          "target_address": 5369334240,
+          "target_offset": 622560
+        },
+        {
+          "instruction_offset": 30473482,
+          "target": "context.WithCancel",
+          "target_address": 5369580832,
+          "target_offset": 869152
+        },
+        {
+          "instruction_offset": 30473754,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateDialError",
+          "target_address": 5399091840,
+          "target_offset": 30380160
+        },
+        {
+          "instruction_offset": 30473848,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC6",
+          "target_address": 5368864640,
+          "target_offset": 152960
+        },
+        {
+          "instruction_offset": 30473876,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 30473912,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30473943,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 30473984,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30474016,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 30474057,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30474125,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30474215,
+          "target": "google3/base/go/log.ctxlogf",
+          "target_address": 5377992224,
+          "target_offset": 9280544
+        },
+        {
+          "instruction_offset": 30474257,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.sleepForMidStreamRetry",
+          "target_address": 5399092416,
+          "target_offset": 30380736
+        },
+        {
+          "instruction_offset": 30474385,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).setLeg",
+          "target_address": 5399191872,
+          "target_offset": 30480192
+        },
+        {
+          "instruction_offset": 30474496,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 30474560,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30472845,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30473205,
+          "instruction": "call rbx"
+        },
+        {
+          "instruction_offset": 30473456,
+          "instruction": "call r10"
+        },
+        {
+          "instruction_offset": 30473607,
+          "instruction": "call r10"
+        },
+        {
+          "instruction_offset": 30473646,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30474330,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30474413,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30474477,
+          "instruction": "call rax"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream",
+      "address": 5399186272,
+      "offset": 30474592,
+      "size": 1152,
+      "sha256": "d1b50575bd53fc8db3e9051b5ada8ce47f43e62985ea6d50a8332f3a95fc42dc",
+      "calls": [
+        {
+          "instruction_offset": 30474755,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+          "target_address": 5399090592,
+          "target_offset": 30378912
+        },
+        {
+          "instruction_offset": 30474998,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC6",
+          "target_address": 5368864640,
+          "target_offset": 152960
+        },
+        {
+          "instruction_offset": 30475026,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 30475062,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30475093,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 30475130,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30475161,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 30475201,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30475256,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30475335,
+          "target": "google3/base/go/log.ctxlogf",
+          "target_address": 5377992224,
+          "target_offset": 9280544
+        },
+        {
+          "instruction_offset": 30475374,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.sleepForMidStreamRetry",
+          "target_address": 5399092416,
+          "target_offset": 30380736
+        },
+        {
+          "instruction_offset": 30475418,
+          "target": "google3/base/go/log.(*verboseFlags).enabled",
+          "target_address": 5378011104,
+          "target_offset": 9299424
+        },
+        {
+          "instruction_offset": 30475472,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 30475500,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 30475536,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30475624,
+          "target": "google3/base/go/log.ctxlogf",
+          "target_address": 5377992224,
+          "target_offset": 9280544
+        },
+        {
+          "instruction_offset": 30475649,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).openNextContinuationLeg",
+          "target_address": 5399184416,
+          "target_offset": 30472736
+        },
+        {
+          "instruction_offset": 30475692,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30474914,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).recvHoldLastChunk",
+      "address": 5399187424,
+      "offset": 30475744,
+      "size": 2656,
+      "sha256": "78ebc7d115002834aca263b341bdc8d6139bce3904b1baa9317797aa28c16fdd",
+      "calls": [
+        {
+          "instruction_offset": 30475863,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30475887,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState",
+          "target_address": 5399192576,
+          "target_offset": 30480896
+        },
+        {
+          "instruction_offset": 30475937,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream",
+          "target_address": 5399186272,
+          "target_offset": 30474592
+        },
+        {
+          "instruction_offset": 30475968,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).activeLeg",
+          "target_address": 5399192960,
+          "target_offset": 30481280
+        },
+        {
+          "instruction_offset": 30476042,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState",
+          "target_address": 5399192576,
+          "target_offset": 30480896
+        },
+        {
+          "instruction_offset": 30476115,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30476175,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState",
+          "target_address": 5399192576,
+          "target_offset": 30480896
+        },
+        {
+          "instruction_offset": 30476208,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.isNilMessage[go.shape.*uint8]",
+          "target_address": 5399190080,
+          "target_offset": 30478400
+        },
+        {
+          "instruction_offset": 30476288,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30476369,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState",
+          "target_address": 5399192576,
+          "target_offset": 30480896
+        },
+        {
+          "instruction_offset": 30476407,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.isNilMessage[go.shape.*uint8]",
+          "target_address": 5399190080,
+          "target_offset": 30478400
+        },
+        {
+          "instruction_offset": 30476468,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30476553,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.isNilMessage[go.shape.*uint8]",
+          "target_address": 5399190080,
+          "target_offset": 30478400
+        },
+        {
+          "instruction_offset": 30476594,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30476672,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30476740,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30476792,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30476841,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30476922,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30476960,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30476998,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30477075,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30477248,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30477324,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30477386,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30477453,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30477504,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30477632,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30477741,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30477809,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30477856,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30477898,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30477954,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30478069,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30478112,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30478195,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30478231,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30478297,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30478336,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30478368,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30475989,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30476517,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30477125,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30477184,
+          "instruction": "call rdi"
+        },
+        {
+          "instruction_offset": 30477682,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30478018,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.isNilMessage[go.shape.*uint8]",
+      "address": 5399190080,
+      "offset": 30478400,
+      "size": 96,
+      "sha256": "ea790b976e470f7065ad756edc3f433ffc725d360cbe6d2815384ae2fa73987c",
+      "calls": [
+        {
+          "instruction_offset": 30478465,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30478439,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30478448,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).recvDirect",
+      "address": 5399190176,
+      "offset": 30478496,
+      "size": 928,
+      "sha256": "9a24f200809a782278cf74773e36f57fda8a6ac47587cf8584209d6110ccffba",
+      "calls": [
+        {
+          "instruction_offset": 30478560,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).activeLeg",
+          "target_address": 5399192960,
+          "target_offset": 30481280
+        },
+        {
+          "instruction_offset": 30478624,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState",
+          "target_address": 5399192576,
+          "target_offset": 30480896
+        },
+        {
+          "instruction_offset": 30478668,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream",
+          "target_address": 5399186272,
+          "target_offset": 30474592
+        },
+        {
+          "instruction_offset": 30478708,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState",
+          "target_address": 5399192576,
+          "target_offset": 30480896
+        },
+        {
+          "instruction_offset": 30478745,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.isNilMessage[go.shape.*uint8]",
+          "target_address": 5399190080,
+          "target_offset": 30478400
+        },
+        {
+          "instruction_offset": 30478803,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState",
+          "target_address": 5399192576,
+          "target_offset": 30480896
+        },
+        {
+          "instruction_offset": 30478848,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30478870,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.isNilMessage[go.shape.*uint8]",
+          "target_address": 5399190080,
+          "target_offset": 30478400
+        },
+        {
+          "instruction_offset": 30478913,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30479040,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30479072,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30479104,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30479234,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30479290,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30479346,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30479375,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30478581,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30479179,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).Recv",
+      "address": 5399191104,
+      "offset": 30479424,
+      "size": 128,
+      "sha256": "e00f9600f2a8d98b8c2d4326802961f40be1f797baa5d3ac0da3ff92d1a7fdf8",
+      "calls": [
+        {
+          "instruction_offset": 30479462,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).recvHoldLastChunk",
+          "target_address": 5399187424,
+          "target_offset": 30475744
+        },
+        {
+          "instruction_offset": 30479473,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).recvDirect",
+          "target_address": 5399190176,
+          "target_offset": 30478496
+        },
+        {
+          "instruction_offset": 30479508,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+      "address": 5399191232,
+      "offset": 30479552,
+      "size": 352,
+      "sha256": "5f6c7e43861e4936990def4f7cfd37ab120969104bfd80135e2e2dad5eef521d",
+      "calls": [
+        {
+          "instruction_offset": 30479617,
+          "target": "internal/sync.(*Mutex).lockSlow",
+          "target_address": 5369378080,
+          "target_offset": 666400
+        },
+        {
+          "instruction_offset": 30479703,
+          "target": "runtime.gcWriteBarrier3",
+          "target_address": 5369332416,
+          "target_offset": 620736
+        },
+        {
+          "instruction_offset": 30479776,
+          "target": "internal/sync.(*Mutex).unlockSlow",
+          "target_address": 5369378816,
+          "target_offset": 667136
+        },
+        {
+          "instruction_offset": 30479881,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30479812,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30479840,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30479861,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).releaseLeg",
+      "address": 5399191584,
+      "offset": 30479904,
+      "size": 288,
+      "sha256": "ed47590e34d968994022e3903a0ff0964f27b1004d18448c373791ac533268cf",
+      "calls": [
+        {
+          "instruction_offset": 30479969,
+          "target": "internal/sync.(*Mutex).lockSlow",
+          "target_address": 5369378080,
+          "target_offset": 666400
+        },
+        {
+          "instruction_offset": 30480037,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30480096,
+          "target": "internal/sync.(*Mutex).unlockSlow",
+          "target_address": 5369378816,
+          "target_offset": 667136
+        },
+        {
+          "instruction_offset": 30480163,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30480128,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30480149,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).setLeg",
+      "address": 5399191872,
+      "offset": 30480192,
+      "size": 704,
+      "sha256": "a004eab86d75c25ee61e75cb21fc72c4e01030d29c7d1829876bf268b55e180c",
+      "calls": [
+        {
+          "instruction_offset": 30480274,
+          "target": "internal/sync.(*Mutex).lockSlow",
+          "target_address": 5369378080,
+          "target_offset": 666400
+        },
+        {
+          "instruction_offset": 30480512,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30480567,
+          "target": "runtime.gcWriteBarrier4",
+          "target_address": 5369332448,
+          "target_offset": 620768
+        },
+        {
+          "instruction_offset": 30480633,
+          "target": "internal/sync.(*Mutex).unlockSlow",
+          "target_address": 5369378816,
+          "target_offset": 667136
+        },
+        {
+          "instruction_offset": 30480836,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30480367,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30480684,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30480729,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30480768,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30480797,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).closedState",
+      "address": 5399192576,
+      "offset": 30480896,
+      "size": 384,
+      "sha256": "4b5c66fbc20b5a28431f828d887deb7add80bd90710018e08bc629597169f67a",
+      "calls": [
+        {
+          "instruction_offset": 30480974,
+          "target": "internal/sync.(*Mutex).lockSlow",
+          "target_address": 5369378080,
+          "target_offset": 666400
+        },
+        {
+          "instruction_offset": 30481217,
+          "target": "runtime.deferreturn",
+          "target_address": 5369051872,
+          "target_offset": 340192
+        },
+        {
+          "instruction_offset": 30481249,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30481034,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30481097,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30481140,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30481198,
+          "instruction": "call rax"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).activeLeg",
+      "address": 5399192960,
+      "offset": 30481280,
+      "size": 416,
+      "sha256": "a220c25a2ab2a48ec852d26db5b4a4f03a830e7b02949e0b0a1ed1c0c046f403",
+      "calls": [
+        {
+          "instruction_offset": 30481360,
+          "target": "internal/sync.(*Mutex).lockSlow",
+          "target_address": 5369378080,
+          "target_offset": 666400
+        },
+        {
+          "instruction_offset": 30481633,
+          "target": "runtime.deferreturn",
+          "target_address": 5369051872,
+          "target_offset": 340192
+        },
+        {
+          "instruction_offset": 30481670,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30481445,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30481481,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30481548,
+          "instruction": "call rax"
+        },
+        {
+          "instruction_offset": 30481608,
+          "instruction": "call rax"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).Header",
+      "address": 5399193376,
+      "offset": 30481696,
+      "size": 192,
+      "sha256": "89fa39e478cc4fedc914a6156802786248e681d7f4ee64c694cadf8d70b3a91c",
+      "calls": [
+        {
+          "instruction_offset": 30481761,
+          "target": "internal/sync.(*Mutex).lockSlow",
+          "target_address": 5369378080,
+          "target_offset": 666400
+        },
+        {
+          "instruction_offset": 30481824,
+          "target": "internal/sync.(*Mutex).unlockSlow",
+          "target_address": 5369378816,
+          "target_offset": 667136
+        },
+        {
+          "instruction_offset": 30481867,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30481848,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentRequest,*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentResponse]).Recv",
+      "address": 5399193568,
+      "offset": 30481888,
+      "size": 64,
+      "sha256": "4e73a4a00ff25085a967ef894b1deac16805fa2daec242eaec01043902fd7916",
+      "calls": [
+        {
+          "instruction_offset": 30481909,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).Recv",
+          "target_address": 5399191104,
+          "target_offset": 30479424
+        },
+        {
+          "instruction_offset": 30481921,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentRequest,*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentResponse]).Close",
+      "address": 5399193632,
+      "offset": 30481952,
+      "size": 64,
+      "sha256": "049df3588b1436485beb1fc36e8641c6af494a75584fdf89a18198a447d19b37",
+      "calls": [
+        {
+          "instruction_offset": 30481973,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).release",
+          "target_address": 5399191232,
+          "target_offset": 30479552
+        },
+        {
+          "instruction_offset": 30481985,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentRequest,*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentResponse]).Header",
+      "address": 5399193696,
+      "offset": 30482016,
+      "size": 64,
+      "sha256": "9597be061b0223a0a57ebdcab342bbc8d57c5d563117d88db5823c7cfc2a0ba8",
+      "calls": [
+        {
+          "instruction_offset": 30482037,
+          "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).Header",
+          "target_address": 5399193376,
+          "target_offset": 30481696
+        },
+        {
+          "instruction_offset": 30482049,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.httpErrorFromResponse",
+      "address": 5399197792,
+      "offset": 30486112,
+      "size": 1184,
+      "sha256": "ae8227d382ca492f74dc385c985c796e3453cb45259cf77033c8523c5d528152",
+      "calls": [
+        {
+          "instruction_offset": 30486229,
+          "target": "runtime.mapIterStart",
+          "target_address": 5368874112,
+          "target_offset": 162432
+        },
+        {
+          "instruction_offset": 30486272,
+          "target": "net/textproto.MIMEHeader.Get",
+          "target_address": 5374321600,
+          "target_offset": 5609920
+        },
+        {
+          "instruction_offset": 30486311,
+          "target": "net/textproto.MIMEHeader.Get",
+          "target_address": 5374321600,
+          "target_offset": 5609920
+        },
+        {
+          "instruction_offset": 30486343,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC7",
+          "target_address": 5368865472,
+          "target_offset": 153792
+        },
+        {
+          "instruction_offset": 30486389,
+          "target": "runtime.slicebytetostring",
+          "target_address": 5369172448,
+          "target_offset": 460768
+        },
+        {
+          "instruction_offset": 30486419,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30486442,
+          "target": "runtime.newobject",
+          "target_address": 5368858784,
+          "target_offset": 147104
+        },
+        {
+          "instruction_offset": 30486475,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30486550,
+          "target": "runtime.gcWriteBarrier7",
+          "target_address": 5369332544,
+          "target_offset": 620864
+        },
+        {
+          "instruction_offset": 30486661,
+          "target": "runtime.mapIterNext",
+          "target_address": 5368874208,
+          "target_offset": 162528
+        },
+        {
+          "instruction_offset": 30486709,
+          "target": "runtime.makeslice",
+          "target_address": 5369308128,
+          "target_offset": 596448
+        },
+        {
+          "instruction_offset": 30486742,
+          "target": "runtime.makemap",
+          "target_address": 5369289696,
+          "target_offset": 578016
+        },
+        {
+          "instruction_offset": 30486807,
+          "target": "runtime.mapIterStart",
+          "target_address": 5368874112,
+          "target_offset": 162432
+        },
+        {
+          "instruction_offset": 30486848,
+          "target": "runtime.mapIterNext",
+          "target_address": 5368874208,
+          "target_offset": 162528
+        },
+        {
+          "instruction_offset": 30486956,
+          "target": "runtime.typedslicecopy",
+          "target_address": 5369291200,
+          "target_offset": 579520
+        },
+        {
+          "instruction_offset": 30487008,
+          "target": "runtime.mapassign_faststr",
+          "target_address": 5368756576,
+          "target_offset": 44896
+        },
+        {
+          "instruction_offset": 30487053,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30487136,
+          "target": "runtime.mapassign_faststr",
+          "target_address": 5368756576,
+          "target_offset": 44896
+        },
+        {
+          "instruction_offset": 30487158,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30487207,
+          "target": "runtime.panicBounds",
+          "target_address": 5369333312,
+          "target_offset": 621632
+        },
+        {
+          "instruction_offset": 30487212,
+          "target": "runtime.panicBounds",
+          "target_address": 5369333312,
+          "target_offset": 621632
+        },
+        {
+          "instruction_offset": 30487238,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).ClassifyTransportError",
+      "address": 5399212192,
+      "offset": 30500512,
+      "size": 384,
+      "sha256": "54ec10b846de71215cbe6b74deb3345295aea4861f3e93802936ced7861c70bb",
+      "calls": [
+        {
+          "instruction_offset": 30500622,
+          "target": "google3/third_party/jetski/cortex/utils/utils.ClassifyAPIErrorStrictMidStream",
+          "target_address": 5394268480,
+          "target_offset": 25556800
+        },
+        {
+          "instruction_offset": 30500725,
+          "target": "google3/third_party/jetski/cortex/utils/utils.GeneratorErrorToDetails",
+          "target_address": 5394248192,
+          "target_offset": 25536512
+        },
+        {
+          "instruction_offset": 30500736,
+          "target": "google3/third_party/jetski/cortex_pb/cortex_go_proto.(*CortexErrorDetails).GetUserErrorNumber",
+          "target_address": 5377194304,
+          "target_offset": 8482624
+        },
+        {
+          "instruction_offset": 30500868,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.normalizeCallError",
+      "address": 5399216704,
+      "offset": 30505024,
+      "size": 608,
+      "sha256": "da1d0240564fdb2666879187bbccb744810793459f9555796e6170740a997a72",
+      "calls": [
+        {
+          "instruction_offset": 30505187,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30505216,
+          "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.isInternalTimeoutCause",
+          "target_address": 5399216544,
+          "target_offset": 30504864
+        },
+        {
+          "instruction_offset": 30505291,
+          "target": "runtime.convT64",
+          "target_address": 5369287712,
+          "target_offset": 576032
+        },
+        {
+          "instruction_offset": 30505337,
+          "target": "fmt.errorf",
+          "target_address": 5370037024,
+          "target_offset": 1325344
+        },
+        {
+          "instruction_offset": 30505367,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC2",
+          "target_address": 5368861024,
+          "target_offset": 149344
+        },
+        {
+          "instruction_offset": 30505427,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC7",
+          "target_address": 5368865472,
+          "target_offset": 153792
+        },
+        {
+          "instruction_offset": 30505463,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30505510,
+          "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.normalizeHTTPError",
+          "target_address": 5399217312,
+          "target_offset": 30505632
+        },
+        {
+          "instruction_offset": 30505558,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": [
+        {
+          "instruction_offset": 30505141,
+          "instruction": "call rcx"
+        },
+        {
+          "instruction_offset": 30505171,
+          "instruction": "call rcx"
+        }
+      ]
+    },
+    {
+      "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.normalizeHTTPError",
+      "address": 5399217312,
+      "offset": 30505632,
+      "size": 1728,
+      "sha256": "549466c50ff1699af89e97071dce5c5c9a3aa83cda20d46e37427728c71c196d",
+      "calls": [
+        {
+          "instruction_offset": 30505728,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 30505767,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 30505818,
+          "target": "google3/third_party/jetski/model_api/transports/transports.IsMidStreamError",
+          "target_address": 5390886208,
+          "target_offset": 22174528
+        },
+        {
+          "instruction_offset": 30505862,
+          "target": "google3/third_party/jetski/model_api/transports/transports.MarkMidStream",
+          "target_address": 5390886400,
+          "target_offset": 22174720
+        },
+        {
+          "instruction_offset": 30505888,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC1",
+          "target_address": 5368860480,
+          "target_offset": 148800
+        },
+        {
+          "instruction_offset": 30505927,
+          "target": "errors.As",
+          "target_address": 5369373984,
+          "target_offset": 662304
+        },
+        {
+          "instruction_offset": 30506007,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC7",
+          "target_address": 5368865472,
+          "target_offset": 153792
+        },
+        {
+          "instruction_offset": 30506070,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30506101,
+          "target": "google3/third_party/jetski/cortex/utils/utils.(*HTTPError).GRPCStatus",
+          "target_address": 5394240608,
+          "target_offset": 25528928
+        },
+        {
+          "instruction_offset": 30506176,
+          "target": "google3/third_party/jetski/cortex/utils/utils.RPCStatusFromBody",
+          "target_address": 5394267008,
+          "target_offset": 25555328
+        },
+        {
+          "instruction_offset": 30506198,
+          "target": "google3/google/rpc/status_go_proto.(*Status).GetMessage",
+          "target_address": 5373047424,
+          "target_offset": 4335744
+        },
+        {
+          "instruction_offset": 30506228,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30506307,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30506353,
+          "target": "errors.Is",
+          "target_address": 5369373184,
+          "target_offset": 661504
+        },
+        {
+          "instruction_offset": 30506386,
+          "target": "google3/third_party/golang/grpc/status/status.FromError",
+          "target_address": 5374263840,
+          "target_offset": 5552160
+        },
+        {
+          "instruction_offset": 30506448,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC7",
+          "target_address": 5368865472,
+          "target_offset": 153792
+        },
+        {
+          "instruction_offset": 30506501,
+          "target": "runtime.gcWriteBarrier1",
+          "target_address": 5369332352,
+          "target_offset": 620672
+        },
+        {
+          "instruction_offset": 30506574,
+          "target": "google3/third_party/jetski/cortex/utils/utils.ExtractRetryDelayFromError",
+          "target_address": 5394265504,
+          "target_offset": 25553824
+        },
+        {
+          "instruction_offset": 30506667,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC5",
+          "target_address": 5368863648,
+          "target_offset": 151968
+        },
+        {
+          "instruction_offset": 30506714,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC4",
+          "target_address": 5368862816,
+          "target_offset": 151136
+        },
+        {
+          "instruction_offset": 30506758,
+          "target": "runtime.gcWriteBarrier3",
+          "target_address": 5369332416,
+          "target_offset": 620736
+        },
+        {
+          "instruction_offset": 30506848,
+          "target": "google3/google/protobuf/any_go_proto.(*Any).MessageIs",
+          "target_address": 5372373632,
+          "target_offset": 3661952
+        },
+        {
+          "instruction_offset": 30506912,
+          "target": "google3/google/protobuf/any_go_proto.(*Any).MessageIs",
+          "target_address": 5372373632,
+          "target_offset": 3661952
+        },
+        {
+          "instruction_offset": 30506966,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC4",
+          "target_address": 5368862816,
+          "target_offset": 151136
+        },
+        {
+          "instruction_offset": 30507019,
+          "target": "google3/google/protobuf/any_go_proto.UnmarshalTo",
+          "target_address": 5372372448,
+          "target_offset": 3660768
+        },
+        {
+          "instruction_offset": 30507078,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30507142,
+          "target": "runtime.mallocgcSmallScanNoHeaderSC6",
+          "target_address": 5368864640,
+          "target_offset": 152960
+        },
+        {
+          "instruction_offset": 30507200,
+          "target": "google3/google/protobuf/any_go_proto.UnmarshalTo",
+          "target_address": 5372372448,
+          "target_offset": 3660768
+        },
+        {
+          "instruction_offset": 30507264,
+          "target": "runtime.gcWriteBarrier2",
+          "target_address": 5369332384,
+          "target_offset": 620704
+        },
+        {
+          "instruction_offset": 30507328,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    },
+    {
+      "name": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).ClassifyTransportError",
+      "address": 5407588192,
+      "offset": 38876512,
+      "size": 256,
+      "sha256": "28544b66473b8d9f2192dae518c7dbe174c943351120cfe070ad59893e65a789",
+      "calls": [
+        {
+          "instruction_offset": 38876585,
+          "target": "google3/third_party/jetski/model_api/transports/transports.WithCapacityRetryAllowed",
+          "target_address": 5390877408,
+          "target_offset": 22165728
+        },
+        {
+          "instruction_offset": 38876608,
+          "target": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).ClassifyTransportError",
+          "target_address": 5399212192,
+          "target_offset": 30500512
+        },
+        {
+          "instruction_offset": 38876727,
+          "target": "runtime.morestack_noctxt",
+          "target_address": 5369325152,
+          "target_offset": 613472
+        }
+      ],
+      "indirect_calls": []
+    }
+  ],
+  "verified_direct_calls": 555,
+  "indirect_sites": 73,
+  "transport_table": {
+    "offset": 205650872,
+    "interface": "*transports.ProtoTransport[*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentRequest,*google3/google/internal/cloud/code/v1internal/v1internal_prediction_service_go_proto.GenerateContentResponse]",
+    "concrete": "*codeassistclient.ccpaHTTPTransport",
+    "methods": [
+      {
+        "name": "ClassifyTransportError",
+        "slot": 24,
+        "address": 5407588192,
+        "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).ClassifyTransportError",
+        "offset": 38876512
+      },
+      {
+        "name": "Stream",
+        "slot": 32,
+        "address": 5407587072,
+        "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).Stream",
+        "offset": 38875392
+      },
+      {
+        "name": "Unary",
+        "slot": 40,
+        "address": 5407587680,
+        "function": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*ccpaHTTPTransport).Unary",
+        "offset": 38876000
+      }
+    ]
+  },
+  "function_values": [
+    {
+      "offset": 205911224,
+      "address": 5379179520,
+      "function": "google3/third_party/golang/googleuuid/uuid.NewString",
+      "function_offset": 10467840
+    }
+  ],
+  "budget_error_literals": [
+    {
+      "offset": 75368165,
+      "bytes": 17,
+      "value": "max_output_tokens"
+    },
+    {
+      "offset": 76033534,
+      "bytes": 26,
+      "value": "has already been exhausted"
+    },
+    {
+      "offset": 77119445,
+      "bytes": 66,
+      "value": "the input token count exceeds the maximum number of tokens allowed"
+    },
+    {
+      "offset": 76524369,
+      "bytes": 38,
+      "value": "more than the max tokens limit allowed"
+    }
+  ],
+  "error_primitives": [
+    {
+      "interface_value_offset": 221052896,
+      "error_data_offset": 221053056,
+      "string_offset": 74165010,
+      "value": "EOF"
+    },
+    {
+      "interface_value_offset": 221052032,
+      "error_data_offset": 221052064,
+      "string_offset": 75282810,
+      "value": "context canceled"
+    },
+    {
+      "interface_value_offset": 221052912,
+      "error_data_offset": 221053072,
+      "string_offset": 75103153,
+      "value": "unexpected EOF"
+    }
+  ],
+  "disassembly": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\C3-retry-contract.disasm.txt",
+    "bytes": 957840,
+    "sha256": "126f96209c989317a16d4f817e0b6dd8df256cf44029e1e903836dfd7d252e7a"
+  },
+  "tool": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\tools\\pe-disasm.exe",
+    "sha256": "58a58c17d53c6f605c43e869258496296ff2102da4d105eb69570cc180b0f6d4",
+    "exit_status": 0,
+    "stderr": ""
+  }
+}

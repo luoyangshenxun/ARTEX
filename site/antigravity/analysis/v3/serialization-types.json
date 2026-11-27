@@ -1,0 +1,1509 @@
+{
+  "sample": "M3",
+  "level": "E3",
+  "file": "../unpacked/macos-app-2.35.2/Antigravity.app/Contents/Resources/bin/language_server",
+  "chain": [
+    {
+      "name": "*v1internal_prediction_service_go_proto.GenerateContentRequest",
+      "address": 4448233304,
+      "offset": 153266008,
+      "kind": 25,
+      "size": 152,
+      "fields": [
+        {
+          "name": "state",
+          "offset": 0,
+          "descriptor_offset": 153266104,
+          "type": {
+            "name": "*impl.MessageState",
+            "address": 4444773640,
+            "offset": 149806344,
+            "kind": 25
+          }
+        },
+        {
+          "name": "Project",
+          "offset": 8,
+          "descriptor_offset": 153266128,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "RequestId",
+          "offset": 24,
+          "descriptor_offset": 153266152,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "Request",
+          "offset": 40,
+          "descriptor_offset": 153266176,
+          "type": {
+            "name": "*prediction_service_go_proto.GenerateContentRequest",
+            "address": 4430623064,
+            "offset": 135655768,
+            "kind": 22,
+            "element_address": 4449332624
+          }
+        },
+        {
+          "name": "Model",
+          "offset": 48,
+          "descriptor_offset": 153266200,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "UserPromptId",
+          "offset": 64,
+          "descriptor_offset": 153266224,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "UserAgent",
+          "offset": 80,
+          "descriptor_offset": 153266248,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "RequestType",
+          "offset": 96,
+          "descriptor_offset": 153266272,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "EnabledCreditTypes",
+          "offset": 112,
+          "descriptor_offset": 153266296,
+          "type": {
+            "name": "*[]credits_go_proto.Credits_CreditType",
+            "address": 4432319240,
+            "offset": 137351944,
+            "kind": 23
+          }
+        },
+        {
+          "name": "unknownFields",
+          "offset": 136,
+          "descriptor_offset": 153266320,
+          "type": {
+            "name": "*[]uint8",
+            "address": 4427637128,
+            "offset": 132669832,
+            "kind": 22,
+            "element_address": 4432456552
+          }
+        },
+        {
+          "name": "sizeCache",
+          "offset": 144,
+          "descriptor_offset": 153266344,
+          "type": {
+            "name": "*int32",
+            "address": 4436934024,
+            "offset": 141966728,
+            "kind": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "*prediction_service_go_proto.GenerateContentRequest",
+      "address": 4449332624,
+      "offset": 154365328,
+      "kind": 25,
+      "size": 320,
+      "fields": [
+        {
+          "name": "state",
+          "offset": 0,
+          "descriptor_offset": 154365424,
+          "type": {
+            "name": "*impl.MessageState",
+            "address": 4444773640,
+            "offset": 149806344,
+            "kind": 25
+          }
+        },
+        {
+          "name": "Endpoint",
+          "offset": 8,
+          "descriptor_offset": 154365448,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "Model",
+          "offset": 24,
+          "descriptor_offset": 154365472,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "Contents",
+          "offset": 40,
+          "descriptor_offset": 154365496,
+          "type": {
+            "name": "*[]*content_go_proto.Content",
+            "address": 4432186856,
+            "offset": 137219560,
+            "kind": 23
+          }
+        },
+        {
+          "name": "SystemInstruction",
+          "offset": 64,
+          "descriptor_offset": 154365520,
+          "type": {
+            "name": "*content_go_proto.Content",
+            "address": 4428457456,
+            "offset": 133490160,
+            "kind": 22,
+            "element_address": 4445473136
+          }
+        },
+        {
+          "name": "PreambleConfig",
+          "offset": 72,
+          "descriptor_offset": 154365544,
+          "type": {
+            "name": "*content_go_proto.PreambleConfig",
+            "address": 4428499136,
+            "offset": 133531840,
+            "kind": 22,
+            "element_address": 4445475512
+          }
+        },
+        {
+          "name": "CachedContent",
+          "offset": 80,
+          "descriptor_offset": 154365568,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "Tools",
+          "offset": 96,
+          "descriptor_offset": 154365592,
+          "type": {
+            "name": "*[]*tool_go_proto.Tool",
+            "address": 4432266264,
+            "offset": 137298968,
+            "kind": 23
+          }
+        },
+        {
+          "name": "ToolConfig",
+          "offset": 120,
+          "descriptor_offset": 154365616,
+          "type": {
+            "name": "*tool_go_proto.ToolConfig",
+            "address": 4431457392,
+            "offset": 136490096,
+            "kind": 22,
+            "element_address": 4447020184
+          }
+        },
+        {
+          "name": "Labels",
+          "offset": 128,
+          "descriptor_offset": 154365640,
+          "type": {
+            "name": "*map[string]string",
+            "address": 4434138112,
+            "offset": 139170816,
+            "kind": 21
+          }
+        },
+        {
+          "name": "SafetySettings",
+          "offset": 136,
+          "descriptor_offset": 154365664,
+          "type": {
+            "name": "*[]*content_go_proto.SafetySetting",
+            "address": 4432188816,
+            "offset": 137221520,
+            "kind": 23
+          }
+        },
+        {
+          "name": "ModelArmorConfig",
+          "offset": 160,
+          "descriptor_offset": 154365688,
+          "type": {
+            "name": "*content_go_proto.ModelArmorConfig",
+            "address": 4428491320,
+            "offset": 133524024,
+            "kind": 22,
+            "element_address": 4446410872
+          }
+        },
+        {
+          "name": "GenerationConfig",
+          "offset": 168,
+          "descriptor_offset": 154365712,
+          "type": {
+            "name": "*content_go_proto.GenerationConfig",
+            "address": 4428464408,
+            "offset": 133497112,
+            "kind": 22,
+            "element_address": 4449549552
+          }
+        },
+        {
+          "name": "ServiceAccount",
+          "offset": 176,
+          "descriptor_offset": 154365736,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "SessionId",
+          "offset": 192,
+          "descriptor_offset": 154365760,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "UniserveEndpointOverride",
+          "offset": 208,
+          "descriptor_offset": 154365784,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "GlobalEndpointTargetLocationHintTestingOnly",
+          "offset": 224,
+          "descriptor_offset": 154365808,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "ServiceTier",
+          "offset": 240,
+          "descriptor_offset": 154365832,
+          "type": {
+            "name": "*service_tier_go_proto.ServiceTier",
+            "address": 4431091344,
+            "offset": 136124048,
+            "kind": 22,
+            "element_address": 4441218088
+          }
+        },
+        {
+          "name": "ImplicitCacheConfig",
+          "offset": 248,
+          "descriptor_offset": 154365856,
+          "type": {
+            "name": "*cached_content_go_proto.ContextCacheConfig",
+            "address": 4428000160,
+            "offset": 133032864,
+            "kind": 22,
+            "element_address": 4444700872
+          }
+        },
+        {
+          "name": "AdmitTime",
+          "offset": 256,
+          "descriptor_offset": 154365880,
+          "type": {
+            "name": "*timestamppb.Timestamp",
+            "address": 4431419040,
+            "offset": 136451744,
+            "kind": 22,
+            "element_address": 4445414600
+          }
+        },
+        {
+          "name": "FailFast",
+          "offset": 264,
+          "descriptor_offset": 154365904,
+          "type": {
+            "name": "*bool",
+            "address": 4436934728,
+            "offset": 141967432,
+            "kind": 1
+          }
+        },
+        {
+          "name": "ContinuationToken",
+          "offset": 272,
+          "descriptor_offset": 154365928,
+          "type": {
+            "name": "*[]uint8",
+            "address": 4432456552,
+            "offset": 137489256,
+            "kind": 23
+          }
+        },
+        {
+          "name": "OutputConfig",
+          "offset": 296,
+          "descriptor_offset": 154365952,
+          "type": {
+            "name": "*prediction_service_go_proto.GenerateContentRequest_OutputConfig",
+            "address": 4430624056,
+            "offset": 135656760,
+            "kind": 22,
+            "element_address": 4444543432
+          }
+        },
+        {
+          "name": "unknownFields",
+          "offset": 304,
+          "descriptor_offset": 154365976,
+          "type": {
+            "name": "*[]uint8",
+            "address": 4427637128,
+            "offset": 132669832,
+            "kind": 22,
+            "element_address": 4432456552
+          }
+        },
+        {
+          "name": "sizeCache",
+          "offset": 312,
+          "descriptor_offset": 154366000,
+          "type": {
+            "name": "*int32",
+            "address": 4436934024,
+            "offset": 141966728,
+            "kind": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "*content_go_proto.GenerationConfig",
+      "address": 4449549552,
+      "offset": 154582256,
+      "kind": 25,
+      "size": 376,
+      "fields": [
+        {
+          "name": "state",
+          "offset": 0,
+          "descriptor_offset": 154582352,
+          "type": {
+            "name": "*impl.MessageState",
+            "address": 4444773640,
+            "offset": 149806344,
+            "kind": 25
+          }
+        },
+        {
+          "name": "Temperature",
+          "offset": 8,
+          "descriptor_offset": 154582376,
+          "type": {
+            "name": "*float32",
+            "address": 4429044224,
+            "offset": 134076928,
+            "kind": 22,
+            "element_address": 4436934600
+          }
+        },
+        {
+          "name": "TopP",
+          "offset": 16,
+          "descriptor_offset": 154582400,
+          "type": {
+            "name": "*float32",
+            "address": 4429044224,
+            "offset": 134076928,
+            "kind": 22,
+            "element_address": 4436934600
+          }
+        },
+        {
+          "name": "TopK",
+          "offset": 24,
+          "descriptor_offset": 154582424,
+          "type": {
+            "name": "*float32",
+            "address": 4429044224,
+            "offset": 134076928,
+            "kind": 22,
+            "element_address": 4436934600
+          }
+        },
+        {
+          "name": "CandidateCount",
+          "offset": 32,
+          "descriptor_offset": 154582448,
+          "type": {
+            "name": "*int32",
+            "address": 4429439056,
+            "offset": 134471760,
+            "kind": 22,
+            "element_address": 4436934024
+          }
+        },
+        {
+          "name": "MaxOutputTokens",
+          "offset": 40,
+          "descriptor_offset": 154582472,
+          "type": {
+            "name": "*int32",
+            "address": 4429439056,
+            "offset": 134471760,
+            "kind": 22,
+            "element_address": 4436934024
+          }
+        },
+        {
+          "name": "StopSequences",
+          "offset": 48,
+          "descriptor_offset": 154582496,
+          "type": {
+            "name": "*[]string",
+            "address": 4432446864,
+            "offset": 137479568,
+            "kind": 23
+          }
+        },
+        {
+          "name": "ResponseLogprobs",
+          "offset": 72,
+          "descriptor_offset": 154582520,
+          "type": {
+            "name": "*bool",
+            "address": 4427968800,
+            "offset": 133001504,
+            "kind": 22,
+            "element_address": 4436934728
+          }
+        },
+        {
+          "name": "Logprobs",
+          "offset": 80,
+          "descriptor_offset": 154582544,
+          "type": {
+            "name": "*int32",
+            "address": 4429439056,
+            "offset": 134471760,
+            "kind": 22,
+            "element_address": 4436934024
+          }
+        },
+        {
+          "name": "RequestLogprobs",
+          "offset": 88,
+          "descriptor_offset": 154582568,
+          "type": {
+            "name": "*bool",
+            "address": 4427968800,
+            "offset": 133001504,
+            "kind": 22,
+            "element_address": 4436934728
+          }
+        },
+        {
+          "name": "RequestTopKLogprobs",
+          "offset": 96,
+          "descriptor_offset": 154582592,
+          "type": {
+            "name": "*int32",
+            "address": 4429439056,
+            "offset": 134471760,
+            "kind": 22,
+            "element_address": 4436934024
+          }
+        },
+        {
+          "name": "RequestLogprobsConfig",
+          "offset": 104,
+          "descriptor_offset": 154582616,
+          "type": {
+            "name": "*content_go_proto.RequestLogprobsConfig",
+            "address": 4428501784,
+            "offset": 133534488,
+            "kind": 22,
+            "element_address": 4445475944
+          }
+        },
+        {
+          "name": "PresencePenalty",
+          "offset": 112,
+          "descriptor_offset": 154582640,
+          "type": {
+            "name": "*float32",
+            "address": 4429044224,
+            "offset": 134076928,
+            "kind": 22,
+            "element_address": 4436934600
+          }
+        },
+        {
+          "name": "FrequencyPenalty",
+          "offset": 120,
+          "descriptor_offset": 154582664,
+          "type": {
+            "name": "*float32",
+            "address": 4429044224,
+            "offset": 134076928,
+            "kind": 22,
+            "element_address": 4436934600
+          }
+        },
+        {
+          "name": "LogitBias",
+          "offset": 128,
+          "descriptor_offset": 154582688,
+          "type": {
+            "name": "*map[string]float32",
+            "address": 4433986744,
+            "offset": 139019448,
+            "kind": 21
+          }
+        },
+        {
+          "name": "Echo",
+          "offset": 136,
+          "descriptor_offset": 154582712,
+          "type": {
+            "name": "*bool",
+            "address": 4427968800,
+            "offset": 133001504,
+            "kind": 22,
+            "element_address": 4436934728
+          }
+        },
+        {
+          "name": "Seed",
+          "offset": 144,
+          "descriptor_offset": 154582736,
+          "type": {
+            "name": "*int32",
+            "address": 4429439056,
+            "offset": 134471760,
+            "kind": 22,
+            "element_address": 4436934024
+          }
+        },
+        {
+          "name": "ResponseMimeType",
+          "offset": 152,
+          "descriptor_offset": 154582760,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "ResponseSchema",
+          "offset": 168,
+          "descriptor_offset": 154582784,
+          "type": {
+            "name": "*openapi_go_proto.Schema",
+            "address": 4430406408,
+            "offset": 135439112,
+            "kind": 22,
+            "element_address": 4449469496
+          }
+        },
+        {
+          "name": "ResponseJsonSchema",
+          "offset": 176,
+          "descriptor_offset": 154582808,
+          "type": {
+            "name": "*structpb.Value",
+            "address": 4431318232,
+            "offset": 136350936,
+            "kind": 22,
+            "element_address": 4444578952
+          }
+        },
+        {
+          "name": "ResponseRegexConstraint",
+          "offset": 184,
+          "descriptor_offset": 154582832,
+          "type": {
+            "name": "*string",
+            "address": 4431294520,
+            "offset": 136327224,
+            "kind": 22,
+            "element_address": 4436933704
+          }
+        },
+        {
+          "name": "ResponseStyle",
+          "offset": 192,
+          "descriptor_offset": 154582856,
+          "type": {
+            "name": "*content_go_proto.GenerationConfig_ResponseStyle",
+            "address": 4442834008,
+            "offset": 147866712,
+            "kind": 5
+          }
+        },
+        {
+          "name": "RoutingConfig",
+          "offset": 200,
+          "descriptor_offset": 154582880,
+          "type": {
+            "name": "*content_go_proto.GenerationConfig_RoutingConfig",
+            "address": 4428467080,
+            "offset": 133499784,
+            "kind": 22,
+            "element_address": 4444549768
+          }
+        },
+        {
+          "name": "MinP",
+          "offset": 208,
+          "descriptor_offset": 154582904,
+          "type": {
+            "name": "*float32",
+            "address": 4429044224,
+            "offset": 134076928,
+            "kind": 22,
+            "element_address": 4436934600
+          }
+        },
+        {
+          "name": "AudioTimestamp",
+          "offset": 216,
+          "descriptor_offset": 154582928,
+          "type": {
+            "name": "*bool",
+            "address": 4427968800,
+            "offset": 133001504,
+            "kind": 22,
+            "element_address": 4436934728
+          }
+        },
+        {
+          "name": "ResponseModalities",
+          "offset": 224,
+          "descriptor_offset": 154582952,
+          "type": {
+            "name": "*[]content_go_proto.GenerationConfig_Modality",
+            "address": 4432314928,
+            "offset": 137347632,
+            "kind": 23
+          }
+        },
+        {
+          "name": "MediaResolution",
+          "offset": 248,
+          "descriptor_offset": 154582976,
+          "type": {
+            "name": "*content_go_proto.GenerationConfig_MediaResolution",
+            "address": 4428465672,
+            "offset": 133498376,
+            "kind": 22,
+            "element_address": 4442833528
+          }
+        },
+        {
+          "name": "SpeechConfig",
+          "offset": 256,
+          "descriptor_offset": 154583000,
+          "type": {
+            "name": "*content_go_proto.SpeechConfig",
+            "address": 4428508112,
+            "offset": 133540816,
+            "kind": 22,
+            "element_address": 4447850456
+          }
+        },
+        {
+          "name": "ContextConfig",
+          "offset": 264,
+          "descriptor_offset": 154583024,
+          "type": {
+            "name": "*content_go_proto.GenerationConfig_ContextConfig",
+            "address": 4428465168,
+            "offset": 133497872,
+            "kind": 22,
+            "element_address": 4444549576
+          }
+        },
+        {
+          "name": "ThinkingConfig",
+          "offset": 272,
+          "descriptor_offset": 154583048,
+          "type": {
+            "name": "*content_go_proto.GenerationConfig_ThinkingConfig",
+            "address": 4428468936,
+            "offset": 133501640,
+            "kind": 22,
+            "element_address": 4447849520
+          }
+        },
+        {
+          "name": "ModelConfig",
+          "offset": 280,
+          "descriptor_offset": 154583072,
+          "type": {
+            "name": "*content_go_proto.GenerationConfig_ModelConfig",
+            "address": 4428466176,
+            "offset": 133498880,
+            "kind": 22,
+            "element_address": 4445473352
+          }
+        },
+        {
+          "name": "EnableAffectiveDialog",
+          "offset": 288,
+          "descriptor_offset": 154583096,
+          "type": {
+            "name": "*bool",
+            "address": 4427968800,
+            "offset": 133001504,
+            "kind": 22,
+            "element_address": 4436934728
+          }
+        },
+        {
+          "name": "ImageConfig",
+          "offset": 296,
+          "descriptor_offset": 154583120,
+          "type": {
+            "name": "*content_go_proto.ImageConfig",
+            "address": 4428481432,
+            "offset": 133514136,
+            "kind": 22,
+            "element_address": 4448075832
+          }
+        },
+        {
+          "name": "VideoConfig",
+          "offset": 304,
+          "descriptor_offset": 154583144,
+          "type": {
+            "name": "*content_go_proto.VideoConfig",
+            "address": 4428515776,
+            "offset": 133548480,
+            "kind": 22,
+            "element_address": 4444552264
+          }
+        },
+        {
+          "name": "ResponseFormat",
+          "offset": 312,
+          "descriptor_offset": 154583168,
+          "type": {
+            "name": "*[]*content_go_proto.ResponseFormat",
+            "address": 4432188480,
+            "offset": 137221184,
+            "kind": 23
+          }
+        },
+        {
+          "name": "AudioTranscriptionConfig",
+          "offset": 336,
+          "descriptor_offset": 154583192,
+          "type": {
+            "name": "*content_go_proto.AudioTranscriptionConfig",
+            "address": 4428450496,
+            "offset": 133483200,
+            "kind": 22,
+            "element_address": 4448246624
+          }
+        },
+        {
+          "name": "SkipSummaryOnResponse",
+          "offset": 344,
+          "descriptor_offset": 154583216,
+          "type": {
+            "name": "*bool",
+            "address": 4436934728,
+            "offset": 141967432,
+            "kind": 1
+          }
+        },
+        {
+          "name": "TranslationConfig",
+          "offset": 352,
+          "descriptor_offset": 154583240,
+          "type": {
+            "name": "*content_go_proto.TranslationConfig",
+            "address": 4428512512,
+            "offset": 133545216,
+            "kind": 22,
+            "element_address": 4445477024
+          }
+        },
+        {
+          "name": "unknownFields",
+          "offset": 360,
+          "descriptor_offset": 154583264,
+          "type": {
+            "name": "*[]uint8",
+            "address": 4427637128,
+            "offset": 132669832,
+            "kind": 22,
+            "element_address": 4432456552
+          }
+        },
+        {
+          "name": "sizeCache",
+          "offset": 368,
+          "descriptor_offset": 154583288,
+          "type": {
+            "name": "*int32",
+            "address": 4436934024,
+            "offset": 141966728,
+            "kind": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "*content_go_proto.GenerationConfig_ThinkingConfig",
+      "address": 4447849520,
+      "offset": 152882224,
+      "kind": 25,
+      "size": 72,
+      "fields": [
+        {
+          "name": "state",
+          "offset": 0,
+          "descriptor_offset": 152882320,
+          "type": {
+            "name": "*impl.MessageState",
+            "address": 4444773640,
+            "offset": 149806344,
+            "kind": 25
+          }
+        },
+        {
+          "name": "IncludeThoughts",
+          "offset": 8,
+          "descriptor_offset": 152882344,
+          "type": {
+            "name": "*bool",
+            "address": 4427968800,
+            "offset": 133001504,
+            "kind": 22,
+            "element_address": 4436934728
+          }
+        },
+        {
+          "name": "ThinkingBudget",
+          "offset": 16,
+          "descriptor_offset": 152882368,
+          "type": {
+            "name": "*int32",
+            "address": 4429439056,
+            "offset": 134471760,
+            "kind": 22,
+            "element_address": 4436934024
+          }
+        },
+        {
+          "name": "ThinkingLevel",
+          "offset": 24,
+          "descriptor_offset": 152882392,
+          "type": {
+            "name": "*content_go_proto.GenerationConfig_ThinkingConfig_ThinkingLevel",
+            "address": 4428469936,
+            "offset": 133502640,
+            "kind": 22,
+            "element_address": 4442834488
+          }
+        },
+        {
+          "name": "IncludeRawThoughts",
+          "offset": 32,
+          "descriptor_offset": 152882416,
+          "type": {
+            "name": "*bool",
+            "address": 4436934728,
+            "offset": 141967432,
+            "kind": 1
+          }
+        },
+        {
+          "name": "EnableThinking",
+          "offset": 40,
+          "descriptor_offset": 152882440,
+          "type": {
+            "name": "*bool",
+            "address": 4427968800,
+            "offset": 133001504,
+            "kind": 22,
+            "element_address": 4436934728
+          }
+        },
+        {
+          "name": "PrefixMismatchBehavior",
+          "offset": 48,
+          "descriptor_offset": 152882464,
+          "type": {
+            "name": "*content_go_proto.GenerationConfig_ThinkingConfig_PrefixMismatchBehavior",
+            "address": 4442834328,
+            "offset": 147867032,
+            "kind": 5
+          }
+        },
+        {
+          "name": "unknownFields",
+          "offset": 56,
+          "descriptor_offset": 152882488,
+          "type": {
+            "name": "*[]uint8",
+            "address": 4427637128,
+            "offset": 132669832,
+            "kind": 22,
+            "element_address": 4432456552
+          }
+        },
+        {
+          "name": "sizeCache",
+          "offset": 64,
+          "descriptor_offset": 152882512,
+          "type": {
+            "name": "*int32",
+            "address": 4436934024,
+            "offset": 141966728,
+            "kind": 5
+          }
+        }
+      ]
+    }
+  ],
+  "leaf": {
+    "name": "ThinkingLevel",
+    "offset": 24,
+    "descriptor_offset": 152882392,
+    "type": {
+      "name": "*content_go_proto.GenerationConfig_ThinkingConfig_ThinkingLevel",
+      "address": 4428469936,
+      "offset": 133502640,
+      "kind": 22,
+      "element_address": 4442834488
+    }
+  },
+  "signatures": [
+    {
+      "name": "*codeium_common_go_proto.ChatToolCall",
+      "address": 4448490752,
+      "offset": 153523456,
+      "kind": 25,
+      "size": 200,
+      "fields": [
+        {
+          "name": "state",
+          "offset": 0,
+          "descriptor_offset": 153523552,
+          "type": {
+            "name": "*impl.MessageState",
+            "address": 4444773640,
+            "offset": 149806344,
+            "kind": 25
+          }
+        },
+        {
+          "name": "Id",
+          "offset": 8,
+          "descriptor_offset": 153523576,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "Name",
+          "offset": 24,
+          "descriptor_offset": 153523600,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "ArgumentsJson",
+          "offset": 40,
+          "descriptor_offset": 153523624,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "InvalidJsonStr",
+          "offset": 56,
+          "descriptor_offset": 153523648,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "InvalidJsonErr",
+          "offset": 72,
+          "descriptor_offset": 153523672,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "ThoughtSignature",
+          "offset": 88,
+          "descriptor_offset": 153523696,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "ThinkingSignature",
+          "offset": 104,
+          "descriptor_offset": 153523720,
+          "type": {
+            "name": "*[]uint8",
+            "address": 4432456552,
+            "offset": 137489256,
+            "kind": 23
+          }
+        },
+        {
+          "name": "OriginalArgumentsJson",
+          "offset": 128,
+          "descriptor_offset": 153523744,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "OriginalName",
+          "offset": 144,
+          "descriptor_offset": 153523768,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "FunctionCallParts",
+          "offset": 160,
+          "descriptor_offset": 153523792,
+          "type": {
+            "name": "*[]*codeium_common_go_proto.Media",
+            "address": 4432181424,
+            "offset": 137214128,
+            "kind": 23
+          }
+        },
+        {
+          "name": "unknownFields",
+          "offset": 184,
+          "descriptor_offset": 153523816,
+          "type": {
+            "name": "*[]uint8",
+            "address": 4427637128,
+            "offset": 132669832,
+            "kind": 22,
+            "element_address": 4432456552
+          }
+        },
+        {
+          "name": "sizeCache",
+          "offset": 192,
+          "descriptor_offset": 153523840,
+          "type": {
+            "name": "*int32",
+            "address": 4436934024,
+            "offset": 141966728,
+            "kind": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "*chat_go_proto.ChatMessagePrompt",
+      "address": 4449373904,
+      "offset": 154406608,
+      "kind": 25,
+      "size": 392,
+      "fields": [
+        {
+          "name": "state",
+          "offset": 0,
+          "descriptor_offset": 154406704,
+          "type": {
+            "name": "*impl.MessageState",
+            "address": 4444773640,
+            "offset": 149806344,
+            "kind": 25
+          }
+        },
+        {
+          "name": "MessageId",
+          "offset": 8,
+          "descriptor_offset": 154406728,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "Source",
+          "offset": 24,
+          "descriptor_offset": 154406752,
+          "type": {
+            "name": "*codeium_common_go_proto.ChatMessageSource",
+            "address": 4441022968,
+            "offset": 146055672,
+            "kind": 5
+          }
+        },
+        {
+          "name": "Prompt",
+          "offset": 32,
+          "descriptor_offset": 154406776,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "PromptStruct",
+          "offset": 48,
+          "descriptor_offset": 154406800,
+          "type": {
+            "name": "*content_go_proto.Struct",
+            "address": 4428509744,
+            "offset": 133542448,
+            "kind": 22,
+            "element_address": 4444600072
+          }
+        },
+        {
+          "name": "NumTokens",
+          "offset": 56,
+          "descriptor_offset": 154406824,
+          "type": {
+            "name": "*uint32",
+            "address": 4436934088,
+            "offset": 141966792,
+            "kind": 10
+          }
+        },
+        {
+          "name": "SafeForCodeTelemetry",
+          "offset": 60,
+          "descriptor_offset": 154406848,
+          "type": {
+            "name": "*bool",
+            "address": 4436934728,
+            "offset": 141967432,
+            "kind": 1
+          }
+        },
+        {
+          "name": "ToolCalls",
+          "offset": 64,
+          "descriptor_offset": 154406872,
+          "type": {
+            "name": "*[]*codeium_common_go_proto.ChatToolCall",
+            "address": 4432178456,
+            "offset": 137211160,
+            "kind": 23
+          }
+        },
+        {
+          "name": "ToolCallId",
+          "offset": 88,
+          "descriptor_offset": 154406896,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "PromptCacheOptions",
+          "offset": 104,
+          "descriptor_offset": 154406920,
+          "type": {
+            "name": "*chat_go_proto.PromptCacheOptions",
+            "address": 4428033640,
+            "offset": 133066344,
+            "kind": 22,
+            "element_address": 4444501192
+          }
+        },
+        {
+          "name": "ToolResultIsError",
+          "offset": 112,
+          "descriptor_offset": 154406944,
+          "type": {
+            "name": "*bool",
+            "address": 4436934728,
+            "offset": 141967432,
+            "kind": 1
+          }
+        },
+        {
+          "name": "Images",
+          "offset": 120,
+          "descriptor_offset": 154406968,
+          "type": {
+            "name": "*[]*codeium_common_go_proto.ImageData",
+            "address": 4432180304,
+            "offset": 137213008,
+            "kind": 23
+          }
+        },
+        {
+          "name": "Media",
+          "offset": 144,
+          "descriptor_offset": 154406992,
+          "type": {
+            "name": "*[]*codeium_common_go_proto.Media",
+            "address": 4432181424,
+            "offset": 137214128,
+            "kind": 23
+          }
+        },
+        {
+          "name": "Thinking",
+          "offset": 168,
+          "descriptor_offset": 154407016,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "RawThinking",
+          "offset": 184,
+          "descriptor_offset": 154407040,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "Signature",
+          "offset": 200,
+          "descriptor_offset": 154407064,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "ThinkingSignature",
+          "offset": 216,
+          "descriptor_offset": 154407088,
+          "type": {
+            "name": "*[]uint8",
+            "address": 4432456552,
+            "offset": 137489256,
+            "kind": 23
+          }
+        },
+        {
+          "name": "ThinkingRedacted",
+          "offset": 240,
+          "descriptor_offset": 154407112,
+          "type": {
+            "name": "*bool",
+            "address": 4436934728,
+            "offset": 141967432,
+            "kind": 1
+          }
+        },
+        {
+          "name": "PromptAnnotationRanges",
+          "offset": 248,
+          "descriptor_offset": 154407136,
+          "type": {
+            "name": "*[]*codeium_common_go_proto.PromptAnnotationRange",
+            "address": 4432182096,
+            "offset": 137214800,
+            "kind": 23
+          }
+        },
+        {
+          "name": "StepIdx",
+          "offset": 272,
+          "descriptor_offset": 154407160,
+          "type": {
+            "name": "*int32",
+            "address": 4436934024,
+            "offset": 141966728,
+            "kind": 5
+          }
+        },
+        {
+          "name": "MergedStepIdxs",
+          "offset": 280,
+          "descriptor_offset": 154407184,
+          "type": {
+            "name": "*[]int32",
+            "address": 4432343376,
+            "offset": 137376080,
+            "kind": 23
+          }
+        },
+        {
+          "name": "ProviderAssignedMessageId",
+          "offset": 304,
+          "descriptor_offset": 154407208,
+          "type": {
+            "name": "*string",
+            "address": 4436933704,
+            "offset": 141966408,
+            "kind": 24
+          }
+        },
+        {
+          "name": "SideChannels",
+          "offset": 320,
+          "descriptor_offset": 154407232,
+          "type": {
+            "name": "*[]*anypb.Any",
+            "address": 4432168152,
+            "offset": 137200856,
+            "kind": 23
+          }
+        },
+        {
+          "name": "PassbackContext",
+          "offset": 344,
+          "descriptor_offset": 154407256,
+          "type": {
+            "name": "*[]*anypb.Any",
+            "address": 4432168152,
+            "offset": 137200856,
+            "kind": 23
+          }
+        },
+        {
+          "name": "TelemetryRedacted",
+          "offset": 368,
+          "descriptor_offset": 154407280,
+          "type": {
+            "name": "*bool",
+            "address": 4436934728,
+            "offset": 141967432,
+            "kind": 1
+          }
+        },
+        {
+          "name": "unknownFields",
+          "offset": 376,
+          "descriptor_offset": 154407304,
+          "type": {
+            "name": "*[]uint8",
+            "address": 4427637128,
+            "offset": 132669832,
+            "kind": 22,
+            "element_address": 4432456552
+          }
+        },
+        {
+          "name": "sizeCache",
+          "offset": 384,
+          "descriptor_offset": 154407328,
+          "type": {
+            "name": "*int32",
+            "address": 4436934024,
+            "offset": 141966728,
+            "kind": 5
+          }
+        }
+      ]
+    }
+  ],
+  "checked_field": "request.generationConfig.thinkingConfig.thinkingLevel",
+  "pointer_offsets": [
+    40,
+    168,
+    272,
+    24
+  ]
+}

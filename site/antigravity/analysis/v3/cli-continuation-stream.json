@@ -1,0 +1,223 @@
+{
+  "date": "2026-11-27",
+  "sample": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+    "sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d"
+  },
+  "response_token": {
+    "message": "content_go_proto.Candidate",
+    "field": "ContinuationToken",
+    "proto_number": 15,
+    "json": "continuationToken",
+    "go_type": "[]byte (protojson base64)",
+    "struct_offset": 112,
+    "read_from": "Candidates[0] only"
+  },
+  "finish_reason_kinds": {
+    "0": "unset",
+    "1": "CONTINUATION (18)",
+    "2": "MAX_TOKENS (2)",
+    "3": "any other non-zero value"
+  },
+  "has_content": "any Part.Data member other than text, or non-empty text",
+  "usage_fields": {
+    "PromptTokens": "promptTokenCount",
+    "CachedTokens": "cachedContentTokenCount",
+    "ThoughtsTokens": "thoughtsTokenCount",
+    "CandidatesTokens": "candidatesTokenCount"
+  },
+  "no_candidate_response": {
+    "blocked": "HasContent with finish kind 3",
+    "usage_only": "recorded only after a candidate in the same leg"
+  },
+  "request_opt_in": "none found; all non-AICode CCPA generation goes through openCCPAContinuationStream",
+  "leg_transition": {
+    "server_requested": "no wait; clone request with token and a new requestId",
+    "mid_stream_resume": "sleepForMidStreamRetry(midStreamRetryCount, midStreamRetryBaseBackoff, decision delay)",
+    "dial_error": "budget exhausted -> synthetic MAX_TOKENS; resumable -> midStreamRetryCount++ and reopen with the same token"
+  },
+  "descriptor": {
+    "continuation_token_field_name_offset": 82459350,
+    "values": [
+      {
+        "offset": 82459464,
+        "name": "MAX_TOKENS",
+        "number": 2
+      },
+      {
+        "offset": 82459765,
+        "name": "CONTINUATION",
+        "number": 18
+      },
+      {
+        "offset": 82459454,
+        "name": "STOP",
+        "number": 1
+      }
+    ]
+  },
+  "calls": [
+    {
+      "from": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openStreamGenerateContentWithOptions",
+      "instruction_offset": 38879424,
+      "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openCCPAContinuationStream",
+      "target_offset": 38880000,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openStreamGenerateContentWithOptions",
+      "instruction_offset": 38879488,
+      "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openCCPAContinuationStream",
+      "target_offset": 38880000,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).openStreamGenerateContentWithOptions",
+      "instruction_offset": 38879147,
+      "target": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.(*CodeAssistClient).useAICodePredictionFlow",
+      "target_offset": 38884480,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).processResponse",
+      "instruction_offset": 30465184,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).RecordCandidate",
+      "target_offset": 30377280,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).processResponse",
+      "instruction_offset": 30465317,
+      "target": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).applyUsageOutcome",
+      "target_offset": 30466208,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateDialError",
+      "instruction_offset": 30380243,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.isContinuationBudgetExhaustedError",
+      "target_offset": 30381376,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateDialError",
+      "instruction_offset": 30380359,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).canResumeOnError",
+      "target_offset": 30378464,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream",
+      "instruction_offset": 30474755,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Orchestrator).evaluateLegEnd",
+      "target_offset": 30378912,
+      "opcode": "E8"
+    },
+    {
+      "from": "google3/third_party/jetski/model_api/common/continuation/continuation.(*Stream[go.shape.*uint8,go.shape.*uint8]).tryContinueStream",
+      "instruction_offset": 30475374,
+      "target": "google3/third_party/jetski/model_api/common/continuation/continuation.sleepForMidStreamRetry",
+      "target_offset": 30380736,
+      "opcode": "E8"
+    }
+  ],
+  "instructions": [
+    {
+      "offset": 30464913,
+      "instruction": "mov esi, dword ptr [rbx+0x30]",
+      "meaning": "read Candidate.FinishReason"
+    },
+    {
+      "offset": 30464925,
+      "instruction": "mov rdi, qword ptr [rbx+0x70]",
+      "meaning": "read Candidate.ContinuationToken data pointer"
+    },
+    {
+      "offset": 30464929,
+      "instruction": "mov r8, qword ptr [rbx+0x78]",
+      "meaning": "read Candidate.ContinuationToken length"
+    },
+    {
+      "offset": 30465541,
+      "instruction": "cmp dword ptr [r15+0x10], 0x20d28dca",
+      "meaning": "compare Part.Data type hash with Part_Text"
+    },
+    {
+      "offset": 30465600,
+      "instruction": "cmp esi, 0x2",
+      "meaning": "MAX_TOKENS maps to kind 2"
+    },
+    {
+      "offset": 30465613,
+      "instruction": "cmp esi, 0x12",
+      "meaning": "CONTINUATION maps to kind 1"
+    },
+    {
+      "offset": 30465730,
+      "instruction": "mov edi, dword ptr [rdx+0x8]",
+      "meaning": "UsageMetadata.PromptTokenCount"
+    },
+    {
+      "offset": 30465740,
+      "instruction": "mov edi, dword ptr [rdx+0x1c]",
+      "meaning": "UsageMetadata.CachedContentTokenCount"
+    },
+    {
+      "offset": 30465750,
+      "instruction": "mov edi, dword ptr [rdx+0x18]",
+      "meaning": "UsageMetadata.ThoughtsTokenCount"
+    },
+    {
+      "offset": 30465760,
+      "instruction": "mov edi, dword ptr [rdx+0xc]",
+      "meaning": "UsageMetadata.CandidatesTokenCount"
+    },
+    {
+      "offset": 30474927,
+      "instruction": "test dl, dl",
+      "meaning": "leg decision Continue gate"
+    },
+    {
+      "offset": 30474944,
+      "instruction": "test r9b, r9b",
+      "meaning": "mid-stream resume gate before log and sleep"
+    },
+    {
+      "offset": 30380374,
+      "instruction": "inc qword ptr [rdx+0xb0]",
+      "meaning": "dial retry increments midStreamRetryCount only"
+    }
+  ],
+  "fixture": [
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\continuation.go",
+      "bytes": 9490,
+      "sha256": "979a3f988a3c0ba6165358b6386416036b3858fbf3acfeeba15841186fd93fff"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\continuation_test.go",
+      "bytes": 11664,
+      "sha256": "5fc2e718cdeca9bbf819dce66824338bf76fd00fc5cdd90558b5d7fb75a55e4f"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\retry.go",
+      "bytes": 18132,
+      "sha256": "8a61e91831cf85bc5177799ddd71da1c0449ebc902ae220b4a3b8f11caf4cb05"
+    }
+  ],
+  "tests": [
+    "TestFinishReasonAndCandidateMapping",
+    "TestCloneRequestKeepsContextAndSetsToken",
+    "TestServerContinuationSpansLegsWithCumulativeUsage",
+    "TestMidStreamCutResumesFromCheckpoint",
+    "TestMidStreamCutAfterUncheckpointedOutputFails",
+    "TestContinuationLegDialRetryKeepsToken",
+    "TestBudgetExhaustedOnContinuationLegEndsWithSyntheticMaxTokens",
+    "TestOutputBudgetLetsMaxTokensThrough"
+  ],
+  "assumptions": [
+    "Mid-stream read failures map to an Unavailable mid-stream TransportError in the fixture.",
+    "Continuation leg requestId format is not recovered; the fixture only requires a fresh ID per leg.",
+    "replayUsageSnapshot for candidate-less responses is not implemented."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "M3",
+  "version": "2.35.2",
+  "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/darwin-arm/Antigravity.zip",
+  "size": 216133032,
+  "expected_sha512": "f41bee8916fea818853c8e6d5b8083114ebee908ba6aff7290910ea56c01414adeeda4da76348e00c9fdf96de1b4e8313b349fb50069cc325bf13056a5aacf83",
+  "name": "Antigravity-App-2.35.2-darwin-arm.zip",
+  "file": "../../installer/Antigravity-App-2.35.2-darwin-arm.zip",
+  "build_dir_id": "4585983447007232",
+  "sha256": "748ce2894e6a2651724606a1b917e9d695a037935f2fac666939abf7fd8c5a8d",
+  "sha512_hex": "f41bee8916fea818853c8e6d5b8083114ebee908ba6aff7290910ea56c01414adeeda4da76348e00c9fdf96de1b4e8313b349fb50069cc325bf13056a5aacf83",
+  "sha512_verified": true,
+  "observedAt": "2026-11-26T14:38:48.905Z",
+  "official_client_executed": false
+}

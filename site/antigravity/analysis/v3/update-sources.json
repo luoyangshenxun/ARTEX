@@ -1,0 +1,67 @@
+{
+  "observedAt": "2026-11-26T14:38:48.905Z",
+  "manifests": [
+    {
+      "channel": "latest-x64-win",
+      "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-win.yml",
+      "status": 200,
+      "version": "2.35.2",
+      "asset_url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/windows-x64/Antigravity-x64.exe",
+      "sha512_base64": "TErR0T1E2xsLuLgR0KVozOlgReHHrIl5C6ewKrs40IbRgfp8ryWNFHmnCQMwOLUa5my+ZHKMx3gDrrp0/wnP/A==",
+      "size": 170273968,
+      "manifest_sha256": "35fc22d615e73f37e86c0103a05641c579c511502146f675cdf9c08cf798ff05"
+    },
+    {
+      "channel": "latest-arm64-win",
+      "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-win.yml",
+      "status": 200,
+      "version": "2.35.2",
+      "asset_url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/windows-arm/Antigravity-arm64.exe",
+      "sha512_base64": "0EChPI/F+a8K5OQoKsAoMa5l/G+LOhaP8RwMEFmVxyNz1vcWmdGKyo/N/TFK0VREql7pimsa/eRgmtl5y8Q93Q==",
+      "size": 160914408,
+      "manifest_sha256": "1ae7b2dd3eb9153dd60d4ad2bd32cf5185a4918b1ecbae2b6bbe22dbe85938de"
+    },
+    {
+      "channel": "latest-arm64-mac",
+      "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-mac.yml",
+      "status": 200,
+      "version": "2.35.2",
+      "asset_url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/darwin-arm/Antigravity.zip",
+      "sha512_base64": "9BvuiRb+qBiFPI5tW4CDEU6+6Qi6av9ykJEOpWwBQUre7aTadjSOAMn9+W3htOgxOzSftQBpzDJb8TBWparPgw==",
+      "size": 216133032,
+      "manifest_sha256": "f615056b563b1cf80de08569c4fbe6ddecce103af8ca922361cd998e88e21a8e"
+    },
+    {
+      "channel": "latest-x64-mac",
+      "url": "https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-x64-mac.yml",
+      "status": 200,
+      "version": "2.35.2",
+      "asset_url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.35.2-4585983447007232/darwin-x64/Antigravity.zip",
+      "sha512_base64": "yqBDAH98a2IKRl+9EWDfa0js7QbKPq1R//hP1BiW09SQ1iVd1+VW5KdC34fEBTJb/1HkEqH6lgT0gDipF2bnJA==",
+      "size": 224099686,
+      "manifest_sha256": "d7077170a28e28536e558d7c5189f01195ce8100588cf277a57a0a0db8ed6657"
+    }
+  ],
+  "cli": {
+    "manifest_url": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/windows_amd64.json",
+    "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.18-6386224290725888/windows-x64/cli_windows_x64.exe",
+    "version": "1.5.18",
+    "sha512": "53605db7013dfed51e8c416d51e0c17a3b5ad0750c13da5669954ba4a281318746be0cf8cde2b256cfdb4bfbdade4badad1a0503931f8458416184549afa06b6"
+  },
+  "references": [
+    {
+      "url": "https://antigravity.google/download",
+      "status": 200,
+      "file": "../tools/v3-downloads/download.html",
+      "bytes": 178621,
+      "sha256": "88f87d7007b48d042ff86c2d9f4a73b55ea543f8ff142c4af14e1d8ed9776551"
+    },
+    {
+      "url": "https://antigravity.google/docs/changelog",
+      "status": 200,
+      "file": "../tools/v3-downloads/docs-changelog.html",
+      "bytes": 1526511,
+      "sha256": "0c1c1b5eceb5b3a2a6fba848cc605ea0c64bffe5ab7079f2e33f9d006632037d"
+    }
+  ]
+}

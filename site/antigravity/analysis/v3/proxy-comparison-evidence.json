@@ -1,0 +1,303 @@
+{
+  "date": "2026-11-26",
+  "scope": "Proxy comparison supplement; original report transaction roles preserved",
+  "sample": "M3 Hub 2.35.2 macOS arm64",
+  "native_sha256": "8b11ecde9d089ebbe4511871e75bd046e04f33865c27b617e29a3c237a2bd575",
+  "official_client_executed": false,
+  "functions": [
+    {
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.dialThroughProxy",
+      "offset": 37698336,
+      "bytes": 1232,
+      "sha256": "3907a29addee4861382b1595a07a7b513d85fe67377f4f5f250852cce725e83b",
+      "selected_instructions": [
+        "  00000001023f3fe0 file=37699552 17fffed0 b .+0xfffffffffffffb40                   target=0x1023f3b20 google3/third_party/jetski/language_server/code_assist_client/codeassistclient.dialThroughProxy"
+      ]
+    },
+    {
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.hasConfiguredProxyEnv",
+      "offset": 37719424,
+      "bytes": 240,
+      "sha256": "4988ab614e8f267205045af509f90b2e8394eb81a262be12696db7c01ac8e253",
+      "selected_instructions": [
+        "  00000001023f8da0 file=37719456 913f3042 add x2, x2, #0xfcc                       ref=0x103604fcc file=56643532",
+        "  00000001023f8db0 file=37719472 913f5c42 add x2, x2, #0xfd7                       ref=0x103604fd7 file=56643543",
+        "  00000001023f8dbc file=37719484 91195442 add x2, x2, #0x655                       ref=0x1035eb655 file=56538709",
+        "  00000001023f8dcc file=37719500 91197c42 add x2, x2, #0x65f                       ref=0x1035eb65f file=56538719",
+        "  00000001023f8dd8 file=37719512 913d0842 add x2, x2, #0xf42                       ref=0x1035d2f42 file=56438594",
+        "  00000001023f8de8 file=37719528 913d2c42 add x2, x2, #0xf4b                       ref=0x1035d2f4b file=56438603",
+        "  00000001023f8df4 file=37719540 9133d842 add x2, x2, #0xcf6                       ref=0x10370ccf6 file=57724150",
+        "  00000001023f8e30 file=37719600 97741b8c bl .+0xfffffffffdd06e30                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f8e64 file=37719652 17ffffc7 b .+0xffffffffffffff1c                   target=0x1023f8d80 google3/third_party/jetski/language_server/code_assist_client/codeassistclient.hasConfiguredProxyEnv"
+      ]
+    },
+    {
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.isProxyStrictSSLDisabled",
+      "offset": 37719664,
+      "bytes": 160,
+      "sha256": "13614e8f1927edd507c0ab872ee1bec0cd4a4483879203698f76cb4d5bbd601c",
+      "selected_instructions": [
+        "  00000001023f8e88 file=37719688 97ffffbe bl .+0xfffffffffffffef8                  target=0x1023f8d80 google3/third_party/jetski/language_server/code_assist_client/codeassistclient.hasConfiguredProxyEnv",
+        "  00000001023f8e94 file=37719700 9108cc00 add x0, x0, #0x233                       ref=0x1036bb233 file=57389619",
+        "  00000001023f8e9c file=37719708 97741b71 bl .+0xfffffffffdd06dc4                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f8f0c file=37719820 17ffffd9 b .+0xffffffffffffff64                   target=0x1023f8e70 google3/third_party/jetski/language_server/code_assist_client/codeassistclient.isProxyStrictSSLDisabled"
+      ]
+    },
+    {
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.resolveProxyEnvState",
+      "offset": 37722016,
+      "bytes": 448,
+      "sha256": "df5618274678524ba8d1084f33e953f67f63c77a7d8224f0886da78aa7bffa34",
+      "selected_instructions": [
+        "  00000001023f97ec file=37722092 9133d800 add x0, x0, #0xcf6                       ref=0x10370ccf6 file=57724150",
+        "  00000001023f97f4 file=37722100 9774191b bl .+0xfffffffffdd0646c                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f9808 file=37722120 913f3000 add x0, x0, #0xfcc                       ref=0x103604fcc file=56643532",
+        "  00000001023f9810 file=37722128 97741914 bl .+0xfffffffffdd06450                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f9820 file=37722144 913f5c00 add x0, x0, #0xfd7                       ref=0x103604fd7 file=56643543",
+        "  00000001023f9828 file=37722152 9774190e bl .+0xfffffffffdd06438                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f9838 file=37722168 91195400 add x0, x0, #0x655                       ref=0x1035eb655 file=56538709",
+        "  00000001023f9840 file=37722176 97741908 bl .+0xfffffffffdd06420                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f9850 file=37722192 91197c00 add x0, x0, #0x65f                       ref=0x1035eb65f file=56538719",
+        "  00000001023f9858 file=37722200 97741902 bl .+0xfffffffffdd06408                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f9868 file=37722216 913d0800 add x0, x0, #0xf42                       ref=0x1035d2f42 file=56438594",
+        "  00000001023f9870 file=37722224 977418fc bl .+0xfffffffffdd063f0                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f9880 file=37722240 913d2c00 add x0, x0, #0xf4b                       ref=0x1035d2f4b file=56438603",
+        "  00000001023f9888 file=37722248 977418f6 bl .+0xfffffffffdd063d8                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f9898 file=37722264 91390400 add x0, x0, #0xe41                       ref=0x1035bbe41 file=56344129",
+        "  00000001023f98a0 file=37722272 977418f0 bl .+0xfffffffffdd063c0                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f98b0 file=37722288 91392400 add x0, x0, #0xe49                       ref=0x1035bbe49 file=56344137",
+        "  00000001023f98b8 file=37722296 977418ea bl .+0xfffffffffdd063a8                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f98d0 file=37722320 977418e4 bl .+0xfffffffffdd06390                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f9958 file=37722456 17ffff92 b .+0xfffffffffffffe48                   target=0x1023f97a0 google3/third_party/jetski/language_server/code_assist_client/codeassistclient.resolveProxyEnvState"
+      ]
+    },
+    {
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.dynamicEnvProxy",
+      "offset": 37722464,
+      "bytes": 496,
+      "sha256": "aac00316c28df4af0658edc83b8139450a6e795838f17119f76f2e5cb6991564",
+      "selected_instructions": [
+        "  00000001023f9988 file=37722504 9133d800 add x0, x0, #0xcf6                       ref=0x10370ccf6 file=57724150",
+        "  00000001023f9990 file=37722512 977418b4 bl .+0xfffffffffdd062d0                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f99a8 file=37722536 91390400 add x0, x0, #0xe41                       ref=0x1035bbe41 file=56344129",
+        "  00000001023f99b0 file=37722544 977418ac bl .+0xfffffffffdd062b0                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f99c0 file=37722560 91392400 add x0, x0, #0xe49                       ref=0x1035bbe49 file=56344137",
+        "  00000001023f99c8 file=37722568 977418a6 bl .+0xfffffffffdd06298                  target=0x1000ffc60 os.Getenv",
+        "  00000001023f99e8 file=37722600 97e616e2 bl .+0xffffffffff985b88                  target=0x101d7f570 google3/third_party/golang/go_net/http/httpproxy/httpproxy.FromEnvironment",
+        "  00000001023f9a2c file=37722668 97e618ad bl .+0xffffffffff9862b4                  target=0x101d7fce0 google3/third_party/golang/go_net/http/httpproxy/httpproxy.(*config).init",
+        "  00000001023f9b0c file=37722892 97e61875 bl .+0xffffffffff9861d4                  target=0x101d7fce0 google3/third_party/golang/go_net/http/httpproxy/httpproxy.(*config).init",
+        "  00000001023f9b4c file=37722956 17ffff85 b .+0xfffffffffffffe14                   target=0x1023f9960 google3/third_party/jetski/language_server/code_assist_client/codeassistclient.dynamicEnvProxy"
+      ]
+    },
+    {
+      "symbol": "google3/third_party/jetski/language_server/code_assist_client/codeassistclient.cloudCodeProxyFunc.func1",
+      "offset": 37905408,
+      "bytes": 112,
+      "sha256": "f5cfd74aaa26c92b382440998374ec9a57fcc031625c80f8a8d2801aac659a31",
+      "selected_instructions": [
+        "  0000000102426440 file=37905472 97ff4d48 bl .+0xfffffffffffd3520                  target=0x1023f9960 google3/third_party/jetski/language_server/code_assist_client/codeassistclient.dynamicEnvProxy",
+        "  0000000102426460 file=37905504 17ffffe8 b .+0xffffffffffffffa0                   target=0x102426400 google3/third_party/jetski/language_server/code_assist_client/codeassistclient.cloudCodeProxyFunc.func1"
+      ]
+    }
+  ],
+  "environment_literals": [
+    {
+      "name": "AGY_LLM_GATEWAY_PROXY_URL",
+      "offset": 57724150,
+      "bytes": 25
+    },
+    {
+      "name": "HTTPS_PROXY",
+      "offset": 56643532,
+      "bytes": 11
+    },
+    {
+      "name": "https_proxy",
+      "offset": 56643543,
+      "bytes": 11
+    },
+    {
+      "name": "HTTP_PROXY",
+      "offset": 56538709,
+      "bytes": 10
+    },
+    {
+      "name": "http_proxy",
+      "offset": 56538719,
+      "bytes": 10
+    },
+    {
+      "name": "ALL_PROXY",
+      "offset": 56438594,
+      "bytes": 9
+    },
+    {
+      "name": "all_proxy",
+      "offset": 56438603,
+      "bytes": 9
+    },
+    {
+      "name": "NO_PROXY",
+      "offset": 56344129,
+      "bytes": 8
+    },
+    {
+      "name": "no_proxy",
+      "offset": 56344137,
+      "bytes": 8
+    }
+  ],
+  "sources": [
+    {
+      "file": "../unpacked/macos-app-2.35.2/asar/dist/remote/transport.js",
+      "symbol": "sshProxyConfig / routeSessionThroughSsh",
+      "level": "E3",
+      "bytes": 3666,
+      "sha256": "23416702bdc89b6e06bca9a774771a58ca009f01158d4e8126cd3949025107b2",
+      "locations": [
+        {
+          "needle": "function sshProxyConfig",
+          "offset": 1221
+        },
+        {
+          "needle": "mode: 'fixed_servers'",
+          "offset": 1453
+        },
+        {
+          "needle": "socks5://127.0.0.1:",
+          "offset": 1497
+        },
+        {
+          "needle": "proxyBypassRules: '<-loopback>'",
+          "offset": 1539
+        },
+        {
+          "needle": "ses.setProxy",
+          "offset": 1725
+        },
+        {
+          "needle": "ses.closeAllConnections",
+          "offset": 1776
+        }
+      ]
+    },
+    {
+      "file": "../unpacked/macos-app-2.35.2/asar/dist/remote/connectionInputs.js",
+      "symbol": "ConnectionInputs.resolveArtifacts",
+      "level": "E3",
+      "bytes": 2315,
+      "sha256": "0365c14950ac1f163a47b33a1e8f4ac47e761f5a66462feb2f285b1495b5c802",
+      "locations": [
+        {
+          "needle": "Electron's fetch: it honors the system proxy",
+          "offset": 1654
+        },
+        {
+          "needle": "electron_1.net.fetch",
+          "offset": 1797
+        }
+      ]
+    },
+    {
+      "file": "../unpacked/macos-app-2.35.2/asar/dist/remote/sshArgs.js",
+      "symbol": "buildControlSshArgs",
+      "level": "E3",
+      "bytes": 15917,
+      "sha256": "6d39c8595dfe1b6928cf4cb87381e7645d6d0bbaf4df9027b160ca850c48f76e",
+      "locations": [
+        {
+          "needle": "function buildControlSshArgs",
+          "offset": 2788
+        },
+        {
+          "needle": "127.0.0.1:${socksPort}",
+          "offset": 3467
+        }
+      ]
+    }
+  ],
+  "subway_source": "User-provided f314f5d7 excerpts; no current Subway proxy implementation present",
+  "report_probes": [
+    {
+      "label": "BASELINE",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "MODIFIED",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "label": "ROLLBACK",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\tools\\v3-transaction\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ],
+  "roles_reopened": {
+    "MODIFIED_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 18045,
+      "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+    },
+    "DIFF_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 30031,
+      "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+    },
+    "VERIFICATION": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 66082,
+      "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+    },
+    "ROLLBACK": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+    }
+  },
+  "corrected_errors": [
+    {
+      "source": "rg against guessed dist/lsManager.js",
+      "exit_status": 1,
+      "error": "file not found",
+      "correction": "Enumerated packaged dist files; actual file is languageServer.js"
+    },
+    {
+      "source": "PowerShell inline node regex command",
+      "exit_status": 1,
+      "error": "PowerShell ParserError from embedded quote escaping",
+      "correction": "Moved the static analysis command into this UTF-8 script"
+    },
+    {
+      "source": "Node JSON.parse on PowerShell-redirected validator stdout",
+      "exit_status": 1,
+      "error": "UTF-16LE BOM and NUL bytes were decoded as UTF-8",
+      "correction": "Decode the scratch stdout using its UTF-16LE BOM; capture future subprocess output directly as UTF-8"
+    }
+  ]
+}

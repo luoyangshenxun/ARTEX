@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-26",
+  "unchanged_source": {
+    "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\antigravity-macos-fingerprint.md",
+    "bytes": 6685,
+    "sha256": "497d1343b09a97e1ef2cbc3142dbf9a4ca8e90c46bb6f93be0a464155006b7db"
+  },
+  "roles_before": [
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+      "bytes": 10709,
+      "sha256": "8e30933cc10c763aae28fa07eec7e1749248d819dd2d669f8c1b43a3001bd182"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 6685,
+      "sha256": "497d1343b09a97e1ef2cbc3142dbf9a4ca8e90c46bb6f93be0a464155006b7db"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 17988,
+      "sha256": "19228f6b060afcb1a26075102a969eecf6a1fdf4f194ecdb0517e64adb3c8fa5"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 30536,
+      "sha256": "564cd717ca5776fd5651395b5571ed11b58f4e180997a7d138950ecdeb90b60c"
+    },
+    {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "node",
+        "site/antigravity/analysis/v2/probe-report.mjs",
+        "site/antigravity/analysis/macos/antigravity-macos-fingerprint.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.1\",\"cl\":\"1021296516\",\"round\":\"v2\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "node",
+        "site/antigravity/analysis/v2/probe-report.mjs",
+        "site/antigravity/analysis/macos/transaction/BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "node",
+        "site/antigravity/analysis/v2/probe-report.mjs",
+        "site/antigravity/analysis/macos/transaction/MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.1\",\"cl\":\"1021296516\",\"round\":\"v2\"}\n",
+      "stderr": "",
+      "exit_status": 0
+    }
+  ]
+}

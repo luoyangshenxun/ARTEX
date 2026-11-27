@@ -1,0 +1,1370 @@
+{
+  "samples": {
+    "W3": {
+      "function_count": 74,
+      "functions": [
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Receive",
+          "address": 5405642592,
+          "offset": 36930912,
+          "size": 256
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).receiveLocked",
+          "address": 5405642848,
+          "offset": 36931168,
+          "size": 992
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Msg",
+          "address": 5405643840,
+          "offset": 36932160,
+          "size": 32
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Err",
+          "address": 5405643872,
+          "offset": 36932192,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Close",
+          "address": 5405643968,
+          "offset": 36932288,
+          "size": 288
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.HashSessionID",
+          "address": 5405644256,
+          "offset": 36932576,
+          "size": 160
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ComputeRequestID",
+          "address": 5405644416,
+          "offset": 36932736,
+          "size": 928
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.normalizeConversationID",
+          "address": 5405645344,
+          "offset": 36933664,
+          "size": 224
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.resolveAPIProvider",
+          "address": 5405645568,
+          "offset": 36933888,
+          "size": 192
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildRequest",
+          "address": 5405645760,
+          "offset": 36934080,
+          "size": 7232
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildImageGenerationRequest",
+          "address": 5405652992,
+          "offset": 36941312,
+          "size": 1984
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processMediaData",
+          "address": 5405654976,
+          "offset": 36943296,
+          "size": 1920
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processUserOrContextMessage",
+          "address": 5405656896,
+          "offset": 36945216,
+          "size": 576
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolCalls",
+          "address": 5405657472,
+          "offset": 36945792,
+          "size": 1312
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.attachMasterMessageThoughtSignature",
+          "address": 5405658784,
+          "offset": 36947104,
+          "size": 448
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolMessages",
+          "address": 5405659232,
+          "offset": 36947552,
+          "size": 992
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.appendReferenceOnlyMediaToStruct",
+          "address": 5405660224,
+          "offset": 36948544,
+          "size": 1120
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.mediaToFunctionResponseParts",
+          "address": 5405661344,
+          "offset": 36949664,
+          "size": 1824
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildStringFunctionResponsePart",
+          "address": 5405663168,
+          "offset": 36951488,
+          "size": 864
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*masterStructConverter).fromStruct",
+          "address": 5405664032,
+          "offset": 36952352,
+          "size": 384
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*masterStructConverter).fromValue",
+          "address": 5405664416,
+          "offset": 36952736,
+          "size": 1824
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*masterStructConverter).fromContent",
+          "address": 5405666240,
+          "offset": 36954560,
+          "size": 1856
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildStructuredFunctionResponsePart",
+          "address": 5405668096,
+          "offset": 36956416,
+          "size": 704
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.newPartFromFunctionCall",
+          "address": 5405668800,
+          "offset": 36957120,
+          "size": 512
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.newPartFromFunctionResponse",
+          "address": 5405669312,
+          "offset": 36957632,
+          "size": 512
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ConvertResponse",
+          "address": 5405669824,
+          "offset": 36958144,
+          "size": 6656
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ExtractGeneratedImage",
+          "address": 5405676480,
+          "offset": 36964800,
+          "size": 640
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.mapMasterUsageMetadata",
+          "address": 5405677120,
+          "offset": 36965440,
+          "size": 864
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.mapMasterModalityTokenDetails",
+          "address": 5405677984,
+          "offset": 36966304,
+          "size": 544
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.extractGroundingSource",
+          "address": 5405678528,
+          "offset": 36966848,
+          "size": 480
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildFunctionDeclarations",
+          "address": 5405679008,
+          "offset": 36967328,
+          "size": 2656
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildToolConfig",
+          "address": 5405681664,
+          "offset": 36969984,
+          "size": 928
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.paramsToSchema",
+          "address": 5405682592,
+          "offset": 36970912,
+          "size": 320
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.convertMapToSchema",
+          "address": 5405682912,
+          "offset": 36971232,
+          "size": 4800
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.convertJSONTypeToOpenAPIType",
+          "address": 5405687712,
+          "offset": 36976032,
+          "size": 288
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.cloneCCPARequestWithContinuationToken",
+          "address": 5405688000,
+          "offset": 36976320,
+          "size": 1120
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).processResponse",
+          "address": 5405689120,
+          "offset": 36977440,
+          "size": 1472
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).applyUsageOutcome",
+          "address": 5405690592,
+          "offset": 36978912,
+          "size": 1760
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).replayUsageSnapshot",
+          "address": 5405692352,
+          "offset": 36980672,
+          "size": 1056
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).newSyntheticMaxTokens",
+          "address": 5405693408,
+          "offset": 36981728,
+          "size": 736
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Receive.func1",
+          "address": 5405694144,
+          "offset": 36982464,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Close.func1",
+          "address": 5405694208,
+          "offset": 36982528,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).processResponse-fm",
+          "address": 5405706592,
+          "offset": 36994912,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).newSyntheticMaxTokens-fm",
+          "address": 5405706688,
+          "offset": 36995008,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+          "address": 5405706752,
+          "offset": 36995072,
+          "size": 224
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.shallowCloneAndStamp",
+          "address": 5405706976,
+          "offset": 36995296,
+          "size": 1152
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*idleTimeoutReadCloser).Read",
+          "address": 5405708128,
+          "offset": 36996448,
+          "size": 640
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*idleTimeoutReadCloser).Close",
+          "address": 5405708768,
+          "offset": 36997088,
+          "size": 256
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.sendStreamRequestWithIdleTimeout",
+          "address": 5405709024,
+          "offset": 36997344,
+          "size": 1600
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.httpErrorFromResponse",
+          "address": 5405710624,
+          "offset": 36998944,
+          "size": 1184
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.dropCR",
+          "address": 5405711808,
+          "offset": 37000128,
+          "size": 32
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.parseSSEBlock",
+          "address": 5405711840,
+          "offset": 37000160,
+          "size": 832
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.newSSEReceiver",
+          "address": 5405712672,
+          "offset": 37000992,
+          "size": 1344
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Header",
+          "address": 5405714016,
+          "offset": 37002336,
+          "size": 32
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Close",
+          "address": 5405714048,
+          "offset": 37002368,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Recv",
+          "address": 5405714144,
+          "offset": 37002464,
+          "size": 2016
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.New",
+          "address": 5405716160,
+          "offset": 37004480,
+          "size": 1504
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream",
+          "address": 5405717664,
+          "offset": 37005984,
+          "size": 2176
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Unary",
+          "address": 5405719840,
+          "offset": 37008160,
+          "size": 2368
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).FetchAvailableModels",
+          "address": 5405722208,
+          "offset": 37010528,
+          "size": 2080
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).ClassifyTransportError",
+          "address": 5405724288,
+          "offset": 37012608,
+          "size": 384
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).resolveProject",
+          "address": 5405724672,
+          "offset": 37012992,
+          "size": 160
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).prepareEnvelope",
+          "address": 5405724832,
+          "offset": 37013152,
+          "size": 448
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).endpointURL",
+          "address": 5405725280,
+          "offset": 37013600,
+          "size": 1088
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).newPostRequest",
+          "address": 5405726368,
+          "offset": 37014688,
+          "size": 2080
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).clientForCall",
+          "address": 5405728448,
+          "offset": 37016768,
+          "size": 192
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.normalizeHTTPError",
+          "address": 5405728640,
+          "offset": 37016960,
+          "size": 1728
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*idleTimeoutReadCloser).Close.func1",
+          "address": 5405730368,
+          "offset": 37018688,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.sendStreamRequestWithIdleTimeout.func1",
+          "address": 5405730464,
+          "offset": 37018784,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.newSSESplitFunc.func1",
+          "address": 5405730528,
+          "offset": 37018848,
+          "size": 672
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Close.func1",
+          "address": 5405731200,
+          "offset": 37019520,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream.deferwrap1",
+          "address": 5405731296,
+          "offset": 37019616,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Unary.deferwrap1",
+          "address": 5405731360,
+          "offset": 37019680,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).FetchAvailableModels.deferwrap1",
+          "address": 5405731424,
+          "offset": 37019744,
+          "size": 64
+        }
+      ]
+    },
+    "M3": {
+      "function_count": 74,
+      "functions": [
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Receive",
+          "address": 4325821616,
+          "offset": 30854320,
+          "size": 384
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).receiveLocked",
+          "address": 4325822000,
+          "offset": 30854704,
+          "size": 960
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Msg",
+          "address": 4325822960,
+          "offset": 30855664,
+          "size": 16
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Err",
+          "address": 4325822976,
+          "offset": 30855680,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Close",
+          "address": 4325823072,
+          "offset": 30855776,
+          "size": 352
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.HashSessionID",
+          "address": 4325823424,
+          "offset": 30856128,
+          "size": 176
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ComputeRequestID",
+          "address": 4325823600,
+          "offset": 30856304,
+          "size": 624
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.normalizeConversationID",
+          "address": 4325824224,
+          "offset": 30856928,
+          "size": 208
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.resolveAPIProvider",
+          "address": 4325824432,
+          "offset": 30857136,
+          "size": 224
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildRequest",
+          "address": 4325824656,
+          "offset": 30857360,
+          "size": 5712
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildImageGenerationRequest",
+          "address": 4325830368,
+          "offset": 30863072,
+          "size": 1648
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processMediaData",
+          "address": 4325832016,
+          "offset": 30864720,
+          "size": 1616
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processUserOrContextMessage",
+          "address": 4325833632,
+          "offset": 30866336,
+          "size": 544
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolCalls",
+          "address": 4325834176,
+          "offset": 30866880,
+          "size": 1136
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.attachMasterMessageThoughtSignature",
+          "address": 4325835312,
+          "offset": 30868016,
+          "size": 448
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolMessages",
+          "address": 4325835760,
+          "offset": 30868464,
+          "size": 880
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.appendReferenceOnlyMediaToStruct",
+          "address": 4325836640,
+          "offset": 30869344,
+          "size": 1040
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.mediaToFunctionResponseParts",
+          "address": 4325837680,
+          "offset": 30870384,
+          "size": 1520
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildStringFunctionResponsePart",
+          "address": 4325839200,
+          "offset": 30871904,
+          "size": 704
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*masterStructConverter).fromStruct",
+          "address": 4325839904,
+          "offset": 30872608,
+          "size": 384
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*masterStructConverter).fromValue",
+          "address": 4325840288,
+          "offset": 30872992,
+          "size": 1888
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*masterStructConverter).fromContent",
+          "address": 4325842176,
+          "offset": 30874880,
+          "size": 1776
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildStructuredFunctionResponsePart",
+          "address": 4325843952,
+          "offset": 30876656,
+          "size": 576
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.newPartFromFunctionCall",
+          "address": 4325844528,
+          "offset": 30877232,
+          "size": 496
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.newPartFromFunctionResponse",
+          "address": 4325845024,
+          "offset": 30877728,
+          "size": 496
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ConvertResponse",
+          "address": 4325845520,
+          "offset": 30878224,
+          "size": 4848
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ExtractGeneratedImage",
+          "address": 4325850368,
+          "offset": 30883072,
+          "size": 624
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.mapMasterUsageMetadata",
+          "address": 4325850992,
+          "offset": 30883696,
+          "size": 672
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.mapMasterModalityTokenDetails",
+          "address": 4325851664,
+          "offset": 30884368,
+          "size": 480
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.extractGroundingSource",
+          "address": 4325852144,
+          "offset": 30884848,
+          "size": 448
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildFunctionDeclarations",
+          "address": 4325852592,
+          "offset": 30885296,
+          "size": 2272
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildToolConfig",
+          "address": 4325854864,
+          "offset": 30887568,
+          "size": 960
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.paramsToSchema",
+          "address": 4325855824,
+          "offset": 30888528,
+          "size": 288
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.convertMapToSchema",
+          "address": 4325856112,
+          "offset": 30888816,
+          "size": 4272
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.convertJSONTypeToOpenAPIType",
+          "address": 4325860384,
+          "offset": 30893088,
+          "size": 464
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.cloneCCPARequestWithContinuationToken",
+          "address": 4325860848,
+          "offset": 30893552,
+          "size": 880
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).processResponse",
+          "address": 4325861728,
+          "offset": 30894432,
+          "size": 1328
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).applyUsageOutcome",
+          "address": 4325863056,
+          "offset": 30895760,
+          "size": 1552
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).replayUsageSnapshot",
+          "address": 4325864608,
+          "offset": 30897312,
+          "size": 976
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).newSyntheticMaxTokens",
+          "address": 4325865584,
+          "offset": 30898288,
+          "size": 528
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Receive.func1",
+          "address": 4325866112,
+          "offset": 30898816,
+          "size": 80
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Close.func1",
+          "address": 4325866192,
+          "offset": 30898896,
+          "size": 80
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).processResponse-fm",
+          "address": 4325876784,
+          "offset": 30909488,
+          "size": 80
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).newSyntheticMaxTokens-fm",
+          "address": 4325876864,
+          "offset": 30909568,
+          "size": 80
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+          "address": 4325876944,
+          "offset": 30909648,
+          "size": 256
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.shallowCloneAndStamp",
+          "address": 4325877200,
+          "offset": 30909904,
+          "size": 896
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*idleTimeoutReadCloser).Read",
+          "address": 4325878096,
+          "offset": 30910800,
+          "size": 720
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*idleTimeoutReadCloser).Close",
+          "address": 4325878816,
+          "offset": 30911520,
+          "size": 336
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.sendStreamRequestWithIdleTimeout",
+          "address": 4325879152,
+          "offset": 30911856,
+          "size": 1280
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.httpErrorFromResponse",
+          "address": 4325880432,
+          "offset": 30913136,
+          "size": 896
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.dropCR",
+          "address": 4325881328,
+          "offset": 30914032,
+          "size": 48
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.parseSSEBlock",
+          "address": 4325881376,
+          "offset": 30914080,
+          "size": 688
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.newSSEReceiver",
+          "address": 4325882064,
+          "offset": 30914768,
+          "size": 1120
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Header",
+          "address": 4325883184,
+          "offset": 30915888,
+          "size": 16
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Close",
+          "address": 4325883200,
+          "offset": 30915904,
+          "size": 112
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Recv",
+          "address": 4325883312,
+          "offset": 30916016,
+          "size": 1648
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.New",
+          "address": 4325884960,
+          "offset": 30917664,
+          "size": 1344
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream",
+          "address": 4325886304,
+          "offset": 30919008,
+          "size": 1568
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Unary",
+          "address": 4325887872,
+          "offset": 30920576,
+          "size": 1712
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).FetchAvailableModels",
+          "address": 4325889584,
+          "offset": 30922288,
+          "size": 1552
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).ClassifyTransportError",
+          "address": 4325891136,
+          "offset": 30923840,
+          "size": 256
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).resolveProject",
+          "address": 4325891392,
+          "offset": 30924096,
+          "size": 160
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).prepareEnvelope",
+          "address": 4325891552,
+          "offset": 30924256,
+          "size": 448
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).endpointURL",
+          "address": 4325892000,
+          "offset": 30924704,
+          "size": 848
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).newPostRequest",
+          "address": 4325892848,
+          "offset": 30925552,
+          "size": 1616
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).clientForCall",
+          "address": 4325894464,
+          "offset": 30927168,
+          "size": 208
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.normalizeHTTPError",
+          "address": 4325894672,
+          "offset": 30927376,
+          "size": 1440
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*idleTimeoutReadCloser).Close.func1",
+          "address": 4325896112,
+          "offset": 30928816,
+          "size": 112
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.sendStreamRequestWithIdleTimeout.func1",
+          "address": 4325896224,
+          "offset": 30928928,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.newSSESplitFunc.func1",
+          "address": 4325896288,
+          "offset": 30928992,
+          "size": 688
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Close.func1",
+          "address": 4325896976,
+          "offset": 30929680,
+          "size": 112
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream.deferwrap1",
+          "address": 4325897088,
+          "offset": 30929792,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Unary.deferwrap1",
+          "address": 4325897152,
+          "offset": 30929856,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).FetchAvailableModels.deferwrap1",
+          "address": 4325897216,
+          "offset": 30929920,
+          "size": 64
+        }
+      ]
+    },
+    "C3": {
+      "function_count": 76,
+      "functions": [
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Receive",
+          "address": 5399129888,
+          "offset": 30418208,
+          "size": 256
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).receiveLocked",
+          "address": 5399130144,
+          "offset": 30418464,
+          "size": 992
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Msg",
+          "address": 5399131136,
+          "offset": 30419456,
+          "size": 32
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Err",
+          "address": 5399131168,
+          "offset": 30419488,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Close",
+          "address": 5399131264,
+          "offset": 30419584,
+          "size": 288
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.HashSessionID",
+          "address": 5399131552,
+          "offset": 30419872,
+          "size": 160
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ComputeRequestID",
+          "address": 5399131712,
+          "offset": 30420032,
+          "size": 928
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.normalizeConversationID",
+          "address": 5399132640,
+          "offset": 30420960,
+          "size": 224
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.resolveAPIProvider",
+          "address": 5399132864,
+          "offset": 30421184,
+          "size": 192
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildRequest",
+          "address": 5399133056,
+          "offset": 30421376,
+          "size": 7232
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.BuildImageGenerationRequest",
+          "address": 5399140288,
+          "offset": 30428608,
+          "size": 1984
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processMediaData",
+          "address": 5399142272,
+          "offset": 30430592,
+          "size": 1920
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processUserOrContextMessage",
+          "address": 5399144192,
+          "offset": 30432512,
+          "size": 576
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolCalls",
+          "address": 5399144768,
+          "offset": 30433088,
+          "size": 1312
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.attachMasterMessageThoughtSignature",
+          "address": 5399146080,
+          "offset": 30434400,
+          "size": 448
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.processToolMessages",
+          "address": 5399146528,
+          "offset": 30434848,
+          "size": 992
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.appendReferenceOnlyMediaToStruct",
+          "address": 5399147520,
+          "offset": 30435840,
+          "size": 1120
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.mediaToFunctionResponseParts",
+          "address": 5399148640,
+          "offset": 30436960,
+          "size": 1824
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildStringFunctionResponsePart",
+          "address": 5399150464,
+          "offset": 30438784,
+          "size": 864
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*masterStructConverter).fromStruct",
+          "address": 5399151328,
+          "offset": 30439648,
+          "size": 384
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*masterStructConverter).fromValue",
+          "address": 5399151712,
+          "offset": 30440032,
+          "size": 1824
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*masterStructConverter).fromContent",
+          "address": 5399153536,
+          "offset": 30441856,
+          "size": 1856
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildStructuredFunctionResponsePart",
+          "address": 5399155392,
+          "offset": 30443712,
+          "size": 704
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.newPartFromFunctionCall",
+          "address": 5399156096,
+          "offset": 30444416,
+          "size": 512
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.newPartFromFunctionResponse",
+          "address": 5399156608,
+          "offset": 30444928,
+          "size": 512
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ConvertResponse",
+          "address": 5399157120,
+          "offset": 30445440,
+          "size": 6656
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.ExtractGeneratedImage",
+          "address": 5399163776,
+          "offset": 30452096,
+          "size": 640
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.mapMasterUsageMetadata",
+          "address": 5399164416,
+          "offset": 30452736,
+          "size": 864
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.mapMasterModalityTokenDetails",
+          "address": 5399165280,
+          "offset": 30453600,
+          "size": 544
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.extractGroundingSource",
+          "address": 5399165824,
+          "offset": 30454144,
+          "size": 480
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildFunctionDeclarations",
+          "address": 5399166304,
+          "offset": 30454624,
+          "size": 2656
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.buildToolConfig",
+          "address": 5399168960,
+          "offset": 30457280,
+          "size": 928
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.paramsToSchema",
+          "address": 5399169888,
+          "offset": 30458208,
+          "size": 320
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.convertMapToSchema",
+          "address": 5399170208,
+          "offset": 30458528,
+          "size": 4800
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.convertJSONTypeToOpenAPIType",
+          "address": 5399175008,
+          "offset": 30463328,
+          "size": 288
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.cloneCCPARequestWithContinuationToken",
+          "address": 5399175296,
+          "offset": 30463616,
+          "size": 1120
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).processResponse",
+          "address": 5399176416,
+          "offset": 30464736,
+          "size": 1472
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).applyUsageOutcome",
+          "address": 5399177888,
+          "offset": 30466208,
+          "size": 1760
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).replayUsageSnapshot",
+          "address": 5399179648,
+          "offset": 30467968,
+          "size": 1056
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).newSyntheticMaxTokens",
+          "address": 5399180704,
+          "offset": 30469024,
+          "size": 736
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Receive.func1",
+          "address": 5399181440,
+          "offset": 30469760,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ResponseStream).Close.func1",
+          "address": 5399181504,
+          "offset": 30469824,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).processResponse-fm",
+          "address": 5399193760,
+          "offset": 30482080,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/codecs/ccpa/ccpa.(*ccpaWireAdapter).newSyntheticMaxTokens-fm",
+          "address": 5399193856,
+          "offset": 30482176,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.MarshalRequest",
+          "address": 5399193920,
+          "offset": 30482240,
+          "size": 224
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.shallowCloneAndStamp",
+          "address": 5399194144,
+          "offset": 30482464,
+          "size": 1152
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*idleTimeoutReadCloser).Read",
+          "address": 5399195296,
+          "offset": 30483616,
+          "size": 640
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*idleTimeoutReadCloser).Close",
+          "address": 5399195936,
+          "offset": 30484256,
+          "size": 256
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.sendStreamRequestWithIdleTimeout",
+          "address": 5399196192,
+          "offset": 30484512,
+          "size": 1600
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.httpErrorFromResponse",
+          "address": 5399197792,
+          "offset": 30486112,
+          "size": 1184
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.dropCR",
+          "address": 5399198976,
+          "offset": 30487296,
+          "size": 32
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.parseSSEBlock",
+          "address": 5399199008,
+          "offset": 30487328,
+          "size": 832
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.newSSEReceiver",
+          "address": 5399199840,
+          "offset": 30488160,
+          "size": 1344
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Header",
+          "address": 5399201184,
+          "offset": 30489504,
+          "size": 32
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Close",
+          "address": 5399201216,
+          "offset": 30489536,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Recv",
+          "address": 5399201312,
+          "offset": 30489632,
+          "size": 2016
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.New",
+          "address": 5399203328,
+          "offset": 30491648,
+          "size": 1536
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream",
+          "address": 5399204864,
+          "offset": 30493184,
+          "size": 2176
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Unary",
+          "address": 5399207040,
+          "offset": 30495360,
+          "size": 2720
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).FetchAvailableModels",
+          "address": 5399209760,
+          "offset": 30498080,
+          "size": 2432
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).ClassifyTransportError",
+          "address": 5399212192,
+          "offset": 30500512,
+          "size": 384
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).resolveProject",
+          "address": 5399212576,
+          "offset": 30500896,
+          "size": 160
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).prepareEnvelope",
+          "address": 5399212736,
+          "offset": 30501056,
+          "size": 448
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).endpointURL",
+          "address": 5399213184,
+          "offset": 30501504,
+          "size": 1088
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).newPostRequest",
+          "address": 5399214272,
+          "offset": 30502592,
+          "size": 2080
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).clientForCall",
+          "address": 5399216352,
+          "offset": 30504672,
+          "size": 192
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.isInternalTimeoutCause",
+          "address": 5399216544,
+          "offset": 30504864,
+          "size": 160
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.normalizeCallError",
+          "address": 5399216704,
+          "offset": 30505024,
+          "size": 608
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.normalizeHTTPError",
+          "address": 5399217312,
+          "offset": 30505632,
+          "size": 1728
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*idleTimeoutReadCloser).Close.func1",
+          "address": 5399219040,
+          "offset": 30507360,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.sendStreamRequestWithIdleTimeout.func1",
+          "address": 5399219136,
+          "offset": 30507456,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.newSSESplitFunc.func1",
+          "address": 5399219200,
+          "offset": 30507520,
+          "size": 672
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*sseReceiver).Close.func1",
+          "address": 5399219872,
+          "offset": 30508192,
+          "size": 96
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Stream.deferwrap1",
+          "address": 5399219968,
+          "offset": 30508288,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).Unary.deferwrap1",
+          "address": 5399220032,
+          "offset": 30508352,
+          "size": 64
+        },
+        {
+          "name": "google3/third_party/jetski/model_api/transports/ccpahttp/ccpahttp.(*Transport).FetchAvailableModels.deferwrap1",
+          "address": 5399220096,
+          "offset": 30508416,
+          "size": 64
+        }
+      ]
+    }
+  },
+  "baseline_removed_symbols": [
+    "codeassistclient.BuildGenerateContentRequest",
+    "codeassistclient.computeRequestID",
+    "codeassistclient.marshalCCPARequest",
+    "CodeAssistClient.StreamGenerateContent"
+  ],
+  "note": "Symbol migration plus direct M3 calls establishes refactoring; does not by itself prove unchanged wire behavior"
+}

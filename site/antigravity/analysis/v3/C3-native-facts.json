@@ -1,0 +1,142 @@
+{
+  "file": "../../installer/Antigravity-CLI-1.5.18-windows-x64.exe",
+  "sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+  "bytes": 245461240,
+  "format": "PE",
+  "arch": "amd64",
+  "function_count": 226235,
+  "cl": {
+    "address": 5589775568,
+    "offset": 221058768,
+    "dataOffset": 86657648,
+    "length": 10,
+    "value": "1030252320",
+    "atoi_call_offset": 2659239
+  },
+  "cl_candidates": [
+    {
+      "address": 5589775568,
+      "offset": 221058768,
+      "dataOffset": 86657648,
+      "length": 10,
+      "value": "1030252320",
+      "atoi_call_offset": 2659239
+    },
+    {
+      "address": 5589775840,
+      "offset": 221059040,
+      "dataOffset": 86657632,
+      "length": 10,
+      "value": "1030252320",
+      "atoi_call_offset": 2659264
+    },
+    {
+      "address": 5589775840,
+      "offset": 221059040,
+      "dataOffset": 86657632,
+      "length": 10,
+      "value": "1030252320",
+      "atoi_call_offset": 2659299
+    },
+    {
+      "address": 5589775568,
+      "offset": 221058768,
+      "dataOffset": 86657648,
+      "length": 10,
+      "value": "1030252320",
+      "atoi_call_offset": 2659400
+    }
+  ],
+  "client_secrets_sha256_only": [
+    {
+      "offset": 76418361,
+      "bytes": 35,
+      "sha256": "a2ddedc84850a9c48b7e01d61700848083bf0e10fb8d6c99c496803e8b48ced0",
+      "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+    },
+    {
+      "offset": 76418501,
+      "bytes": 35,
+      "sha256": "1d2f041093fd95aa8995a038c711d50a7960da09a505381c09a745d6ad0ecc60",
+      "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+    },
+    {
+      "offset": 76421966,
+      "bytes": 35,
+      "sha256": "9a015b93b682ec7a547d239ebd42d15b05340615ee63c64f121517e523784918",
+      "boundary": "candidate 35-byte literal; mapping and immediate lengths require config branch audit"
+    }
+  ],
+  "literals": {
+    "X-Goog-Api-Client": [],
+    "gl-node/22.21.1": [],
+    "streamGenerateContent": [
+      75676321,
+      76501760,
+      76809897,
+      79506040,
+      79681742,
+      81993032,
+      81993110,
+      81993149,
+      82738288,
+      82738363,
+      83236429,
+      83236511
+    ],
+    "streamGenerateChat": [
+      82165935
+    ],
+    "internalAtomicAgenticChat": [
+      82166199
+    ],
+    "auth_method=%s": [
+      75102453
+    ],
+    "os_type=%s": [
+      74672082
+    ],
+    "cl=%d": [
+      74239323
+    ],
+    "USE_AICODE": [
+      74672062
+    ],
+    "https://daily-cloudcode-pa.googleapis.com": [
+      76606585
+    ],
+    "https://cloudcode-pa.googleapis.com": [
+      76418396
+    ],
+    "http://localhost:%d/auth/callback": [
+      76344923
+    ],
+    "You are Antigravity": [
+      77389779,
+      77928274,
+      77928372
+    ],
+    "enabled_credit_types": [
+      79677299,
+      200797150,
+      200797271
+    ],
+    "user_prompt_id": [
+      75107087,
+      79677156,
+      82145184,
+      82145388,
+      194787571,
+      194787618,
+      195527896,
+      195527949
+    ]
+  },
+  "identity_v2_template": {
+    "bytes": 1133,
+    "sha256": "bd8957e589c97f9fa5d5fe3077b01c49b0329f0987bd58cf73bab123ea0a199b",
+    "found_unchanged": true,
+    "offset": 77928175
+  },
+  "official_client_executed": false
+}

@@ -1,0 +1,1154 @@
+{
+  "date": "2026-11-27",
+  "task": "Write the 200+ concurrency technical proposal",
+  "status": "document_checks_passed",
+  "official_client_executed": false,
+  "runtime_resource_benchmark_performed": false,
+  "live_account_or_quota_tested": false,
+  "deployment_performed": false,
+  "git_commit_or_push_performed": false,
+  "artifacts": {
+    "plan": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-gateway-200-plus.md",
+      "bytes": 31126,
+      "sha256": "6c6457c83c0a9d5c729e17ba1b2aed795b0df7da65f5640e9778c2bdd8517d86"
+    },
+    "config_example": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-gateway-200-plus.config.example.json",
+      "bytes": 4870,
+      "sha256": "b0400cbb977d8f0d1fcba3dd51a6ef5d853bb5819aaca907723f044244949c1d"
+    }
+  },
+  "checks": [
+    {
+      "name": "utf8_and_newline",
+      "status": "passed"
+    },
+    {
+      "name": "no_trailing_whitespace",
+      "status": "passed"
+    },
+    {
+      "name": "balanced_code_fences",
+      "status": "passed"
+    },
+    {
+      "name": "document_sections",
+      "status": "passed"
+    },
+    {
+      "name": "example_is_disabled_and_not_runtime_config",
+      "status": "passed"
+    },
+    {
+      "name": "pilot_execution_and_resident_budgets",
+      "status": "passed"
+    },
+    {
+      "name": "lease_and_stream_intervals",
+      "status": "passed"
+    },
+    {
+      "name": "conditional_capacity_arithmetic",
+      "status": "passed"
+    },
+    {
+      "name": "pinned_sample_matches_static_record",
+      "status": "passed"
+    },
+    {
+      "name": "unsafe_defaults_disabled",
+      "status": "passed"
+    },
+    {
+      "name": "local_document_links",
+      "status": "passed",
+      "count": 4
+    }
+  ],
+  "report_probes": [
+    {
+      "label": "BASELINE",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "matches_prior_record": true
+    },
+    {
+      "label": "MODIFIED",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "matches_prior_record": true
+    },
+    {
+      "label": "ROLLBACK",
+      "command": [
+        "node",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+        "H:\\orca\\rea\\site\\antigravity\\analysis\\tools\\v3-transaction\\rollback-copy.md",
+        "--mode",
+        "fingerprint"
+      ],
+      "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+      "stderr": "",
+      "exit_status": 0,
+      "matches_prior_record": true
+    }
+  ],
+  "roles_reopened": {
+    "MODIFIED_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+      "bytes": 18045,
+      "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4",
+      "matches_prior_record": true
+    },
+    "DIFF_FILE": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+      "bytes": 30031,
+      "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185",
+      "matches_prior_record": true
+    },
+    "VERIFICATION": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+      "bytes": 66082,
+      "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5",
+      "matches_prior_record": true
+    },
+    "ROLLBACK": {
+      "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+      "bytes": 379,
+      "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee",
+      "matches_prior_record": true
+    }
+  },
+  "corrected_errors": [
+    {
+      "source": "Ancestor AGENTS inspection using PowerShell Get-Item with missing literal paths",
+      "exit_status": 1,
+      "reason": "Missing optional H:/AGENTS.md and H:/orca/AGENTS.md caused the inspection command to exit nonzero",
+      "correction": "Repeated inspection using fs.existsSync and conditional reads",
+      "corrected_exit_status": 0
+    }
+  ],
+  "scope": "Document consistency checks and existing report parsing only; no CLI capacity or production validation",
+  "git_diff_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "site/antigravity"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "supplements": [
+    {
+      "date": "2026-11-27",
+      "task": "Simplify the design to authentication and upstream transport modules",
+      "artifact": {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-slim.md",
+        "bytes": 7185,
+        "sha256": "a83ca69faa8f583593688ee5f8e3cf58e04cc0e17162a860d9ea72d07fe260a1"
+      },
+      "original_artifacts": {
+        "plan": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-gateway-200-plus.md",
+          "bytes": 31126,
+          "sha256": "6c6457c83c0a9d5c729e17ba1b2aed795b0df7da65f5640e9778c2bdd8517d86",
+          "preserved": true
+        },
+        "config_example": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-gateway-200-plus.config.example.json",
+          "bytes": 4870,
+          "sha256": "b0400cbb977d8f0d1fcba3dd51a6ef5d853bb5819aaca907723f044244949c1d",
+          "preserved": true
+        }
+      },
+      "previous_verification_sha256": "4eb44428d26398d08259d1550938aac3367aac283765c06253ba5242be306f54",
+      "checks": [
+        {
+          "name": "utf8_newline_and_whitespace",
+          "status": "passed"
+        },
+        {
+          "name": "balanced_code_fences",
+          "status": "passed"
+        },
+        {
+          "name": "shorter_than_half_the_full_proposal",
+          "status": "passed"
+        },
+        {
+          "name": "local_links_exist",
+          "status": "passed",
+          "count": 5
+        },
+        {
+          "name": "C3_offsets_match_existing_catalog",
+          "status": "passed",
+          "count": 3
+        },
+        {
+          "name": "M3_call_edge_matches_existing_trace",
+          "status": "passed"
+        }
+      ],
+      "report_probes": [
+        {
+          "label": "BASELINE",
+          "command": [
+            "node",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "matches_prior_record": true
+        },
+        {
+          "label": "MODIFIED",
+          "command": [
+            "node",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "matches_prior_record": true
+        },
+        {
+          "label": "ROLLBACK",
+          "command": [
+            "node",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\tools\\v3-transaction\\rollback-copy.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "matches_prior_record": true
+        }
+      ],
+      "roles_reopened": {
+        "MODIFIED_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+          "bytes": 18045,
+          "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4",
+          "matches_prior_record": true
+        },
+        "DIFF_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+          "bytes": 30031,
+          "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185",
+          "matches_prior_record": true
+        },
+        "VERIFICATION": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+          "bytes": 66082,
+          "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5",
+          "matches_prior_record": true
+        },
+        "ROLLBACK": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+          "bytes": 379,
+          "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee",
+          "matches_prior_record": true
+        }
+      },
+      "git_diff_check": {
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "--",
+          "site/antigravity"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "exit_status": 0
+      },
+      "official_client_executed": false,
+      "bridge_implemented_or_invoked": false,
+      "subway_source_refactored": false,
+      "runtime_resource_benchmark_performed": false,
+      "scope": "Short-form design and static evidence consistency; no runtime extraction or capacity result"
+    },
+    {
+      "date": "2026-11-27",
+      "task": "Verify and explore CLI authentication and transport extraction through the full static chain",
+      "previous_verification_sha256": "f9c16d6f38336ca9da030df7478e0fe306d678863d3d12e4a82ca2bdebbcff62",
+      "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+      "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+      "result": "Static chain and selected interface dispatch resolved through OAuth refresh HTTP, request encoding, actual HTTP send, SSE and response conversion; standalone official bridge unproven",
+      "artifacts": [
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-chain.md",
+          "bytes": 16596,
+          "sha256": "38b32fa692b23db5277ad5b9e0b66d987c618c029d5d825564718f27fb691a47"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-chain.json",
+          "bytes": 835453,
+          "sha256": "9cf4e2f66352f1385f15ba38820648aeaa44f825e4411832b0646efc9dd47ab3"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-interface-evidence.json",
+          "bytes": 23059,
+          "sha256": "9812948c1e3cabda2bf01e398f1a2059d642b862a78651bd471a76f909626fc7"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-sources.json",
+          "bytes": 7330,
+          "sha256": "b81128da1b20620d37c5d6e2c695828f82686bcda8ccc785802e47a4a0f2b23c"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\trace-cli-auth-transport.mjs",
+          "bytes": 11043,
+          "sha256": "7ae2be7bb4b25d5d0da9a7d938373d0778c74ba2eb19e272f9d4878c8e6c4f51"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-auth-transport.mjs",
+          "bytes": 8574,
+          "sha256": "a264d78dbc498c8afe7da3502d642141243dbc314bfd9becdd62a9b1a2d12605"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-auth-transport-delivery.mjs",
+          "bytes": 9730,
+          "sha256": "d8784d60f9ad174fbb1f0b43d0e76b6f01c75af1d7036224aff644fd61a70de7"
+        }
+      ],
+      "checks": [
+        {
+          "name": "historical_four_roles_reopened_and_unchanged",
+          "status": "passed",
+          "count": 4
+        },
+        {
+          "name": "previous_designs_preserved",
+          "status": "passed",
+          "count": 3
+        },
+        {
+          "name": "raw_byte_static_verification",
+          "status": "passed",
+          "functions": 278,
+          "direct_calls": 3447,
+          "unresolved_indirect_sites": 341
+        },
+        {
+          "name": "exe_export_table_not_misreported",
+          "status": "passed",
+          "exports": 20
+        },
+        {
+          "name": "cli_provider_and_hub_token_rpc_distinguished",
+          "status": "passed"
+        },
+        {
+          "name": "pinned_official_sdk_source_and_subprocess_websocket_path",
+          "status": "passed",
+          "commit": "97c5c53d0741c601ea8c2401497cad3b5ee8dc98",
+          "files": 7,
+          "old_identifier_404s": 2
+        },
+        {
+          "name": "utf8_newline_fences_links_and_report_claims",
+          "status": "passed",
+          "local_links": 6
+        },
+        {
+          "name": "existing_rollback_executed_on_separate_modified_copy",
+          "status": "passed",
+          "copy": "C:\\WINDOWS\\TEMP\\artex-cli-chain-rollback-EbyUrd\\rollback-copy.md",
+          "before_sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4",
+          "restored_sha256": "8e30933cc10c763aae28fa07eec7e1749248d819dd2d669f8c1b43a3001bd182",
+          "baseline_sha256": "8e30933cc10c763aae28fa07eec7e1749248d819dd2d669f8c1b43a3001bd182"
+        },
+        {
+          "name": "historical_baseline_modified_rollback_report_outputs_match",
+          "status": "passed"
+        },
+        {
+          "name": "git_diff_check",
+          "status": "passed"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-auth-transport.mjs"
+          ],
+          "stdout": "{\"output\":\"H:\\\\orca\\\\rea\\\\site\\\\antigravity\\\\analysis\\\\v3\\\\cli-auth-transport-interface-evidence.json\",\"verified_functions\":278,\"verified_direct_call_instructions\":3447,\"anchors\":21,\"provider_tables\":2,\"instruction_bindings\":9,\"official_client_executed\":false,\"authenticated_end_to_end_tested\":false}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "error": null
+        },
+        {
+          "command": [
+            "C:/Program Files/Git/bin/bash.exe",
+            "H:/orca/rea/site/antigravity/analysis/macos/transaction/ROLLBACK.sh",
+            "C:/WINDOWS/TEMP/artex-cli-chain-rollback-EbyUrd/rollback-copy.md"
+          ],
+          "stdout": "",
+          "stderr": "",
+          "exit_status": 0,
+          "error": null
+        },
+        {
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "error": null
+        },
+        {
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "error": null
+        },
+        {
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "C:\\WINDOWS\\TEMP\\artex-cli-chain-rollback-EbyUrd\\rollback-copy.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "error": null
+        },
+        {
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "stdout": "",
+          "stderr": "",
+          "exit_status": 0,
+          "error": null
+        }
+      ],
+      "report_probes": [
+        {
+          "label": "BASELINE",
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "error": null
+        },
+        {
+          "label": "MODIFIED",
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "error": null
+        },
+        {
+          "label": "ROLLBACK",
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "C:\\WINDOWS\\TEMP\\artex-cli-chain-rollback-EbyUrd\\rollback-copy.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "error": null
+        }
+      ],
+      "roles_reopened": {
+        "MODIFIED_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+          "bytes": 18045,
+          "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+        },
+        "DIFF_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+          "bytes": 30031,
+          "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+        },
+        "VERIFICATION": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+          "bytes": 66082,
+          "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+        },
+        "ROLLBACK": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+          "bytes": 379,
+          "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+        }
+      },
+      "corrected_errors": [
+        {
+          "exit_status": 1,
+          "source": "Exploratory rg used v3/native-index.mjs and v3/verify-native.mjs that do not exist",
+          "correction": "Used existing v2/native-index.mjs and the current pe-disasm tool; subsequent reads and verification succeeded"
+        },
+        {
+          "exit_status": 1,
+          "source": "Inline Node exploratory regular expression had unmatched parenthesis",
+          "correction": "Separated filters into a regular-expression array; corrected command exited 0"
+        },
+        {
+          "exit_status": 0,
+          "source": "21 raw.githubusercontent.com fetch promises rejected; direct diagnostic reported fetch failed / read ECONNRESET",
+          "correction": "Fetched seven pinned files with the GitHub contents API, all HTTP 200 and hashes verified"
+        },
+        {
+          "exit_status": 1,
+          "source": "Exploratory rg used absent antigravity-v3-report.md and native-refactor.md",
+          "correction": "Searched existing Markdown and used antigravity-2.35.2-changes.md / v2 report for evidence-level definitions; corrected search exited 0"
+        }
+      ],
+      "git_diff_check": {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "exit_status": 0,
+        "error": null
+      },
+      "official_client_executed": false,
+      "authenticated_end_to_end_tested": false,
+      "runtime_hook_or_bridge_invoked": false,
+      "subway_source_refactored": false,
+      "runtime_resource_benchmark_performed": false,
+      "git_commit_or_push_performed": false,
+      "scope": "Binary static verification and pinned source inspection. Report rollback probes verify historical documents only, not OAuth or generation runtime behavior."
+    },
+    {
+      "date": "2026-11-27",
+      "task": "Continue the bound C3 extraction investigation with an isolated local auth and transport architecture experiment",
+      "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+      "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+      "result": "Local-only own-Go auth and transport boundary exercised end to end against synthetic HTTP fixtures; official protocol compatibility, durable storage and capacity remain unverified",
+      "previous_verification_sha256": "bc3b290a213986d34e757c90532a29a7a5630ca08aa7ba662d8a03d06fe89133",
+      "artifacts": [
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\go.mod",
+          "bytes": 45,
+          "sha256": "fd44fc163dabffc73d3b87361d81238961d882de79665c393f70b227490389f8"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\auth.go",
+          "bytes": 5974,
+          "sha256": "7359a51b3374b5e6687c0bfdae2500df3069cf9e509a142c26901e3fd585c812"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\transport.go",
+          "bytes": 5272,
+          "sha256": "325bb8bb4d15f3edc94dfe03890f0c7fab95b8bece7edb25c6b77c2b6e32c8c9"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\chain_test.go",
+          "bytes": 22173,
+          "sha256": "3eaa9db79f887c2a568b36121c4796c50723c364266d61bf74c657b690768c8a"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-poc.md",
+          "bytes": 7504,
+          "sha256": "e675a13660f71206fa0d33ca9b3a7b1301770ffb68d5bccad61d8933a67f4bf1"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-auth-transport-poc.mjs",
+          "bytes": 13191,
+          "sha256": "f00ebab3223ca2c67b0bf482ca71792e4908f7d8d3e2f4364e9e846e4993e85c"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-poc-results.json",
+          "bytes": 43556,
+          "sha256": "e1a28588a8f2c082098a0934bfa70e1a4f3589002d8f70bf3086de99a03fdfb5"
+        }
+      ],
+      "roles_reopened": {
+        "MODIFIED_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+          "bytes": 18045,
+          "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+        },
+        "DIFF_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+          "bytes": 30031,
+          "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+        },
+        "VERIFICATION": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+          "bytes": 66082,
+          "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+        },
+        "ROLLBACK": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+          "bytes": 379,
+          "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+        }
+      },
+      "report_probes": [
+        {
+          "label": "BASELINE",
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\BASELINE_FILE.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "cwd": "H:\\orca\\rea",
+          "environment": {
+            "GO111MODULE": "on",
+            "GOPROXY": "off",
+            "GOSUMDB": "off"
+          },
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "signal": null,
+          "error": null
+        },
+        {
+          "label": "MODIFIED",
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "cwd": "H:\\orca\\rea",
+          "environment": {
+            "GO111MODULE": "on",
+            "GOPROXY": "off",
+            "GOSUMDB": "off"
+          },
+          "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "signal": null,
+          "error": null
+        },
+        {
+          "label": "ROLLBACK",
+          "command": [
+            "F:\\Program Files\\nodejs\\node.exe",
+            "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\probe-report.mjs",
+            "C:\\WINDOWS\\TEMP\\artex-cli-auth-poc-rollback-s0jJLx\\rollback-copy.md",
+            "--mode",
+            "fingerprint"
+          ],
+          "cwd": "H:\\orca\\rea",
+          "environment": {
+            "GO111MODULE": "on",
+            "GOPROXY": "off",
+            "GOSUMDB": "off"
+          },
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0,
+          "signal": null,
+          "error": null
+        }
+      ],
+      "verification_record": {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-poc-results.json",
+        "bytes": 43556,
+        "sha256": "e1a28588a8f2c082098a0934bfa70e1a4f3589002d8f70bf3086de99a03fdfb5"
+      },
+      "official_client_executed": false,
+      "authenticated_end_to_end_tested": false,
+      "local_fixture_end_to_end_tested": true,
+      "subway_source_refactored": false,
+      "runtime_resource_benchmark_performed": false,
+      "git_commit_or_push_performed": false,
+      "continuation_checkpoint": {
+        "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+        "last_confirmed_result": "Local-only own-Go auth and transport boundary exercised end to end against synthetic HTTP fixtures; official protocol compatibility, durable storage and capacity remain unverified",
+        "next_executable_action": "Inspect the bound C3 request builder, codec and response converter for continuation, thought-signature and usage boundaries; extend static evidence before any official compatibility claim",
+        "input_paths": [
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-chain.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-interface-evidence.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-auth-transport-poc-results.json"
+        ],
+        "acceptance_event": "A new source-offset-backed codec/continuation contract, with independently checked direct call bytes and fixture coverage of any newly implemented transform"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "task": "Continue C3 static analysis through codec, continuation, thought-signature and usage boundaries",
+      "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+      "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+      "result": "C3 codec and continuation contract reconstructed from 79 functions, 935 direct CALL instructions and runtime type fields; no official runtime compatibility claim",
+      "previous_verification_sha256": "06d2ebc3a82c39ac7e97d5e6515a3959df7466de5de52b9149cae201f498140f",
+      "artifacts": [
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-evidence.json",
+          "bytes": 383111,
+          "sha256": "295ccdbd9d1e41ca77d5cd4004fecc097efd6a0a78c51d92d00f12d424e610bc"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-contract.json",
+          "bytes": 34569,
+          "sha256": "c15f9da0d786886ab6f78bc492e636eee5be6391e77d1bd511fe91e753f6af94"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation.md",
+          "bytes": 10135,
+          "sha256": "0e4d2c186a6e997396a93eb4b6acfff9b3fe530b639d2e0b5191bc770b5afb42"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\trace-cli-codec-continuation.mjs",
+          "bytes": 7470,
+          "sha256": "7e97c2b34ab570549293beb0a9b6cd2439ff803d9e1dafa7b79aa14470820a34"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-codec-continuation-delivery.mjs",
+          "bytes": 28155,
+          "sha256": "119d38c655c2ab44563d3b1742529dbc5e8aedc4f860eed6a19df83cb7cc73ab"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-results.json",
+          "bytes": 24071,
+          "sha256": "d9c90d00bfa6942c3a9a3f5f6b598b53ef2cf1cdc2cba7b3f1d05c88139859a9"
+        }
+      ],
+      "roles_reopened": {
+        "MODIFIED_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+          "bytes": 18045,
+          "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+        },
+        "DIFF_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+          "bytes": 30031,
+          "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+        },
+        "VERIFICATION": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+          "bytes": 66082,
+          "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+        },
+        "ROLLBACK": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+          "bytes": 379,
+          "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+        }
+      },
+      "report_probes": [
+        {
+          "label": "BASELINE",
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        },
+        {
+          "label": "MODIFIED",
+          "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        },
+        {
+          "label": "ROLLBACK",
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        }
+      ],
+      "contract": {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-contract.json",
+        "bytes": 34569,
+        "sha256": "c15f9da0d786886ab6f78bc492e636eee5be6391e77d1bd511fe91e753f6af94"
+      },
+      "official_client_executed": false,
+      "authenticated_end_to_end_tested": false,
+      "local_fixture_end_to_end_tested": false,
+      "subway_source_refactored": false,
+      "runtime_resource_benchmark_performed": false,
+      "git_commit_or_push_performed": false,
+      "continuation_checkpoint": {
+        "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+        "last_confirmed_result": "C3 codec and continuation contract reconstructed from 79 functions, 935 direct CALL instructions and runtime type fields; no official runtime compatibility claim",
+        "next_executable_action": "On the same C3 sample, resolve continuation error-classifier callbacks and test captured token and usage boundary rules in an isolated fixture; bind actual Subway source before any production adapter change",
+        "input_paths": [
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-evidence.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-contract.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-results.json"
+        ],
+        "acceptance_event": "Source-offset-backed continuation classifier bindings and local fixtures for the recovered token/usage boundaries; no claim of official runtime compatibility"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "task": "Resolve C3 continuation error-classifier bindings and test recovered token/usage boundary rules in an isolated fixture",
+      "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+      "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+      "result": "C3 retry classifier chain bound through 22 direct-call anchors in 74 functions (555 direct CALLs); 12 isolated retry/usage fixture tests pass; no official runtime compatibility claim",
+      "previous_verification_sha256": "6399184fca5e2b65d06cb0af2c4c8ad89af99d77798158f9b23b6aee352af206",
+      "artifacts": [
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract-evidence.json",
+          "bytes": 151042,
+          "sha256": "8485a2c41add25c55a94675259ac9db63b375651095bd207e30d116d772bebf6"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.json",
+          "bytes": 25557,
+          "sha256": "ead952d799aa1a2f5cbea89dc53dac3e635d93a0e9e8752a541373438bddcbfb"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.md",
+          "bytes": 10019,
+          "sha256": "f124f47e110e3e9c1ae4390f5b0ec5659c8fc537af984c9419cc07af93c2fd82"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\C3-retry-contract.disasm.txt",
+          "bytes": 957840,
+          "sha256": "126f96209c989317a16d4f817e0b6dd8df256cf44029e1e903836dfd7d252e7a"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\trace-cli-retry-contract.mjs",
+          "bytes": 6999,
+          "sha256": "a00fb47d20806aa0b621bf823ec90c52ef4846a5255d1e991dcde76dde6f1ba3"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-retry-contract-delivery.mjs",
+          "bytes": 22762,
+          "sha256": "4ad6cccb37e8573a9d165d01b68e037bfd2cfdd90bc88a7c5e7f9c917ea3193f"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\retry.go",
+          "bytes": 17158,
+          "sha256": "f6fda3a840373d348bd2117f362139bf0a0bba0290627c70c70859328020b54b"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\retry_test.go",
+          "bytes": 13070,
+          "sha256": "021a7bc3cadda7d9494a7dd9aa431919950e56891c80e1f988b44409d0462462"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract-results.json",
+          "bytes": 50270,
+          "sha256": "2e604d722a1637dce4c3dce51592f4a1a01229b35c344b52c000c59fc7f7cbf9"
+        }
+      ],
+      "roles_reopened": {
+        "MODIFIED_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+          "bytes": 18045,
+          "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+        },
+        "DIFF_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+          "bytes": 30031,
+          "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+        },
+        "VERIFICATION": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+          "bytes": 66082,
+          "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+        },
+        "ROLLBACK": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+          "bytes": 379,
+          "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+        }
+      },
+      "report_probes": [
+        {
+          "label": "BASELINE",
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        },
+        {
+          "label": "MODIFIED",
+          "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        },
+        {
+          "label": "ROLLBACK",
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        }
+      ],
+      "contract": {
+        "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.json",
+        "bytes": 25557,
+        "sha256": "ead952d799aa1a2f5cbea89dc53dac3e635d93a0e9e8752a541373438bddcbfb"
+      },
+      "official_client_executed": false,
+      "authenticated_end_to_end_tested": false,
+      "local_fixture_end_to_end_tested": true,
+      "subway_source_refactored": false,
+      "runtime_resource_benchmark_performed": false,
+      "git_commit_or_push_performed": false,
+      "continuation_checkpoint": {
+        "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+        "last_confirmed_result": "C3 retry classifier chain bound through 22 direct-call anchors in 74 functions (555 direct CALLs); 12 isolated retry/usage fixture tests pass; no official runtime compatibility claim",
+        "next_executable_action": "Bind actual Subway source root and compare its request transformer, retry loop and usage accounting field by field against cli-codec-continuation-contract.json and cli-retry-contract.json; reconstruct cortex utils.isRetryableAPIError branch order only if the adapter needs it",
+        "input_paths": [
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract-evidence.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract-results.json"
+        ],
+        "acceptance_event": "Subway source bound and diffed against the recovered codec and retry contracts; no claim of official runtime compatibility"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "task": "Bind Subway source and compare request transformer, retry loop and usage accounting against the C3 codec and retry contracts",
+      "active_object": "H:/orca/waysub/subway",
+      "subway_commit": "4dce3453f9bdb169eb5d05163ad048698050568b",
+      "result": "Subway 4dce345 compared with C3 contracts through 23 line anchors in 8 files: usage snapshot semantics match; continuation and mid-stream resume missing; requestId, retry statuses and tool-ID fallback differ",
+      "previous_verification_sha256": "29fc8a9e082aa6458783d54d5e6c8501e70694303dcb9300f8d891207746559b",
+      "artifacts": [
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\subway-contract-diff.json",
+          "bytes": 10682,
+          "sha256": "5a726e3132e5053d8048ff1a7d8e3ca06e0be0241f8ef0ef6944b5b23d736711"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\subway-contract-diff.md",
+          "bytes": 6361,
+          "sha256": "178d0f5b79d1724cc20ac0decf60caaf95c35ef142044610963a2919e127469a"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-subway-contract-diff.mjs",
+          "bytes": 13849,
+          "sha256": "b5351df0ae982bc99b2538f5029272edeacea354b9debe2f0deb19af2360d4a2"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\subway-contract-diff-results.json",
+          "bytes": 10232,
+          "sha256": "a2b848bedfdba7d6fe895a4d434ebf70bd17d80e37a97e95e4510c50339d4c08"
+        }
+      ],
+      "roles_reopened": {
+        "MODIFIED_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+          "bytes": 18045,
+          "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+        },
+        "DIFF_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+          "bytes": 30031,
+          "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+        },
+        "VERIFICATION": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+          "bytes": 66082,
+          "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+        },
+        "ROLLBACK": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+          "bytes": 379,
+          "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+        }
+      },
+      "report_probes": [
+        {
+          "label": "BASELINE",
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        },
+        {
+          "label": "MODIFIED",
+          "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        },
+        {
+          "label": "ROLLBACK",
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        }
+      ],
+      "official_client_executed": false,
+      "authenticated_end_to_end_tested": false,
+      "subway_source_refactored": false,
+      "git_commit_or_push_performed": false,
+      "continuation_checkpoint": {
+        "active_object": "H:/orca/waysub/subway",
+        "last_confirmed_result": "Subway 4dce345 compared with C3 contracts through 23 line anchors in 8 files: usage snapshot semantics match; continuation and mid-stream resume missing; requestId, retry statuses and tool-ID fallback differ",
+        "next_executable_action": "Recover the response-side continuation token wire field in C3, then add continuationToken request/response support and a per-generation orchestrator to the CCPAClient prototype behind the existing usage snapshot path",
+        "input_paths": [
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\subway-contract-diff.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\subway-contract-diff-results.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-codec-continuation-contract.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-retry-contract.json"
+        ],
+        "acceptance_event": "Response continuation token field bound to C3 offsets and exercised by a local multi-leg fixture; no claim of official runtime compatibility"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "task": "Recover the C3 response continuation token field and exercise a multi-leg continuation stream in the local fixture",
+      "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+      "sample_sha256": "a3c1da45993afff85849d15c0c0bdfef1eed8d048489f9c03f046ec3f8d3221d",
+      "result": "Response token bound to Candidate.ContinuationToken (field 15, +112); CONTINUATION=18 is finish kind 1; 8 multi-leg fixture tests pass (33 total); no official runtime compatibility claim",
+      "previous_verification_sha256": "e9d8feb3675229cc7506d7570019b16c7c4df2234910dac92b7d881b7c44c8f7",
+      "artifacts": [
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-continuation-stream.json",
+          "bytes": 8494,
+          "sha256": "3c45179a149815e1ead9e2357dab9d2a5cd74c5b41060581f0cf1d96932d80b8"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-continuation-stream.md",
+          "bytes": 5820,
+          "sha256": "f25a8cf067f1ee98edcef6572419a42bfecfef724909eccfcafab35ced6ff16c"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\verify-cli-continuation-stream.mjs",
+          "bytes": 15547,
+          "sha256": "4ecbf542760032c91ff73bf850f893d2625d38f0f0df986c3bacd8642f7e2911"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\continuation.go",
+          "bytes": 9490,
+          "sha256": "979a3f988a3c0ba6165358b6386416036b3858fbf3acfeeba15841186fd93fff"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\continuation_test.go",
+          "bytes": 11664,
+          "sha256": "5fc2e718cdeca9bbf819dce66824338bf76fd00fc5cdd90558b5d7fb75a55e4f"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\retry.go",
+          "bytes": 18132,
+          "sha256": "8a61e91831cf85bc5177799ddd71da1c0449ebc902ae220b4a3b8f11caf4cb05"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\auth-transport-poc\\chain_test.go",
+          "bytes": 22440,
+          "sha256": "5077aaebe0d02871598e9b4d413b9165dafc817d21e7bbfb9b85748f7e3a765a"
+        },
+        {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-continuation-stream-results.json",
+          "bytes": 53485,
+          "sha256": "8b28138300a406d331a8c6ff4054a484c0117eedbaa957346979a83cfed96ec1"
+        }
+      ],
+      "roles_reopened": {
+        "MODIFIED_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\MODIFIED_FILE.md",
+          "bytes": 18045,
+          "sha256": "21670c09136d099cefbf51589f9967b0b5580cfc7b1fb39a1ce14d997a7ed1d4"
+        },
+        "DIFF_FILE": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\DIFF_FILE.patch",
+          "bytes": 30031,
+          "sha256": "05c106e3cb649c852bfb26430d4c62c8882c295d9cf48021123d47931c592185"
+        },
+        "VERIFICATION": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\VERIFICATION.txt",
+          "bytes": 66082,
+          "sha256": "3e4e59e845ec60d1622068ec66266665ff390640e891d56a8230d31dfcea32a5"
+        },
+        "ROLLBACK": {
+          "path": "H:\\orca\\rea\\site\\antigravity\\analysis\\macos\\transaction\\ROLLBACK.sh",
+          "bytes": 379,
+          "sha256": "faddb08fa70737f1f101d4471964c680d13572481569b73858be9dcbc54198ee"
+        }
+      },
+      "report_probes": [
+        {
+          "label": "BASELINE",
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        },
+        {
+          "label": "MODIFIED",
+          "stdout": "{\"app_version\":\"2.35.2\",\"cl\":\"1029311855\",\"round\":\"v3\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        },
+        {
+          "label": "ROLLBACK",
+          "stdout": "{\"app_version\":\"2.32.0\",\"cl\":\"1020486441\",\"round\":\"v1\"}\n",
+          "stderr": "",
+          "exit_status": 0
+        }
+      ],
+      "official_client_executed": false,
+      "authenticated_end_to_end_tested": false,
+      "local_fixture_end_to_end_tested": true,
+      "subway_source_refactored": false,
+      "git_commit_or_push_performed": false,
+      "continuation_checkpoint": {
+        "active_object": "H:\\orca\\rea\\site\\antigravity\\installer\\Antigravity-CLI-1.5.18-windows-x64.exe",
+        "last_confirmed_result": "Response token bound to Candidate.ContinuationToken (field 15, +112); CONTINUATION=18 is finish kind 1; 8 multi-leg fixture tests pass (33 total); no official runtime compatibility claim",
+        "next_executable_action": "Port the continuation stream into Subway as an opt-in path behind its existing usage snapshot, then validate server acceptance of continuationToken requests against a real upstream account",
+        "input_paths": [
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-continuation-stream.json",
+          "H:\\orca\\rea\\site\\antigravity\\analysis\\v3\\cli-continuation-stream-results.json"
+        ],
+        "acceptance_event": "Real upstream accepts a continuationToken leg, or the user decides to integrate without that validation"
+      }
+    }
+  ]
+}
