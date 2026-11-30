@@ -1,0 +1,141 @@
+{
+  "profile": "hub",
+  "generated": "2026-11-30",
+  "intent": "Mimic the official Antigravity Hub desktop app (language_server --subclient_type hub) at the protocol/fingerprint layer.",
+  "evidence_basis": "ARTEX v3 samples W3/M3 (Hub 2.35.2 static) + RUNTIME capture 2026-12-01 of the real Antigravity Hub desktop app 2.36.0 (language_server) through mitmproxy.",
+  "runtime_confirmed_2.36.0": {
+    "user_agent": "antigravity/hub/2.36.0 (aidev_client; os_type=windows; arch=amd64; cl=1031268331)",
+    "cl_2.36.0": "1031268331",
+    "ua_vs_cli": "Hub UA has NO auth_method comment; CLI UA has 'auth_method=consumer'. Otherwise same template.",
+    "header_order": ["Host", "User-Agent", "Content-Length", "Authorization", "Content-Type", "Accept-Encoding"],
+    "no_gl_node_no_x_goog": true,
+    "http_version": "HTTP/1.1",
+    "accept_encoding": "gzip",
+    "endpoint": "daily-cloudcode-pa.googleapis.com (personal)",
+    "loadCodeAssist_metadata": {"ideType": "ANTIGRAVITY"},
+    "bootstrap_sequence": ["loadCodeAssist", "fetchAvailableModels", "listExperiments", "fetchUserInfo", "cascadeNuxes"],
+    "note": "Hub desktop app reused the same access token as agy (same Authorization hash), so it came up already authenticated.",
+    "generate_fingerprint": {
+      "wrapper": {"project": "aicode-consumers", "requestId": "agent/<cascadeUUID>/<ms>/<trajUUID>/<step>", "userAgent": "antigravity", "requestType": "agent", "model": "gemini-4-neon-high (example)"},
+      "wrapper_absent": ["userPromptId", "enabledCreditTypes", "subclientType"],
+      "inner_keys": ["contents", "systemInstruction", "tools", "labels", "generationConfig", "sessionId"],
+      "labels_trajectory_source": "CORTEX_TRAJECTORY_SOURCE_CASCADE_CLIENT (vs CLI's CORTEX_TRAJECTORY_SOURCE_CLI - THE key Hub-vs-CLI wire marker)",
+      "generationConfig": {"maxOutputTokens": 262144, "thinkingConfig": {"includeThoughts": true, "thinkingLevel": "HIGH"}},
+      "systemInstruction": "real official <identity>You are Antigravity, a powerful agentic AI assistant... solve their task</identity>, 38154 bytes (saved to hub-systeminstruction.txt); same opening as CLI, longer body; DIFFERENT from Subway's pair-programming text",
+      "tools_18": ["read_file", "run_command", "list_plugin_accounts", "manage_task", "update_focus", "update_steps", "send_message", "schedule", "invoke_subagent", "define_subagent", "manage_subagents", "write_file", "edit_file", "search_web", "run_workflow", "search_marketplace", "swarm", "ask_question"],
+      "aux_calls": "Hub also fires requestType=checkpoint (requestId checkpoint/<uuid>, model gemini-3.5-flash-lite, systemInstruction 'You are a conversation title generator...') for conversation titles; no labels on those.",
+      "note": "generate returned 400 'User location not supported' (datacenter egress IP); request fingerprint captured regardless."
+    }
+  },
+  "artifacts": ["hub-flows.jsonl (raw, secrets redacted)", "hub-systeminstruction.txt"],
+  "evidence_legend": {
+    "E2": "instruction/branch in binary",
+    "E3": "runtime type / constant / descriptor",
+    "E5": "unresolved - needs runtime capture"
+  },
+
+  "identity": {
+    "client_family": "hub",
+    "subclient_type": "hub",
+    "app_version": {"confirmed": "2.35.2", "current_official": "2.36.0", "action": "refresh from v4 W4/M4 binaries"},
+    "cl": {"2.32.0": "1020486441", "2.32.1": "1021296516", "2.35.2": "1029311855", "2.36.0": "PENDING_EXTRACT"},
+    "cl_rule": "cl MUST pair with version; never ship old version + new cl or vice-versa (E2/E3)"
+  },
+
+  "oauth": {
+    "client_id": "1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com",
+    "client_secret_sha256_only": true,
+    "scopes": [
+      "https://www.googleapis.com/auth/cloud-platform",
+      "https://www.googleapis.com/auth/userinfo.email",
+      "https://www.googleapis.com/auth/userinfo.profile",
+      "https://www.googleapis.com/auth/cclog",
+      "https://www.googleapis.com/auth/experimentsandconfigs",
+      "https://www.googleapis.com/auth/aicode"
+    ],
+    "pkce": "S256",
+    "params": {"prompt": "consent", "access_type": "offline"},
+    "redirect": {"form": "loopback", "value": "http://localhost:<port>/<path>", "path_confirmed": false, "note": "Hub runs a local loopback callback server. Exact path (/auth/callback vs /callback) is E5 - needs Hub binary/runtime confirm. Subway currently uses localhost:8085/callback."},
+    "evidence": "E2 from CLI/auth_client getOAuthConfig; Hub subclient reuses the consumer client. Loopback path for Hub specifically is E5."
+  },
+
+  "endpoints": {
+    "personal": "https://daily-cloudcode-pa.googleapis.com",
+    "business_or_gcp_tos": "https://cloudcode-pa.googleapis.com",
+    "bootstrap_load": "https://daily-cloudcode-pa.googleapis.com",
+    "precedence": ["explicit CLOUD_CODE_URL / dev override guards", "business or GCP-ToS tier -> prod", "personal token -> daily"],
+    "subway_current": "prod-first, daily-fallback (OPPOSITE for personal). Action: evaluate reversing to daily-first for personal accounts.",
+    "evidence": "E2/E3 (W3/M3 endpoint selection)"
+  },
+
+  "generate_rpc": {
+    "method": "POST",
+    "path": "/v1internal:streamGenerateContent",
+    "query": "alt=sse",
+    "non_stream_variant": "/v1internal:generateContent (not proven server-equivalent for Hub)",
+    "evidence": "E2"
+  },
+
+  "user_agent": {
+    "template": "antigravity/hub/<version> (aidev_client; os_type=<os>; arch=<arch>; cl=<cl>)",
+    "fmt_in_binary": "%s/%s (%s) where %1=antigravity/hub, %2=version, %3=comment-block",
+    "sample_windows": "antigravity/hub/2.35.2 (aidev_client; os_type=windows; arch=amd64; cl=1029311855)",
+    "sample_darwin": "antigravity/hub/2.35.2 (aidev_client; os_type=darwin; arch=arm64; cl=1029311855)",
+    "comment_first_token": "aidev_client",
+    "optional_runtime_comments": ["auth_method=<m>", "datacollection_opt_in=false", "purpose=<p>", "host_path=<h>", "proxy_client=<c>"],
+    "platform_rule": "os_type/arch follow the real egress platform, not hardcoded windows/amd64",
+    "evidence": "E2/E3"
+  },
+
+  "headers": {
+    "always": {"Content-Type": "application/json", "Authorization": "Bearer <access_token>", "User-Agent": "<see user_agent>"},
+    "conditional": {
+      "X-Goog-User-Project": "only on specific quota-override contexts; NOT every CCPA request (E2)",
+      "X-Goog-Request-Reason": "conditional context only; no always-send evidence (E2)"
+    },
+    "must_not_send": {"X-Goog-Api-Client: gl-node/...": "Go CCPA common path does not set it; do not add as a fixed Hub header (E2 negative)"}
+  },
+
+  "request_body": {
+    "wrapper": "v1internal.GenerateContentRequest",
+    "wire_naming": "protojson lowerCamelCase",
+    "fields": {
+      "project": "cloudaicompanionProject from loadCodeAssist",
+      "requestId": {"format": "official computeRequestID (slash-segmented): <requestType>/<sessionId?>/<ms>/<userPromptId?>/<reasonEnum> | <requestType>/<uuid> when no user prompt id", "subway_legacy": "agent-<uuid> (does not match)"},
+      "userAgent": "antigravity",
+      "requestType": "from caller; base map includes chat/plan/command/agent/eval/checkpoint/... (E3)",
+      "model": "mapped model",
+      "userPromptId": "may feed requestId then cleared on the outer object; do NOT always send (E2)",
+      "enabledCreditTypes": "only when input switch enables it (e.g. GOOGLE_ONE_AI); not unconditional (E2)"
+    },
+    "inner": "prediction_service.GenerateContentRequest with contents/tools/systemInstruction/generationConfig/sessionId/continuationToken(field 21)",
+    "enum_encoding": "UseEnumNumbers toggled when thinkingLevel>4 (whole request switches enum fields to numbers) (E2)"
+  },
+
+  "system_instruction": {
+    "identity_block": "<identity>You are Antigravity...</identity>",
+    "status": "Subway's current identity text is sourced from Antigravity-Manager, NOT an official capture. Byte-level match to real Hub is E5.",
+    "action": "verify against real Hub systemInstruction; the identity SECTION + conditional template exist in binary (E2) but exact rendered text per harness/model is E5"
+  },
+
+  "continuation": {
+    "shared_with_cli": true,
+    "note": "continuation/transports machine code is core-engine, shared by Hub and CLI (same code in C3 1.5.18 and W3/M3 2.35.2). Hub long output is ALSO subject to MAX_TOKENS truncation, so Hub needs this too.",
+    "response_field": "candidates[0].continuationToken (Candidate field 15, bytes/base64)",
+    "finish_reasons": {"CONTINUATION": 18, "MAX_TOKENS": 2},
+    "limits": {"max_continuations": 32, "max_mid_stream_retries": 3, "resume_delay_cap_s": 60, "retryinfo_nonretryable_over_s": 240, "backoff": "base << min(n-1,6), cap 5s, half jitter"},
+    "usage": "usageMetadata is a cumulative snapshot: input pinned to first leg, output summed across legs; replace, never sum per-event",
+    "evidence": "E2/E3 (cli-continuation-stream.md, cli-retry-contract.md)"
+  },
+
+  "thought_signature": {
+    "behavior": "real thoughtSignature bytes round-tripped per tool call; official NEVER sends a placeholder",
+    "subway_current": "sends skip_thought_signature_validator placeholder on missing signature (identifiable)",
+    "action": "replay real signatures scoped by account x tenant (Subway commit c4107e6)"
+  },
+
+  "telemetry": {
+    "status": "KNOWN UNCLOSEABLE GAP",
+    "note": "Real Hub very likely keeps reporting telemetry (SetUserSettings/FetchUserInfo etc.). Subway sending empty user_settings only silences itself; it does not reproduce the live reporting. Gateway cannot fill this. Not in scope."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "profile": "cli",
+  "generated": "2026-11-30",
+  "runtime_confirmed": "2026-12-01 via agy 1.5.20 mitmproxy capture (account machinemp249@gmail.com, egress via 7897). Request fingerprint captured; generate returned 400 'User location not supported' (egress region), which does not affect the request-side fingerprint.",
+  "intent": "Mimic the official agy CLI at the protocol/fingerprint layer.",
+  "evidence_basis": "RUNTIME capture of agy 1.5.20 (authoritative wire bytes) + static C3 1.5.18.",
+
+  "identity": {
+    "client_family": "cli",
+    "server_side_marker": "request.labels.trajectory_source = CORTEX_TRAJECTORY_SOURCE_CLI (this, not the UA, is how the server tags CLI vs Hub)",
+    "app_version": "1.5.20",
+    "cl": "1031873201 (CLI has its own version line; NOT the Hub cl 1029311855)",
+    "version_source": "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests/<platform>.json (confirmed fetched at startup)"
+  },
+
+  "oauth": {
+    "confirmed": true,
+    "client_id": "1071006060591-tmhssin2h21lcre235vtolojh4g403ep.apps.googleusercontent.com",
+    "client_secret_sha256": "1d2f041093fd95aa... (matches Subway's configured secret)",
+    "authorize_url": "https://accounts.google.com/o/oauth2/auth",
+    "params": {"access_type": "offline", "prompt": "consent", "response_type": "code", "code_challenge_method": "S256"},
+    "scopes": [
+      "https://www.googleapis.com/auth/cloud-platform",
+      "https://www.googleapis.com/auth/userinfo.email",
+      "https://www.googleapis.com/auth/userinfo.profile",
+      "https://www.googleapis.com/auth/cclog",
+      "https://www.googleapis.com/auth/experimentsandconfigs",
+      "https://www.googleapis.com/auth/aicode",
+      "openid"
+    ],
+    "redirect_uri": "https://antigravity.google/oauth-callback",
+    "flow": "paste-code: agy prints the authorize URL, user consents, pastes the code/landing-URL back on stdin",
+    "token_endpoint": "https://oauth2.googleapis.com/token",
+    "token_exchange_body": {"grant_type": "authorization_code", "client_id": "...", "client_secret": "...", "code": "...", "code_verifier": "...", "redirect_uri": "https://antigravity.google/oauth-callback"},
+    "token_storage": "Windows Credential Manager (keyring), service 'Antigravity CLI'/'antigravity-cli'",
+    "env_vars": {"AGY_CA_CERT": "custom CA file", "AGY_ACCOUNT": "select account", "HTTPS_PROXY/HTTP_PROXY": "honored"}
+  },
+
+  "endpoints": {
+    "default": "https://daily-cloudcode-pa.googleapis.com (confirmed; agy acp --cloud_code_endpoint default is daily)",
+    "rpc_path": "/v1internal:streamGenerateContent",
+    "http_version": "HTTP/1.1",
+    "session_bootstrap_sequence": ["loadCodeAssist", "fetchAdminControls", "fetchUserInfo", "retrieveUserQuotaSummary", "fetchAvailableModels", "listExperiments", "writeTrajectoryAcls", "streamGenerateContent"]
+  },
+
+  "user_agent": {
+    "confirmed": "antigravity/cli/1.5.20 (aidev_client; os_type=windows; arch=amd64; cl=1031873201; auth_method=consumer)",
+    "template": "antigravity/cli/<version> (aidev_client; os_type=<os>; arch=<arch>; cl=<cl>; auth_method=<consumer|...>)"
+  },
+
+  "headers": {
+    "confirmed_order": ["Host", "User-Agent", "Content-Length", "Authorization", "Content-Type", "Accept-Encoding"],
+    "values": {"Content-Type": "application/json", "Authorization": "Bearer <token>", "Accept-Encoding": "gzip"},
+    "no_gl_node": "confirmed - no X-Goog-Api-Client / gl-node",
+    "no_x_goog": "confirmed - no X-Goog-User-Project / X-Goog-Request-Reason on the generate request",
+    "token_exchange_header_order": ["content-type", "content-length", "accept-encoding", "user-agent"]
+  },
+
+  "request_body": {
+    "confirmed_wrapper": {
+      "project": "aicode-consumers (shared consumer project for this account tier)",
+      "requestId": "agent/<cascadeUUID>/<unixMillis>/<trajectoryUUID>/<step>  e.g. agent/e80afdf0-.../1796054993167/f9429c85-.../1",
+      "userAgent": "antigravity",
+      "requestType": "agent",
+      "model": "gemini-4-neon-high (example; mapped model id)"
+    },
+    "wrapper_absent": ["userPromptId", "enabledCreditTypes", "subclientType (not in the generate wrapper)"],
+    "inner_keys": ["contents", "systemInstruction", "tools", "labels", "generationConfig", "sessionId"],
+    "inner_no_continuationToken_on_first_leg": true,
+    "labels": {
+      "cascade_id": "<uuid>", "root_cascade_id": "<uuid>", "trajectory_id": "<uuid>",
+      "request_id": "<trajectory>-<step>", "last_step_index": "0", "model_enum": "MODEL_PLACEHOLDER_M532",
+      "trajectory_source": "CORTEX_TRAJECTORY_SOURCE_CLI",
+      "used_claude": "false", "used_claude_conservative": "false", "used_non_gemini_model": "false"
+    },
+    "generationConfig": {"maxOutputTokens": 262144, "thinkingConfig": {"includeThoughts": true, "thinkingLevel": "HIGH (string enum here; numeric when >4)"}},
+    "sessionId": "signed int64 string hash, e.g. -3004402059624148326",
+    "loadCodeAssist_metadata": {"ideType": "ANTIGRAVITY", "note": "only ideType; NO ideName/ideVersion/platform/pluginType. Same as Hub."},
+    "systemInstruction": "role:user part with <identity>You are Antigravity, a powerful agentic AI assistant designed by the Google Deepmind team...</identity>. Full official text saved to cli-systeminstruction.txt (21378 bytes).",
+    "tools_15": ["read_file", "run_command", "manage_task", "update_steps", "send_message", "schedule", "invoke_subagent", "define_subagent", "manage_subagents", "write_file", "edit_file", "search_web", "run_workflow", "swarm", "ask_question"]
+  },
+
+  "continuation": {"same_core_engine_as_hub": true, "note": "not exercised in this capture (400 region error before content). Contract from cli-continuation-stream.md stands."},
+
+  "still_open": [
+    "4x-billing: which requestType/field agy acp --agent sets (needs an --agent capture); base agy -p uses requestType=agent, trajectory_source=CLI",
+    "continuation/MAX_TOKENS on the wire (needs a supported egress region so content actually generates)",
+    "Hub (language_server) runtime capture for comparison"
+  ],
+  "artifacts": ["agy-flows.jsonl (raw, secrets redacted)", "cli-generate-request.sanitized.json", "cli-systeminstruction.txt"]
+}
